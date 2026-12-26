@@ -1,0 +1,305 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.Model.Forcing.Names.PairConstruction
+public import YesMetaZFC.SetTheory.Choice
+public import YesMetaZFC.Model.Forcing.Maximum.UniqueRules
+public import YesMetaZFC.Model.Forcing.Maximum.WitnessPool
+public import YesMetaZFC.Model.Forcing.Maximum.Normal
+public import YesMetaZFC.Tactic.DSL.SetTheory.Predicate
+
+@[expose] public section
+
+/-! # 按内部序数枚举选择名称
+
+在每个条件以下，取仍可能属于目标集合的最小枚举指标，再加强条件实现该隶属。
+较早指标已不可能出现，因此泛型滤子得到的选择与目标名称的不同呈现无关。
+-/
+
+namespace YesMetaZFC.Model.Forcing.Internal
+open SetTheory SetTheory.Definitional.Project
+universe u
+variable (M : SetTheory.Structure.{u})
+
+set_predicate Poss_mem_d / poss_mem_m (B R z F p i t) in M :=
+  ⟪∃ s, entry_sat_l(i, s, F) ∧ (∃ q, below_sat_l(B, R, z, q, p) ∧ mem_force_sat_l(B, R, z, q, s, t))⟫
+
+set_predicate Min_mem_d / min_mem_m (B R z F κ p s t) in M :=
+  ⟪∃ i, i ∈ κ ∧ entry_sat_l(i, s, F) ∧ mem_force_sat_l(B, R, z, p, s, t) ∧ (∀ j, j ∈ i →
+    ¬ poss_mem_sat_l(B, R, z, F, p, j, t))⟫
+
+
+
+theoremₛ min_mem_defined_l (hE : Extensional M) (B R z F κ t : M.Domain) :
+    Defined_d M (fun p => ∃ s, Min_mem_d M B R z F κ p s t) := by
+  let ρ : Env M 6 := (((((⟨fun _ => B, fun _ => B⟩ : Env M 1).push R).push z).push F).push κ).push t
+  let φ : UnarySchema 6 := {
+    code := closedₛ .existsE (min_mem_m (.bound 7) (.bound 6) (.bound 5) (.bound 4)
+      (.bound 3) (.bound 1) .newest (.bound 2)) }
+  refine ⟨6, φ, ρ, fun p => ?_⟩
+  simp only [schema_eval, φ, Formula.satisfies_exists_iff, min_mem_sat_l M hE]
+  rfl
+
+variable {M} {B R z : M.Domain} (O : Cond_order_d M B R z)
+include O
+
+theoremₛ poss_mem_extend_l {F p q i t} (hp : M.mem p B) (hq : Below_d M B R z q p)
+    (h : Poss_mem_d M B R z F q i t) : Poss_mem_d M B R z F p i t := by
+  obtain_dep ⟨s, hs, r, hr, hm⟩ := h
+  exact ⟨s, hs, r, below_trans_l O hp hr hq, hm⟩
+
+theoremₛ min_mem_lower_l (F κ s t : M.Domain) : Lower_d M B R z (fun p => Min_mem_d M B R z F κ p s t) := by
+  rintro p q hp hq ⟨i, hi, hs, hm, hn⟩
+  exact ⟨i, hi, hs, (regular_mem_l O s t).1 p q hp hq hm,
+    fun j hj h => hn j hj (poss_mem_extend_l O hp hq h)⟩
+
+/-- 候选指标组成模型内集合，其内部最小元给出稠密的最早隶属条件。 -/
+theoremₛ min_mem_dense_l (hZF : M.Models ZF) {F κ p i s t}
+    (hκ : M.IsOrdinal κ) (hi : M.mem i κ) (his : Entry_d M i s F)
+    (hm : Mem_force_d M B R z p s t) :
+    Dense_d M B R z (fun q => ∃ a, Min_mem_d M B R z F κ q a t) p := by
+  intro q hq
+  obtainₛ J, hj := ⟪j ∈ κ | Poss_mem_d(B, R, z, F, q, j, t)⟫
+  have hiJ := (hj i).mpr ⟨hi, s, his, q, below_refl_l O hq.1 hq.2.1,
+    (regular_mem_l O s t).1 p q hm.1 hq hm⟩
+  obtain_dep ⟨k, hkJ, hk⟩ := hκ.wellOrder.least J (fun j hjJ => ((hj j).mp hjJ).1) ⟨i, hiJ⟩
+  obtain_dep ⟨hkκ, a, hka, r, hr, ham⟩ := (hj k).mp hkJ
+  refine_pack ⟨r, hr, a, k, hkκ, hka, ham, fun j hjk hposs => ?_⟩
+  have hjκ := hκ.transitive k hkκ j hjk
+  have hjJ := (hj j).mpr ⟨hjκ, poss_mem_extend_l O hq.1 hr hposs⟩
+  rcases hk j hjJ with he | hkj
+  · have he := hZF.1.eq_of_same_members k j he
+    exact hκ.wellOrder.linear.irrefl j hjκ (he ▸ hjk)
+  · balance [hκ.wellOrder.linear.irrefl j, hκ.wellOrder.linear.trans]
+
+/-- 对同一目标，共同加强上的最小候选严格相同；仅消费枚举图的单值性。 -/
+theoremₛ min_mem_compat_l (hE) {F κ p q r s t A}
+    (hκ) (hf : ∀ i s t, Entry_d M i s F → Entry_d M i t F → s = t)
+    (hrp : Below_d M B R z r p) (hrq : Below_d M B R z r q)
+    (hs : Min_mem_d M B R z F κ p s A) (ht : Min_mem_d M B R z F κ q t A) : s = t := by
+  obtain_dep ⟨i, hi, his, hsm, hsi⟩ := hs
+  obtain_dep ⟨j, hj, hjt, htm, htj⟩ := ht
+  rcases hκ.wellOrder.linear.compare i hi j hj with he | hij | hji
+  · have he := hE.eq_of_same_members i j he
+    subst j
+    balance [hf]
+  · exact False.elim (htj i hij ⟨s, his, r, hrq, (regular_mem_l O s A).1 p r hsm.1 hrp hsm⟩)
+  · exact False.elim (hsi j hji ⟨t, hjt, r, hrp, (regular_mem_l O t A).1 q r htm.1 hrq htm⟩)
+
+/-- 相同解释的两个目标名称给出同一个被选元素，即使枚举或名称有重复呈现。 -/
+theoremₛ min_mem_unique_l (hZF) {U}
+    (hU : Generic_d M B R z U) {F κ S p q s t a b} {x y w}
+    (hκ)
+    (hf : M.IsSetFunctionFromTo (kpair_interpretation_l M hZF.1 (KP.exists_pair (ZF.modelsKP hZF))) F κ S)
+    (hp : U p) (hq : U q) (hs : Qval_d M B R z U s x) (ha : Qval_d M B R z U a y)
+    (ht : Qval_d M B R z U t w) (hb : Qval_d M B R z U b w)
+    (hm : Min_mem_d M B R z F κ p s t) (hn : Min_mem_d M B R z F κ q a b) : x = y := by
+  obtain_dep ⟨i, hi, his, hmt, hmi⟩ := hm
+  obtain_dep ⟨j, hj, hja, hnb, hnj⟩ := hn
+  have hm := (qval_mem_forcing_l O hZF hU hs ht).mp ⟨p, hp, hmt⟩
+  have hn := (qval_mem_forcing_l O hZF hU ha hb).mp ⟨q, hq, hnb⟩
+  have impossible {i j s t p} {x : Name_quot_l M B R z U}
+      (hi : Entry_d M i s F) (hij : M.mem i j) (hp : U p)
+      (hs : Qval_d M B R z U s x) (ht : Qval_d M B R z U t w) (hx : x ∈ w)
+      (hn : ∀ k, M.mem k j → ¬ Poss_mem_d M B R z F p k t) : False := by
+    obtain_dep ⟨q, hq, hm⟩ := (qval_mem_forcing_l O hZF hU hs ht).mpr hx
+    obtain_dep ⟨r, hr, hrp, hrq⟩ := hU.directed p q hp hq
+    have hr' := hU.proper r hr
+    exact hn i hij ⟨s, hi, r, ⟨hr'.1, hr'.2, hrp⟩,
+      (regular_mem_l O s t).1 q r hm.1 ⟨hr'.1, hr'.2, hrq⟩ hm⟩
+  rcases hκ.wellOrder.linear.compare i hi j hj with he | hij | hji
+  · have he := hZF.1.eq_of_same_members i j he
+    subst j
+    have he := hf.1.2 i s a his hja
+    subst a
+    balance [qval_unique_l]
+  · exact False.elim (impossible his hij hq hs hb hm hnj)
+  · exact False.elim (impossible hja hji hp ha ht hn hmi)
+
+end YesMetaZFC.Model.Forcing.Internal
+
+/-! ## 内部名称的统一成员见证
+
+在目标名称的内部支撑上作序数枚举，以最小可能指标选择成员，再混合这些选择。
+得到的一个名称同时服务于所有条件，不将 Prop 存在性导出为不可计算选择实例。
+-/
+
+namespace YesMetaZFC.Model.Forcing.Internal
+open SetTheory SetTheory.Definitional.Project
+universe u
+variable {M : SetTheory.Structure.{u}} {B R z : M.Domain}
+variable (O : Cond_order_d M B R z) (hZFC : M.Models ZFC)
+include O hZFC
+
+/-- 每个内部名称都有统一成员名称：任何条件能迫使它有成员时，该名称即为成员。 -/
+theoremₛ member_maximum_l {A} (hA : Name_d M B A) : ∃ t, Name_d M B t ∧
+    ∀ p s, Mem_force_d M B R z p s A → Mem_force_d M B R z p t A := by
+  let hZF := ZFC.models_zf_l hZFC
+  let I := kpair_interpretation_l M hZF.1 (KP.exists_pair (ZF.modelsKP hZF))
+  obtain_dep ⟨W, hAW, hW⟩ := hA
+  obtain_dep ⟨κ, F, hκ, hf, hsur⟩ := ZFC.ordinal_enum_l hZFC I W
+  let ρ : Env M 6 := (((((⟨fun _ => B, fun _ => B⟩ : Env M 1).push R).push z).push F).push κ).push A
+  let φ : BinarySchema 6 := {
+    code := closedₛ min_mem_m (.bound 7) (.bound 6) (.bound 5) (.bound 4) (.bound 3) .newest (.bound 1) (.bound 2) }
+  have hφ s p : φ.denote ρ s p ↔ Min_mem_d M B R z F κ p s A :=
+    readₛ min_mem_sat_l M hZF.1 ((ρ.push s).push p) _ _ _ _ _ _ _ _
+  obtain_dep ⟨t, ht, _, hm⟩ := mixing_l O hZF φ ρ hW (by
+    intro p q s t r _ _ hs _ hp hq hrp hrq
+    have he := min_mem_compat_l O hZF.1 hκ hf.1.2 hrp hrq ((hφ s p).mp hp) ((hφ t q).mp hq)
+    exact he ▸ eq_force_refl_l O hZF hrp.1 ⟨W, hs, hW⟩)
+  refine ⟨t, ht, fun p s hp => mem_force_dense_l O hp.1 ?_⟩
+  intro q hq
+  obtain_dep ⟨r, a, c, hr, hac, hrc, _⟩ := hp.2 q hq
+  have haW := (supp_entry_l M hW hAW hac).1
+  have ha : Name_d M B a := ⟨W, haW, hW⟩
+  obtain_dep ⟨i, hi, hia⟩ := hsur a haW
+  have har := mem_force_entry_l O hZF hr.1 ha (supp_entry_l M hW hAW hac).2 hac hrc
+  obtain_dep ⟨v, hv, a, hmin⟩ := min_mem_dense_l O hZF hκ hi hia har r (below_refl_l O hr.1 hr.2.1)
+  have haW : M.mem a W := hf.output_mem_of_pairMember hmin.choose_spec.2.1
+  have ha : Name_d M B a := ⟨W, haW, hW⟩
+  have he := hm v a hv.1 haW ((hφ a v).mpr hmin)
+  exact ⟨v, below_trans_l O hq.1 hv hr, mem_force_left_l O hZF ha ht ⟨W, hAW, hW⟩
+    (eq_force_symm_l hZF ht ha he) hmin.choose_spec.2.2.1⟩
+
+end YesMetaZFC.Model.Forcing.Internal
+
+/-! ## 原公式的内部最大值原理
+
+先由原收集模式把可能见证收紧到一个内部集合，再构造见证名称集并选择其统一
+成员名称。一个名称同时实现全部正条件上的存在力迫，不假设外部泛型或良基性。
+-/
+
+namespace YesMetaZFC.Model.Forcing.Internal
+open SetTheory SetTheory.Definitional.Project
+universe u
+variable {M : SetTheory.Structure.{u}} {B R z : M.Domain}
+
+/-- 加权名称的每个条目满足正文时，被迫属于它的名称也满足正文。 -/
+private theoremₛ predicate_name_l (O : Cond_order_d M B R z) (hZF : M.Models ZF) {n}
+    (φ : Formula 1 (n+1)) (ρ : Env M n) (hρ : ∀ v : Term n, Name_d M B (v.eval ρ)) {A}
+    (hA : ∀ s b, Entry_d M s b A → Name_d M B s ∧ M.mem b B ∧ Forces_d M B R z φ (ρ.push s) b)
+    {p t} (hp : M.mem p B) (hz : p ≠ z) (ht : Name_d M B t) (hm : Mem_force_d M B R z p t A) :
+    Forces_d M B R z φ (ρ.push t) p := by
+  have push {s} (hs : Name_d M B s) : ∀ v : Term (n+1), Name_d M B (v.eval (ρ.push s)) := by
+    intro v
+    cases v with
+    | free i => exact hρ (.free i)
+    | bound i => exact Fin.cases hs (fun i => hρ (.bound i)) i
+  apply (forces_regular_l O hZF φ _ (push ht)).2 p hp hz
+  intro q hq
+  obtain_dep ⟨r, s, b, hr, hsb, hrb, he⟩ := hm.2 q hq
+  obtain_dep ⟨hs, hb, hφ⟩ := hA s b hsb
+  have hφr := (forces_regular_l O hZF φ _ (push hs)).1 b r hb ⟨hr.1, hr.2.1, hrb⟩ hφ
+  have hc := forces_congr_below_l O hZF φ (ρ.push t) (ρ.push s) (push ht) (push hs) hr.1 (fun v => by
+    cases v with
+    | free i => exact eq_force_refl_l O hZF hr.1 (hρ (.free i))
+    | bound i => exact Fin.cases he (fun i => eq_force_refl_l O hZF hr.1 (hρ (.bound i))) i)
+  exact ⟨r, hr, (hc r (below_refl_l O hr.1 hr.2.1)).mpr hφr⟩
+
+/-- 一次生成原公式的最大值见证名称；仅要求实际有限参数均为名称。 -/
+private theoremₛ maximum_raw_l (O) (hZFC : M.Models ZFC) ..
+    (φ : UnarySchema n) (ρ) (hρ : ∀ i, Name_d M B (ρ.bound i)) :
+    ∃ t, Name_d M B t ∧ ∀ p, M.mem p B → p ≠ z →
+      (Forces_d M B R z (.existsE φ.code.erase) ρ p ↔ Forces_d M B R z φ.code.erase (ρ.push t) p) := by
+  classical
+  let hZF := ZFC.models_zf_l hZFC
+  obtainₛ e, he := ⟪∅[M]⟫
+  have hen := name_empty_l M (KP.exists_pair (ZF.modelsKP hZF)) B e he
+  let η : Env M n := ⟨ρ.bound, fun _ => e⟩
+  have hη : ∀ t : Term n, Name_d M B (t.eval η) := by
+    intro t
+    cases t with
+    | free _ => exact hen
+    | bound i => exact hρ i
+  obtain_dep ⟨A, hA, hSound, hPool⟩ := witness_pool_l hZF φ η
+  obtain_dep ⟨t, ht, hmax⟩ := member_maximum_l O hZFC hA
+  have hηt : ∀ v : Term (n+1), Name_d M B (v.eval (η.push t)) := by
+    intro v
+    cases v with
+    | free i => exact hη (.free i)
+    | bound i => exact Fin.cases ht (fun i => hη (.bound i)) i
+  have hr := forces_regular_l O hZF φ.code.erase (η.push t) hηt
+  refine ⟨t, ht, fun p hp hz => ?_⟩
+  have hm : Forces_d M B R z (.existsE φ.code.erase) η p ↔ Forces_d M B R z φ.code.erase (η.push t) p := by
+    constructor
+    · intro hex
+      apply hr.2 p hp hz
+      intro q hq
+      obtain_dep ⟨r, hqr, v, hv, hφ⟩ := forces_exists_dense_l hZF.1 hex q hq
+      obtain_dep ⟨s, hsa⟩ := hPool r hqr.1 v hv hφ
+      have hsN := (name_entry_l M hA hsa).1
+      have hmem := hmax r s (mem_force_entry_l O hZF hqr.1 hsN hqr.1 hsa (O.refl r hqr.1))
+      refine ⟨r, hqr, predicate_name_l O hZF φ.code.erase η hη ?_ hqr.1 hqr.2.1 ht hmem⟩
+      intro a b hab
+      exact ⟨(name_entry_l M hA hab).1, (name_entry_l M hA hab).2, hSound a b hab⟩
+    · balance [forces_exists_intro_l, hZF.1, hr.1]
+  exact (forces_env_l hZF.1 (.existsE φ.code.erase)
+    (by simpa only [Definitional.Formula.FreeClosed] using φ.code.closed) ρ η (fun _ => rfl) p).trans
+    (hm.trans (forces_env_l hZF.1 φ.code.erase φ.code.closed (ρ.push t) (η.push t) (fun _ => rfl) p).symm)
+
+/-- 最大值名称直接返回规范固定点，供后继名称与递归装配统一使用。 -/
+theoremₛ maximum_l (O hZFC) ..
+    (φ : UnarySchema n) (ρ) (hρ : ∀ i, Name_d M B (ρ.bound i)) :
+    ∃ t, Name_d M B t ∧
+      Norm_name_d M (kpair_interpretation_l M hZFC.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l hZFC)))) B R z t t ∧
+      ∀ p, M.mem p B → p ≠ z →
+        (Forces_d M B R z (.existsE φ.code.erase) ρ p ↔ Forces_d M B R z φ.code.erase (ρ.push t) p) := by
+  have hZF := ZFC.models_zf_l hZFC
+  obtain_dep ⟨t, ht, hMax⟩ := maximum_raw_l O hZFC φ ρ hρ
+  obtain_dep ⟨q, _, hNorm, hq, he⟩ := norm_name_exists_l O hZF ht
+  exact ⟨q, hq, hNorm, fun p hp hz => (hMax p hp hz).trans
+    (forces_name_congr_l O hZF φ ρ hρ ht hq hp hz (eq_force_symm_l hZF hq ht (he p hp hz)))⟩
+
+end YesMetaZFC.Model.Forcing.Internal
+
+/-! ## 固定条件上的库内见证选择
+
+一般最大值原理先给出见证，再用 ZF 的同条件等值代表将它送回确定名称库。
+一个名称同时实现所有正条件上的有界存在式；首阶段条件不需加强。
+选择公理仅用于统一成员选择，名称库的构造和混合闭合仍只需 ZF。
+-/
+
+namespace YesMetaZFC.Model.Forcing.Internal
+open SetTheory SetTheory.Definitional.Project
+universe u
+variable {M : SetTheory.Structure.{u}} {B R z : M.Domain}
+
+/-- 任意原公式的有界存在式，在原条件上由同一库内名称实现。 -/
+theoremₛ name_pool_maximum_l (O : Cond_order_d M B R z) (hZFC : M.Models ZFC) {n}
+    (φ : UnarySchema n) (ρ : Env M n) (i : Fin n) (hρ : ∀ j, Name_d M B (ρ.bound j))
+    {t W} (hW : Name_pool_d M B (ρ.bound i) t W) :
+    ∃ s, M.mem s W ∧ ∀ p, M.mem p B → p ≠ z →
+      (Forces_d M B R z (.existsE (.conj (.mem .newest (Term.bound i).weaken) φ.code.erase)) ρ p ↔
+        Mem_force_d M B R z p s (ρ.bound i) ∧ Forces_d M B R z φ.code.erase (ρ.push s) p) := by
+  let hZF := ZFC.models_zf_l hZFC
+  let η : Env M n := ⟨ρ.bound, fun _ => ρ.bound i⟩
+  have hη : ∀ a : Term n, Name_d M B (a.eval η) := by
+    intro a
+    cases a with
+    | free _ => exact hρ i
+    | bound j => exact hρ j
+  let χ : UnarySchema n := {
+    code := .conj (.mem 0 i.succ) φ.code }
+  obtain_dep ⟨v, hv, _, hMax⟩ := maximum_l O hZFC χ η hρ
+  obtain_dep ⟨s, hsW, hRep⟩ := name_pool_represent_l O hZF hW hv
+  have hs : Name_d M B s := ⟨W, hsW, hW.closed⟩
+  have hηs : ∀ a : Term (n+1), Name_d M B (a.eval (η.push s)) := by
+    intro a
+    cases a with
+    | free j => exact hη (.free j)
+    | bound j => exact Fin.cases hs (fun j => hη (.bound j)) j
+  refine ⟨s, hsW, fun p hp hz => ?_⟩
+  have hm : Forces_d M B R z (.existsE χ.code.erase) η p ↔ Forces_d M B R z χ.code.erase (η.push s) p := by
+    constructor
+    · intro hex
+      have hvχ := (hMax p hp hz).mp hex
+      have hvA := (forces_mem_l hZF.1 _ _ _ p).mp ((forces_conj_l _ _ _ p).mp hvχ).1
+      balance [Iff.mp _ hvχ, forces_name_congr_l, (eq_force_symm_l hZF hs hv (hRep p hvA))]
+    · exact forces_exists_intro_l O hZF.1 hs (forces_regular_l O hZF χ.code.erase _ hηs).1 hp
+  have hc := (forces_env_l hZF.1 (.existsE χ.code.erase)
+    (by simpa only [Definitional.Formula.FreeClosed] using χ.code.closed) ρ η (fun _ => rfl) p).trans
+    (hm.trans (forces_env_l hZF.1 χ.code.erase χ.code.closed (ρ.push s) (η.push s) (fun _ => rfl) p).symm)
+  exact hc.trans ((forces_conj_l _ _ _ p).trans
+    (and_congr (forces_mem_l hZF.1 _ _ _ p) Iff.rfl))
+
+end YesMetaZFC.Model.Forcing.Internal

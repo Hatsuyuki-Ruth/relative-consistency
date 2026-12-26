@@ -1,0 +1,599 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.Model.SetTheory.Source.Basic
+public import YesMetaZFC.Tactic.DSL.SetTheory
+public import YesMetaZFC.Model.SetTheory.Reflection.SkolemSyntax
+
+@[expose] public section
+
+/-! # 内部公式程序的可组合构造
+
+每次构造返回实际合法程序、旧程序的精确前缀及新根位置。布尔构造复用或非
+指令，语义规格对任意模型与赋值同时成立；没有把预期真值作为构造假设。
+-/
+
+namespace YesMetaZFC.SetTheory.Internal
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+structure Sbuild_d (ω n F m G k : M.Domain) : Prop where
+  program : Sfm_d I ω m G
+  cut : M.IsRestrictionOf I F G n
+  span : M.MemberSubset n m
+  root : M.mem k m
+
+theoremₛ Sbuild_d.comp {ω n F m G k l H r} (h : Sbuild_d I ω n F m G k)
+    (g : Sbuild_d I ω m G l H r) : Sbuild_d I ω n F l H r := by
+  refine ⟨g.program, ⟨h.cut.1, fun i a => ?_⟩, fun i hi => g.span i (h.span i hi), g.root⟩
+  exact (h.cut.2 i a).trans ⟨fun hi => ⟨hi.1, ((g.cut.2 i a).mp hi.2).2⟩,
+    fun hi => ⟨hi.1, (g.cut.2 i a).mpr ⟨h.span i hi.1, hi.2⟩⟩⟩
+
+theoremₛ Sbuild_d.sat_l (hZF : M.Models ZF) {ω n F m G k i} (hF : Sfm_d I ω n F)
+    (h) (hi : M.mem i n) (X R E f : M.Domain) :
+    Ssat_d I X R E F n i f ↔ Ssat_d I X R E G m i f := ssat_prefix_l I hZF hF h.program h.cut hi f
+
+theoremₛ sfm_node_build_l (hZF) {ω n F c} (hω : M.IsOmega ω)
+    (hF) (hc : Sfm_node_d I ω n c) :
+    ∃ m G, Sbuild_d I ω n F m G n ∧ M.PairMember I n c G := by
+  obtain_dep ⟨m, G, hm, hG, he⟩ := sfm_append_l I hZF hω hF hc
+  have hp := sfm_append_prefix_l I hZF hF he
+  exact ⟨m, G, ⟨hG, hp, sfm_prefix_subset_l I hF hG hp, hm.predecessor_mem⟩,
+    (he n c).mpr (Or.inr ⟨rfl, rfl⟩)⟩
+
+theoremₛ sfm_rel_l (hZF) {ω n F i j} (hω hF) (hi : M.mem i ω) (hj : M.mem j ω) : ∃ m G,
+    Sbuild_d I ω n F m G n ∧ ∀ X R E f x y, M.IsFunctionSpace I E ω X → M.mem f E →
+      M.PairMember I i x f → M.PairMember I j y f → (Ssat_d I X R E G m n f ↔ M.PairMember I x y R) := by
+  obtain_dep ⟨c, hc⟩ := sop_exists_l I (ZF.modelsKP hZF) 0 i j
+  obtain_dep ⟨m, G, h, he⟩ := sfm_node_build_l I hZF hω hF (Or.inl ⟨i, j, hc, hi, hj⟩)
+  refine ⟨m, G, h, fun X R E f x y hE hf hix hjy => ?_⟩
+  obtain_dep ⟨H, hH⟩ := seval_exists_l I hZF X R E G h.program.2.1.1
+  balance [ssat_rel_l, h.program]
+
+/-- 真正的对象等号指令；不把成员外延等同预先解释为等号。 -/
+theoremₛ sfm_eq_l (hZF) {ω n F i j} (hω hF) (hi : M.mem i ω) (hj) : ∃ m G,
+    Sbuild_d I ω n F m G n ∧ ∀ X R E f x y, M.IsFunctionSpace I E ω X → M.mem f E →
+      M.PairMember I i x f → M.PairMember I j y f → (Ssat_d I X R E G m n f ↔ x = y) := by
+  obtain_dep ⟨c, hc⟩ := sop_exists_l I (ZF.modelsKP hZF) 1 i j
+  obtain_dep ⟨m, G, h, he⟩ := sfm_node_build_l I hZF hω hF (Or.inr (Or.inl ⟨i, j, hc, hi, hj⟩))
+  refine ⟨m, G, h, fun X R E f x y hE hf hix hjy => ?_⟩
+  obtain_dep ⟨H, hH⟩ := seval_exists_l I hZF X R E G h.program.2.1.1
+  balance [ssat_eq_l, h.program]
+
+theoremₛ sfm_nor_l (hZF) {ω n F i j} (hω hF) (hi : M.mem i n) (hj : M.mem j n) : ∃ m G k,
+    Sbuild_d I ω n F m G k ∧ ∀ X R E f, M.mem f E →
+      (Ssat_d I X R E G m k f ↔ ¬ (Ssat_d I X R E F n i f ∨ Ssat_d I X R E F n j f)) := by
+  obtain_dep ⟨c, hc⟩ := sop_exists_l I (ZF.modelsKP hZF) 2 i j
+  obtain_dep ⟨m, G, h, he⟩ := sfm_node_build_l I hZF hω hF (Or.inr (Or.inr (Or.inl ⟨i, j, hc, hi, hj⟩)))
+  refine ⟨m, G, n, h, fun X R E f hf => ?_⟩
+  obtain_dep ⟨H, hH⟩ := seval_exists_l I hZF X R E G h.program.2.1.1
+  exact (ssat_nor_l I hZF h.program hH he hc hf).trans
+    (not_congr (or_congr (h.sat_l I hZF hF hi X R E f).symm (h.sat_l I hZF hF hj X R E f).symm))
+
+theoremₛ sfm_neg_l (hZF) {ω n F i} (hω hF) (hi : M.mem i n) : ∃ m G k,
+    Sbuild_d I ω n F m G k ∧ ∀ X R E f, M.mem f E →
+      (Ssat_d I X R E G m k f ↔ ¬ Ssat_d I X R E F n i f) := by
+  obtain_dep ⟨m, G, k, h, he⟩ := sfm_nor_l I hZF hω hF hi hi
+  exact ⟨m, G, k, h, fun X R E f hf => (he X R E f hf).trans (not_congr ⟨fun h => h.elim id id, Or.inl⟩)⟩
+
+theoremₛ sfm_or_l (hZF) {ω n F i j} (hω hF) (hi : M.mem i n) (hj : M.mem j n) : ∃ m G k,
+    Sbuild_d I ω n F m G k ∧ ∀ X R E f, M.mem f E →
+      (Ssat_d I X R E G m k f ↔ Ssat_d I X R E F n i f ∨ Ssat_d I X R E F n j f) := by
+  obtain_dep ⟨m, G, k, h, he⟩ := sfm_nor_l I hZF hω hF hi hj
+  obtain_dep ⟨l, H, r, g, hg⟩ := sfm_neg_l I hZF hω h.program h.root
+  refine ⟨l, H, r, h.comp I g, fun X R E f hf => ?_⟩
+  exact (hg X R E f hf).trans ((not_congr (he X R E f hf)).trans Classical.not_not)
+
+theoremₛ sfm_and_l (hZF) {ω n F i j} (hω hF) (hi : M.mem i n) (hj : M.mem j n) : ∃ m G k,
+    Sbuild_d I ω n F m G k ∧ ∀ X R E f, M.mem f E →
+      (Ssat_d I X R E G m k f ↔ Ssat_d I X R E F n i f ∧ Ssat_d I X R E F n j f) := by
+  obtain_dep ⟨m, G, k, h, he⟩ := sfm_neg_l I hZF hω hF hi
+  obtain_dep ⟨l, H, r, g, hg⟩ := sfm_neg_l I hZF hω h.program (h.span j hj)
+  obtain_dep ⟨v, J, s, b, hb⟩ := sfm_nor_l I hZF hω g.program (g.span k h.root) g.root
+  refine ⟨v, J, s, (h.comp I g).comp I b, fun X R E f hf => ?_⟩
+  rw [hb X R E f hf, ← g.sat_l I hZF h.program h.root X R E f, he X R E f hf,
+    hg X R E f hf, ← h.sat_l I hZF hF hj X R E f]
+  classical
+  simp only [not_or, Classical.not_not]
+
+theoremₛ sfm_imp_l (hZF) {ω n F i j} (hω hF) (hi : M.mem i n) (hj : M.mem j n) : ∃ m G k,
+    Sbuild_d I ω n F m G k ∧ ∀ X R E f, M.mem f E →
+      (Ssat_d I X R E G m k f ↔ (Ssat_d I X R E F n i f → Ssat_d I X R E F n j f)) := by
+  obtain_dep ⟨m, G, k, h, he⟩ := sfm_neg_l I hZF hω hF hi
+  obtain_dep ⟨l, H, r, g, hg⟩ := sfm_or_l I hZF hω h.program h.root (h.span j hj)
+  refine ⟨l, H, r, h.comp I g, fun X R E f hf => ?_⟩
+  rw [hg X R E f hf, he X R E f hf, ← h.sat_l I hZF hF hj X R E f]
+  classical
+  exact ⟨fun h hp => h.elim (fun hn => (hn hp).elim) id, fun h => by
+    by_cases hp : Ssat_d I X R E F n i f
+    · exact Or.inr (h hp)
+    · exact Or.inl hp⟩
+
+theoremₛ sfm_iff_l (hZF) {ω n F i j} (hω hF) (hi : M.mem i n) (hj : M.mem j n) : ∃ m G k,
+    Sbuild_d I ω n F m G k ∧ ∀ X R E f, M.mem f E →
+      (Ssat_d I X R E G m k f ↔ (Ssat_d I X R E F n i f ↔ Ssat_d I X R E F n j f)) := by
+  obtain_dep ⟨m, G, k, h, he⟩ := sfm_imp_l I hZF hω hF hi hj
+  obtain_dep ⟨l, H, r, g, hg⟩ := sfm_imp_l I hZF hω h.program (h.span j hj) (h.span i hi)
+  obtain_dep ⟨v, J, s, b, hb⟩ := sfm_and_l I hZF hω g.program (g.span k h.root) g.root
+  refine ⟨v, J, s, (h.comp I g).comp I b, fun X R E f hf => ?_⟩
+  rw [hb X R E f hf, ← g.sat_l I hZF h.program h.root X R E f, he X R E f hf,
+    hg X R E f hf, ← h.sat_l I hZF hF hj X R E f, ← h.sat_l I hZF hF hi X R E f]
+  exact ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.mp, h.mpr⟩⟩
+
+theoremₛ sfm_ex_l (hZF) {ω n F i j} (hω hF) (hi : M.mem i ω) (hj : M.mem j n) : ∃ m G k,
+    Sbuild_d I ω n F m G k ∧ ∀ X R E f, M.mem f E →
+      (Ssat_d I X R E G m k f ↔ ∃ x g,
+        M.mem x X ∧ Senv_update_d I f i x g ∧ Ssat_d I X R E F n j g) := by
+  obtain_dep ⟨c, hc⟩ := sop_exists_l I (ZF.modelsKP hZF) 3 i j
+  obtain_dep ⟨m, G, h, he⟩ := sfm_node_build_l I hZF hω hF (Or.inr (Or.inr (Or.inr ⟨i, j, hc, hi, hj⟩)))
+  refine ⟨m, G, n, h, fun X R E f hf => ?_⟩
+  obtain_dep ⟨H, hH⟩ := seval_exists_l I hZF X R E G h.program.2.1.1
+  exact (ssat_exists_l I hZF h.program hH he hc hf).trans (exists_congr fun x => exists_congr fun g =>
+    and_congr_right fun _ => and_congr_right fun _ => (h.sat_l I hZF hF hj X R E g).symm)
+
+/-- 全称量词由或非与存在指令构造，规格覆盖每个实际单坐标更新。 -/
+theoremₛ sfm_all_l (hZF) {ω n F i j} (hω hF) (hi : M.mem i ω) (hj : M.mem j n) : ∃ m G k,
+    Sbuild_d I ω n F m G k ∧ ∀ X R E f, M.IsFunctionSpace I E ω X → M.mem f E →
+      (Ssat_d I X R E G m k f ↔ ∀ x g, M.mem x X → Senv_update_d I f i x g → Ssat_d I X R E F n j g) := by
+  obtain_dep ⟨m, G, k, h, ht⟩ := sfm_neg_l I hZF hω hF hj
+  obtain_dep ⟨l, H, r, a, ha⟩ := sfm_ex_l I hZF hω h.program hi h.root
+  obtain_dep ⟨v, J, s, b, hb⟩ := sfm_neg_l I hZF hω a.program a.root
+  refine ⟨v, J, s, (h.comp I a).comp I b, fun X R E f hE hf => ?_⟩
+  rw [hb X R E f hf, ha X R E f hf]
+  constructor
+  · intro hn x g hx hu
+    apply Classical.byContradiction
+    exact fun hg => hn ⟨x, g, hx, hu,
+      (ht X R E g ((hE g).mpr (hu.function_l I ((hE f).mp hf) hi hx))).mpr hg⟩
+  · rintro hh ⟨x, g, hx, hu, hg⟩
+    exact (ht X R E g ((hE g).mpr (hu.function_l I ((hE f).mp hf) hi hx))).mp hg (hh x g hx hu)
+
+end YesMetaZFC.SetTheory.Internal
+
+/-! ## 原 AST 编译的参数与量词语义
+
+编译证书同时覆盖全部内部集合结构。参数对应只读取赋值图；量词绑定一个
+未使用的内部编号，更新图仍属于完整赋值空间。源语义始终是原生产 AST 的语义。
+-/
+
+namespace YesMetaZFC.SetTheory.Internal
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+noncomputable def Scompile_d {a d} (ω n F k : M.Domain) (v : Fin d → M.Domain) (φ : Formula a d) : Prop :=
+  ∀ X R (hX : ∃ x, M.mem x X) E, M.IsFunctionSpace I E ω X → ∀ f, M.mem f E →
+    ∀ ρ : Env (smdl_structure_l I (R := R) hX) d, (∀ i, M.PairMember I (v i) (ρ.bound i).val f) →
+      (Ssat_d I X R E F n k f ↔ Definitional.Semantics.satisfies Semantics.interpretation ρ φ)
+
+theoremₛ Scompile_d.extend_l (hZF : M.Models ZF) {a d ω n F m G k r v} {φ : Formula a d}
+    (hF : Sfm_d I ω n F) (h : Scompile_d I ω n F k v φ) (hb : Sbuild_d I ω n F m G r)
+    (hk : M.mem k n) : Scompile_d I ω m G k v φ := by
+  intro X R hX E hE f hf ρ hρ
+  exact (hb.sat_l I hZF hF hk X R E f).symm.trans (h X R hX E hE f hf ρ hρ)
+
+theoremₛ scompile_neg_l (hZF) ..
+    (hω : M.IsOmega ω) (hF hk h) :
+    ∃ m G r, Sbuild_d I ω n F m G r ∧ Scompile_d I ω m G r v (.neg φ) := by
+  obtain_dep ⟨m, G, r, hb, he⟩ := sfm_neg_l I hZF hω hF hk
+  refine ⟨m, G, r, hb, fun X R hX E hE f hf ρ hρ => ?_⟩
+  simpa only [Definitional.Semantics.satisfies] using
+    (he X R E f hf).trans (not_congr (h X R hX E hE f hf ρ hρ))
+
+/-- 新变量不覆盖参数时，存在量词的程序构造与原 AST 的量词精确对应。 -/
+theoremₛ scompile_ex_l (hZF) {a d ω n F k i} {v : Fin d → M.Domain} {φ : Formula a (d+1)}
+    (hω hF hk) (hi : M.mem i ω)
+    (hv : ∀ j, v j ≠ i) (h : Scompile_d I ω n F k (Fin.cases i v) φ) :
+    ∃ m G r, Sbuild_d I ω n F m G r ∧ Scompile_d I ω m G r v (.existsE φ) := by
+  obtain_dep ⟨m, G, r, hb, he⟩ := sfm_ex_l I hZF hω hF hi hk
+  refine ⟨m, G, r, hb, fun X R hX E hE f hf ρ hρ => ?_⟩
+  have params {x g} (hx : M.mem x X) (hg : Senv_update_d I f i x g) :
+      ∀ j, M.PairMember I (Fin.cases i v j) ((ρ.push ⟨x, hx⟩).bound j).val g :=
+    Fin.cases ((hg.2 i x).mpr (Or.inl ⟨rfl, rfl⟩))
+      (fun j => (hg.2 (v j) (ρ.bound j).val).mpr (Or.inr ⟨hv j, hρ j⟩))
+  refine (he X R E f hf).trans ?_
+  simp only [Definitional.Semantics.satisfies]
+  constructor
+  · rintro ⟨x, g, hx, hg, hh⟩
+    have hgE := (hE g).mpr (hg.function_l I ((hE f).mp hf) hi hx)
+    exact ⟨⟨x, hx⟩, (h X R hX E hE g hgE (ρ.push ⟨x, hx⟩) (params hx hg)).mp hh⟩
+  · rintro ⟨x, hx⟩
+    obtain_dep ⟨g, hg, hgE⟩ := senv_update_exists_l I hZF ((hE f).mp hf) hi x.property
+    exact ⟨x.val, g, x.property, hg,
+      (h X R hX E hE g ((hE g).mpr hgE) (ρ.push x) (params x.property hg)).mpr hx⟩
+
+/-- 任意有限参数赋值均由模型内实际函数图实现，不要求外部参数函数属于模型。 -/
+theoremₛ senv_params_l (hZF) {ω X E} (hE : M.IsFunctionSpace I E ω X)
+    (hX : ∃ x, M.mem x X) {d} (v p : Fin d → M.Domain)
+    (hv : Function.Injective v) (hvω : ∀ i, M.mem (v i) ω) (hp : ∀ i, M.mem (p i) X) :
+    ∃ f, M.mem f E ∧ ∀ i, M.PairMember I (v i) (p i) f := by
+  induction d with
+  | zero =>
+    obtain_dep ⟨x, hx⟩ := hX
+    obtainₛ f, hf, _ := ⟪ω ↦ x⟫ using I via hx
+    exact ⟨f, (hE f).mpr hf, fun i => Fin.elim0 i⟩
+  | succ d ih =>
+    obtain_dep ⟨f, hf, he⟩ := ih (fun i => v i.succ) (fun i => p i.succ)
+      (fun i j hij => Fin.ext (by have hh := congrArg Fin.val (hv hij); simp only [Fin.val_succ] at hh; omega))
+      (fun i => hvω i.succ) (fun i => hp i.succ)
+    obtain_dep ⟨g, hg, hG⟩ := senv_update_exists_l I hZF ((hE f).mp hf) (hvω 0) (hp 0)
+    refine ⟨g, (hE g).mpr hG, Fin.cases ((hg.2 (v 0) (p 0)).mpr (Or.inl ⟨rfl, rfl⟩)) ?_⟩
+    intro i
+    exact (hg.2 (v i.succ) (p i.succ)).mpr (Or.inr ⟨fun h => Fin.succ_ne_zero i (hv h), he i⟩)
+
+end YesMetaZFC.SetTheory.Internal
+
+/-! ## 原 Project 公式的内部编译
+
+结构归纳只用于输入的原 AST；输出始终是模型内的实际合法指令图。每一步
+保留旧程序并给出对全部集合结构的语义证书，量词的新编号由内部后继取得。
+-/
+
+namespace YesMetaZFC.SetTheory.Internal
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+private theoremₛ true_compile_l (hZF : M.Models ZF) {d ω σ n F} (hω : M.IsOmega ω)
+    (v : Fin d → M.Domain) (hσ : M.mem σ ω) (hF : Sfm_d I ω n F) :
+    ∃ m G k, Sbuild_d I ω n F m G k ∧ Scompile_d I ω m G k v (.truth : Formula 0 d) := by
+  obtain_dep ⟨c, hc⟩ := sop_exists_l I (ZF.modelsKP hZF) 1 σ σ
+  obtain_dep ⟨m, G, h, he⟩ := sfm_node_build_l I hZF hω hF (Or.inr (Or.inl ⟨σ, σ, hc, hσ, hσ⟩))
+  refine ⟨m, G, n, h, fun X R hX E hE f hf ρ _ => ?_⟩
+  obtain_dep ⟨H, hH⟩ := seval_exists_l I hZF X R E G h.program.2.1.1
+  obtain_dep ⟨x, _, hx⟩ := ((hE f).mp hf).2.2 σ hσ
+  simp only [Definitional.Semantics.satisfies]
+  exact (ssat_eq_l I hZF h.program hH he hc hE hf hx hx).trans ⟨fun _ => trivial, fun _ => rfl⟩
+
+/-- 在任意已有合法程序后编译第 0 层 AST；同一输出对所有模型及参数赋值有效。 -/
+theoremₛ source_compile_core_l (hZF) {ω} (hω)
+    {d} (φ : Formula 0 d) (hφ : φ.FreeClosed) {σ n F} (v hσ) (hv : ∀ i, M.mem (v i) σ) (hF) :
+    ∃ m G k, Sbuild_d I ω n F m G k ∧ Scompile_d I ω m G k v φ := by
+  induction φ generalizing σ n F <;> simp only [Definitional.Formula.FreeClosed] at hφ
+  case truth => balance [true_compile_l]
+  case falsum =>
+    obtain_dep ⟨m, G, k, h, hc⟩ := true_compile_l I hZF hω v hσ hF
+    obtain_dep ⟨l, H, r, g, hg⟩ := scompile_neg_l I hZF hω h.program h.root hc
+    refine ⟨l, H, r, h.comp I g, fun X R hX E hE f hf ρ hρ => ?_⟩
+    have he := hg X R hX E hE f hf ρ hρ
+    simp only [Definitional.Semantics.satisfies] at he ⊢
+    exact he.trans ⟨fun h => h True.intro, False.elim⟩
+  case mem s t =>
+    cases s with
+    | free i => cases hφ.1
+    | bound i =>
+      cases t with
+      | free j => cases hφ.2
+      | bound j =>
+        obtain_dep ⟨c, hc⟩ := sop_exists_l I (ZF.modelsKP hZF) 0 (v i) (v j)
+        obtain_dep ⟨m, G, h, he⟩ := sfm_node_build_l I hZF hω hF
+          (Or.inl ⟨v i, v j, hc, by balance [hω.transitive, ZF.modelsKP, hv] , by balance [hω.transitive, ZF.modelsKP, hv]⟩)
+        refine ⟨m, G, n, h, fun X R hX E hE f hf ρ hρ => ?_⟩
+        obtain_dep ⟨H, hH⟩ := seval_exists_l I hZF X R E G h.program.2.1.1
+        simp only [Definitional.Semantics.satisfies, Definitional.Term.eval]
+        unfold smdl_structure_l
+        balance [ssat_rel_l, (hρ i), (hρ j), h.program]
+  case atom r hr ts =>
+    have hh : (0 : Nat) < 0 := hr
+    omega
+  case neg φ ih =>
+    obtain_dep ⟨m, G, k, h, hc⟩ := ih hφ v hσ hv hF
+    obtain_dep ⟨l, H, r, g, hg⟩ := scompile_neg_l I hZF hω h.program h.root hc
+    exact ⟨l, H, r, h.comp I g, hg⟩
+  case conj φ ψ ih jh =>
+    obtain_dep ⟨m, G, k, h, hc⟩ := ih hφ.1 v hσ hv hF
+    obtain_dep ⟨l, H, r, g, hd⟩ := jh hφ.2 v hσ hv h.program
+    have hc' := hc.extend_l I hZF h.program g h.root
+    obtain_dep ⟨s, J, q, b, hb⟩ := sfm_and_l I hZF hω g.program (g.span k h.root) g.root
+    refine ⟨s, J, q, (h.comp I g).comp I b, fun X R hX E hE f hf ρ hρ => ?_⟩
+    simpa only [Definitional.Semantics.satisfies] using (hb X R E f hf).trans
+      (and_congr (hc' X R hX E hE f hf ρ hρ) (hd X R hX E hE f hf ρ hρ))
+  case disj φ ψ ih jh =>
+    obtain_dep ⟨m, G, k, h, hc⟩ := ih hφ.1 v hσ hv hF
+    obtain_dep ⟨l, H, r, g, hd⟩ := jh hφ.2 v hσ hv h.program
+    have hc' := hc.extend_l I hZF h.program g h.root
+    obtain_dep ⟨s, J, q, b, hb⟩ := sfm_or_l I hZF hω g.program (g.span k h.root) g.root
+    refine ⟨s, J, q, (h.comp I g).comp I b, fun X R hX E hE f hf ρ hρ => ?_⟩
+    simpa only [Definitional.Semantics.satisfies] using (hb X R E f hf).trans
+      (or_congr (hc' X R hX E hE f hf ρ hρ) (hd X R hX E hE f hf ρ hρ))
+  case imp φ ψ ih jh =>
+    obtain_dep ⟨m, G, k, h, hc⟩ := ih hφ.1 v hσ hv hF
+    obtain_dep ⟨l, H, r, g, hd⟩ := jh hφ.2 v hσ hv h.program
+    have hc' := hc.extend_l I hZF h.program g h.root
+    obtain_dep ⟨s, J, q, b, hb⟩ := sfm_imp_l I hZF hω g.program (g.span k h.root) g.root
+    refine ⟨s, J, q, (h.comp I g).comp I b, fun X R hX E hE f hf ρ hρ => ?_⟩
+    simpa only [Definitional.Semantics.satisfies] using (hb X R E f hf).trans
+      (imp_congr (hc' X R hX E hE f hf ρ hρ) (hd X R hX E hE f hf ρ hρ))
+  case iff φ ψ ih jh =>
+    obtain_dep ⟨m, G, k, h, hc⟩ := ih hφ.1 v hσ hv hF
+    obtain_dep ⟨l, H, r, g, hd⟩ := jh hφ.2 v hσ hv h.program
+    have hc' := hc.extend_l I hZF h.program g h.root
+    obtain_dep ⟨s, J, q, b, hb⟩ := sfm_iff_l I hZF hω g.program (g.span k h.root) g.root
+    refine ⟨s, J, q, (h.comp I g).comp I b, fun X R hX E hE f hf ρ hρ => ?_⟩
+    simpa only [Definitional.Semantics.satisfies] using (hb X R E f hf).trans
+      (iff_congr (hc' X R hX E hE f hf ρ hρ) (hd X R hX E hE f hf ρ hρ))
+  case existsE φ ih =>
+    obtain_dep ⟨τ, ht, htω⟩ := hω.1.2 σ hσ
+    have hV : ∀ i, M.mem (Fin.cases σ v i) τ :=
+      Fin.cases ht.predecessor_mem (fun i => (ht (v i)).mpr (Or.inl (hv i)))
+    obtain_dep ⟨m, G, k, h, hc⟩ := ih hφ (Fin.cases σ v) htω hV hF
+    obtain_dep ⟨l, H, r, g, hg⟩ := scompile_ex_l I hZF hω h.program h.root hσ
+      (fun i hi => by
+        have hh := hv i
+        rw [hi] at hh
+        balance [KP.mem_irrefl_d, ZF.modelsKP]) hc
+    exact ⟨l, H, r, h.comp I g, hg⟩
+  case forallE φ ih =>
+    obtain_dep ⟨τ, ht, htω⟩ := hω.1.2 σ hσ
+    have hV : ∀ i, M.mem (Fin.cases σ v i) τ :=
+      Fin.cases ht.predecessor_mem (fun i => (ht (v i)).mpr (Or.inl (hv i)))
+    obtain_dep ⟨m, G, k, h, hc⟩ := ih hφ (Fin.cases σ v) htω hV hF
+    obtain_dep ⟨l, H, r, g, hg⟩ := scompile_neg_l I hZF hω h.program h.root hc
+    obtain_dep ⟨s, J, q, b, hb⟩ := scompile_ex_l I hZF hω g.program g.root hσ
+      (fun i hi => by
+        have hh := hv i
+        rw [hi] at hh
+        balance [KP.mem_irrefl_d, ZF.modelsKP]) hg
+    obtain_dep ⟨z, K, w, e, he⟩ := scompile_neg_l I hZF hω b.program b.root hb
+    refine ⟨z, K, w, ((h.comp I g).comp I b).comp I e, fun X R hX E hE f hf ρ hρ => ?_⟩
+    have hh := he X R hX E hE f hf ρ hρ
+    simp only [Definitional.Semantics.satisfies] at hh ⊢
+    exact hh.trans ⟨fun hn x => Classical.byContradiction (fun hx => hn ⟨x, hx⟩), fun h ⟨x, hx⟩ => hx (h x)⟩
+
+/-- 原 AST 一次编译成实际内部公式码，并给出规范参数编号及全模型语义对应。 -/
+theoremₛ source_compile_l (hZF) .. (hω) {a d}
+    (φ : Formula a d) (hφ : φ.FreeClosed) : ∃ c n F k, ∃ v : Fin d → M.Domain,
+    Sformula_d I ω c n F k ∧ (∀ i, Num_d i.val (v i)) ∧ Scompile_d I ω n F k v φ := by
+  -- 有限组数码只在存在命题中取见证，不从存在性证明提取模型数据。
+  obtain_dep ⟨v, hv⟩ := Classical.axiomOfChoice (fun i : Fin d => num_exists_l (ZF.modelsKP hZF) i.val)
+  obtain ⟨σ, hσ⟩ := num_exists_l (ZF.modelsKP hZF) d
+  obtainₛ e, he := ⟪∅[M]⟫
+  have hf : Sfm_d I ω e e := ⟨num_mem_l hZF.1 hω (show Num_d 0 e from he),
+    Structure.IsSequenceOfLength.empty I he, fun _ _ h => h.elim fun p hp => (he p hp.2).elim⟩
+  obtain_dep ⟨n, F, k, h, hc⟩ := source_compile_core_l I hZF hω (source_core_l φ) (source_core_closed_l φ hφ)
+    v (num_mem_l hZF.1 hω hσ) (fun i => num_lt_l hZF.1 (hv i) hσ i.isLt) hf
+  obtain_dep ⟨c, hcF⟩ := I.total F k
+  exact_pack ⟨c, n, F, k, v, ⟨hcF, h.program, h.root⟩, hv,
+    fun X R hX E hE f hf ρ hρ => (hc X R hX E hE f hf ρ hρ).trans (source_core_sat_l φ ρ)⟩
+
+/-- 指定编码模型及原公式参数后，自动生成公式码、内部赋值和精确满足等价式。 -/
+theoremₛ source_satisfaction_l (hZF) {ω c X R} (hω)
+    (hM : Smdl_d I c X R) {d} (φ : Formula 1 d) (hφ : φ.FreeClosed)
+    (ρ : Env (smdl_structure_l I (R := R) hM.2.1) d) : ∃ a E f,
+      (∃ n F k, Sformula_d I ω a n F k) ∧ M.IsFunctionSpace I E ω X ∧ M.mem f E ∧
+        (Satisfies_d I ω c a f ↔ Formula.satisfies ρ φ) := by
+  obtain_dep ⟨a, n, F, k, v, ha, hv, hc⟩ := source_compile_l I hZF hω φ hφ
+  obtain_dep ⟨E, hE, _⟩ := senv_space_l I hZF ω hM.2.1
+  have hinj : Function.Injective v := by
+    intro i j he
+    have hj := hv j
+    rw [← he] at hj
+    balance [Fin.ext, num_injective_l, ZF.modelsKP, hv]
+  obtain_dep ⟨f, hf, hp⟩ := senv_params_l I hZF hE hM.2.1 v (fun i => (ρ.bound i).val) hinj
+    (fun i => num_mem_l hZF.1 hω (hv i)) (fun i => (ρ.bound i).property)
+  exact_pack ⟨a, E, f, ⟨n, F, k, ha⟩, hE, hf,
+    (satisfies_decode_l I hZF.1 hM ha hE).trans (hc X R hM.2.1 E hE f hf ρ hp)⟩
+
+end YesMetaZFC.SetTheory.Internal
+
+/-! ## 原程序的赋值与指令谓词 -/
+namespace YesMetaZFC.SetTheory.Internal
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+set_predicate_rule sfs_space := Formula.satisfies_isFunctionSpace_iff
+set_predicate_rule sfs_entry := Formula.satisfies_orderedPairMem_iff
+set_predicate_rule sfs_sat := ssat_sat_l
+set_predicate_rule sfs_eq := Formula.satisfies_extensionalEq_iff_eq
+set_predicate_rule sfs_op := sop_sat_l
+
+end YesMetaZFC.SetTheory.Internal
+
+/-! ## 限制编译的纯语法证书
+
+规则只检查原指令、新指令和旧根到新根的图。存在量词展开为
+∃vᵢ( vᵢ∈v_b ∧ ψ )，其中合取由两次取反和一次或非编码。
+证书不包含任何预设的真值保持断言。
+-/
+namespace YesMetaZFC.SetTheory.Internal
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+variable (k : Nat) in
+set_predicate Sr_at_d / sr_at_m (G r i j) in M using I, k :=
+  ⟪∃ c, sfs_entry(r, c, G) ∧ sfs_op(c, i, j)⟫
+
+set_predicate Sr_rule_d / sr_rule_m (b T G c u) in M using I :=
+  ⟪(∃ i j, sfs_op[0] (c, i, j) ∧ Sr_at_d[0] (G, u, i, j)) ∨
+    (∃ i j, sfs_op[1] (c, i, j) ∧ Sr_at_d[1] (G, u, i, j)) ∨
+    (∃ i j v w, sfs_op[2] (c, i, j) ∧ sfs_entry(i, v, T) ∧
+      sfs_entry(j, w, T) ∧ Sr_at_d[2] (G, u, v, w)) ∨
+    (∃ i j v a p q t, sfs_op[3] (c, i, j) ∧ sfs_entry(j, v, T) ∧
+      Sr_at_d[0] (G, a, i, b) ∧ Sr_at_d[2] (G, p, a, a) ∧ Sr_at_d[2] (G, q, v, v) ∧
+      Sr_at_d[2] (G, t, p, q) ∧ Sr_at_d[3] (G, u, i, t))⟫
+
+theoremₛ Sr_at_d.extend_l {ω m G l H z r i j} {a}
+    (h : Sr_at_d I a G r i j) (e : Sbuild_d I ω m G l H z) : Sr_at_d I a H r i j := by
+  obtain_dep ⟨c, hc, hs⟩ := h
+  exact ⟨c, ((e.cut.2 r c).mp hc).2, hs⟩
+
+theoremₛ Sr_rule_d.mono_l {b T U G H c u} (h : Sr_rule_d I b T G c u)
+    (map : ∀ i j, M.PairMember I i j T → M.PairMember I i j U)
+    (program : ∀ i j, M.PairMember I i j G → M.PairMember I i j H) : Sr_rule_d I b U H c u := by
+  have row {k r i j} (h : Sr_at_d I k G r i j) : Sr_at_d I k H r i j :=
+    h.elim fun c h => ⟨c, program r c h.1, h.2⟩
+  rcases h with ⟨i, j, hs, h⟩ | ⟨i, j, hs, h⟩ | ⟨i, j, v, w, hs, hi, hj, h⟩ |
+    ⟨i, j, v, a, p, q, t, hs, hj, ha, hp, hq, ht, hu⟩
+  · exact Or.inl ⟨i, j, hs, row h⟩
+  · exact Or.inr (Or.inl ⟨i, j, hs, row h⟩)
+  · exact Or.inr (Or.inr (Or.inl ⟨i, j, v, w, hs, map i v hi, map j w hj, row h⟩))
+  · exact Or.inr (Or.inr (Or.inr ⟨i, j, v, a, p, q, t, hs, map j v hj, row ha, row hp, row hq, row ht, row hu⟩))
+
+end YesMetaZFC.SetTheory.Internal
+
+/-! ## 保留指令位置的程序追加
+
+与语义构造器共享同一个原追加操作，额外返回实际新指令，供纯语法证书使用。
+-/
+namespace YesMetaZFC.SetTheory.Internal
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+theoremₛ sr_rel_add_l (hZF : M.Models ZF) {ω m G i j} (hω : M.IsOmega ω)
+    (hG : Sfm_d I ω m G) (hi : M.mem i ω) (hj : M.mem j ω) :
+    ∃ l H, Sbuild_d I ω m G l H m ∧ Sr_at_d I 0 H m i j := by
+  obtain_dep ⟨c, hc⟩ := sop_exists_l I (ZF.modelsKP hZF) 0 i j
+  obtain_dep ⟨l, H, h, row⟩ := sfm_node_build_l I hZF hω hG (Or.inl ⟨i, j, hc, hi, hj⟩)
+  exact_pack ⟨l, H, h, c, row, hc⟩
+
+theoremₛ sr_nor_add_l (hZF) {ω m G i j} (hω hG) (hi : M.mem i m) (hj : M.mem j m) :
+    ∃ l H, Sbuild_d I ω m G l H m ∧ Sr_at_d I 2 H m i j := by
+  obtain_dep ⟨c, hc⟩ := sop_exists_l I (ZF.modelsKP hZF) 2 i j
+  obtain_dep ⟨l, H, h, row⟩ := sfm_node_build_l I hZF hω hG (Or.inr (Or.inr (Or.inl ⟨i, j, hc, hi, hj⟩)))
+  exact_pack ⟨l, H, h, c, row, hc⟩
+
+theoremₛ sr_ex_add_l (hZF) {ω m G i j} (hω hG) (hi : M.mem i ω) (hj : M.mem j m) :
+    ∃ l H, Sbuild_d I ω m G l H m ∧ Sr_at_d I 3 H m i j := by
+  obtain_dep ⟨c, hc⟩ := sop_exists_l I (ZF.modelsKP hZF) 3 i j
+  obtain_dep ⟨l, H, h, row⟩ := sfm_node_build_l I hZF hω hG (Or.inr (Or.inr (Or.inr ⟨i, j, hc, hi, hj⟩)))
+  exact_pack ⟨l, H, h, c, row, hc⟩
+
+set_predicate Sr_and_d / sr_and_m (G t u v) in M using I :=
+  ⟪∃ a b, Sr_at_d[2] (G, a, u, u) ∧ Sr_at_d[2] (G, b, v, v) ∧ Sr_at_d[2] (G, t, a, b)⟫
+
+theoremₛ Sr_and_d.extend_l {ω m G l H z t u v} (h : Sr_and_d I G t u v)
+    (e : Sbuild_d I ω m G l H z) : Sr_and_d I H t u v := by
+  obtain_dep ⟨a, b, ha, hb, ht⟩ := h
+  exact ⟨a, b, ha.extend_l I e, hb.extend_l I e, ht.extend_l I e⟩
+
+theoremₛ sr_and_build_l (hZF) {ω m G u v} (hω hG) (hu : M.mem u m) (hv : M.mem v m) :
+    ∃ l H t, Sbuild_d I ω m G l H t ∧ Sr_and_d I H t u v := by
+  obtain_dep ⟨m₁, G₁, h₁, a₁⟩ := sr_nor_add_l I hZF hω hG hu hu
+  obtain_dep ⟨m₂, G₂, h₂, a₂⟩ := sr_nor_add_l I hZF hω h₁.program (h₁.span v hv) (h₁.span v hv)
+  obtain_dep ⟨l, H, h₃, a₃⟩ := sr_nor_add_l I hZF hω h₂.program (h₂.span m h₁.root) h₂.root
+  exact_pack ⟨l, H, m₂, (h₁.comp I h₂).comp I h₃, m, m₁, a₁.extend_l I (h₂.comp I h₃), a₂.extend_l I h₃, a₃⟩
+
+theoremₛ Sr_and_d.correct_l (hZF) {ω G m t u v X R E f}
+    (hG h) (hf : M.mem f E) :
+    Ssat_d I X R E G m t f ↔ Ssat_d I X R E G m u f ∧ Ssat_d I X R E G m v f := by
+  obtain_dep ⟨a, b, ha, hb, ht⟩ := h
+  obtain_dep ⟨ca, hca, oa⟩ := ha
+  obtain_dep ⟨cb, hcb, ob⟩ := hb
+  obtain_dep ⟨ct, hct, ot⟩ := ht
+  obtain_dep ⟨H, hH⟩ := seval_exists_l I hZF X R E G hG.2.1.1
+  rw [ssat_nor_l I hZF hG hH hct ot hf, ssat_nor_l I hZF hG hH hca oa hf,
+    ssat_nor_l I hZF hG hH hcb ob hf]
+  simp only [or_self, not_or, Classical.not_not]
+
+end YesMetaZFC.SetTheory.Internal
+
+/-! ## 任意内部有限组变量的合取编译
+
+沿内部 ω 实际追加成员指令及合取。归纳不变式使用可分离的满足关系公式，
+输出仍是原合法程序；不把内部变量数换成宿主 Nat。
+-/
+namespace YesMetaZFC.SetTheory.Internal
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+set_predicate Sg_all_d / sg_all_m (ω b n m G u) in M using I :=
+  ⟪∀ X R E f x, sfs_space(E, ω, X) → f ∈ E → sfs_entry(b, x, f) →
+    (sfs_sat(X, R, E, G, m, u, f) ↔ ∀ i y, i ∈ n → sfs_entry(i, y, f) → sfs_entry(y, x, R))⟫
+
+/-- 自动编译所有 i<n 的关系断言 R(vᵢ,v_b)，允许内部非标准的 n。 -/
+theoremₛ sg_all_build_l (hZF : M.Models ZF) {ω b n}
+    (hω : M.IsOmega ω) (hb : M.mem b ω) (hn : M.mem n ω) :
+    ∃ m G u, Sfm_d I ω m G ∧ M.mem u m ∧ Sg_all_d I ω b n m G u := by
+  let ρ : Env M 2 := ⟨Fin.cases b (fun _ => ω), fun _ => ω⟩
+  let φ : UnarySchema 2 := { code := closedₛ .existsE (.existsE (.existsE (.conj
+    (sfm_m (𝒞 := 𝒞) (.bound 5) (.bound 2) (.bound 1)) (.conj (.mem .newest (.bound 2))
+      (sg_all_m (𝒞 := 𝒞) (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest))))) }
+  have sat k : φ.denote ρ k ↔ ∃ m G u, Sfm_d I ω m G ∧ M.mem u m ∧ Sg_all_d I ω b k m G u := by
+    simp only [φ, schema_eval, Formula.satisfies_exists_iff, Formula.satisfies_conj_iff,
+      sfm_sat_l I hZF.1, Formula.satisfies_mem_iff, sg_all_sat_l I hZF.1]; rfl
+  apply (sat n).mp
+  refine_balance [hω.induction, ZF.separation_exists_d]
+  · intro e he
+    have empty : Sfm_d I ω e e := ⟨num_mem_l hZF.1 hω (show Num_d 0 e from he),
+      Structure.IsSequenceOfLength.empty I he, fun _ _ h => h.elim fun p hp => (he p hp.2).elim⟩
+    obtain_dep ⟨m, G, built, read⟩ := sfm_eq_l I hZF hω empty hb hb
+    refine (sat e).mpr ⟨m, G, e, built.program, built.root, fun X R E f x hE hf hbx => ?_⟩
+    exact (read X R E f x x hE hf hbx hbx).trans ⟨fun _ i _ hi => (he i hi).elim, fun _ => rfl⟩
+  · intro k hk ih l succ
+    obtain_dep ⟨m, G, u, hG, hu, all⟩ := (sat k).mp ih
+    obtain_dep ⟨m₁, G₁, add, read⟩ := sfm_rel_l I hZF hω hG hk hb
+    obtain_dep ⟨m₂, G₂, v, conj, both⟩ := sfm_and_l I hZF hω add.program (add.span u hu) add.root
+    refine (sat l).mpr ⟨m₂, G₂, v, conj.program, conj.root, fun X R E f x hE hf hbx => ?_⟩
+    obtain_dep ⟨y, hy, hky⟩ := ((hE f).mp hf).2.2 k hk
+    have old := (add.sat_l I hZF hG hu X R E f).symm.trans (all X R E f x hE hf hbx)
+    refine (both X R E f hf).trans ((and_congr old (read X R E f y x hE hf hky hbx)).trans ⟨?_, ?_⟩)
+    · rintro ⟨prev, last⟩ i z hi hiz
+      rcases (succ i).mp hi with hi | hi
+      · balance [prev]
+      · have eq := hZF.1.eq_of_same_members i k hi
+        subst i
+        exact ((hE f).mp hf).1.2 k z y hiz hky ▸ last
+    · intro full
+      exact ⟨fun i z hi hiz => full i z ((succ i).mpr (Or.inl hi)) hiz, full k y succ.predecessor_mem hky⟩
+
+end YesMetaZFC.SetTheory.Internal
+
+/-! ## 原公式的有限参数编译
+
+原公式只编译一次。参数存入实际内部有限函数，零号位置留给待定义对象；
+列外统一取空集。语义证书同时覆盖全部包含参数的集合结构及全部候选对象。
+-/
+namespace YesMetaZFC.SetTheory.Internal
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+/-- 有限原参数产生内部公式码和参数列，证书对载体、关系及候选值统一成立。 -/
+theoremₛ source_finite_compile_l (hZF : M.Models ZF) {ω e B} (hω : M.IsOmega ω)
+    (he : Num_d 0 e) (heB : M.mem e B) {d} (φ : Formula 1 (d+1)) (hφ : φ.FreeClosed)
+    (p : Fin d → M.Domain) (hp : ∀ i, M.mem (p i) B) :
+    ∃ a n s, (∃ m F k, Sformula_d I ω a m F k) ∧ M.mem n ω ∧
+      M.IsSetFunctionFromTo I s n B ∧
+      ∀ X c R (hM : Smdl_d I c X R), M.MemberSubset B X →
+        ∀ η : Env (smdl_structure_l I (R := R) hM.2.1) d,
+          (∀ i, (η.bound i).val = p i) → ∀ y : (smdl_structure_l I (R := R) hM.2.1).Domain,
+            (Ssk_wit_d I ω c X e a e s y.val ↔ Formula.satisfies (η.push y) φ) := by
+  obtain_dep ⟨a, m, F, k, v, ha, hv, hc⟩ := source_compile_l I hZF hω φ hφ
+  obtain_dep ⟨n, hn⟩ := num_exists_l (ZF.modelsKP hZF) (d+1)
+  obtainₛ D, hD := ⟪n ⟶ B⟫ using I
+  have hinj : Function.Injective v := by
+    intro i j h
+    exact Fin.ext (num_injective_l (ZF.modelsKP hZF) (hv i) (h.symm ▸ hv j))
+  obtain_dep ⟨s, hsD, hs⟩ := senv_params_l I hZF hD ⟨e, heB⟩ v (Fin.cases e p) hinj
+    (fun i => num_lt_l hZF.1 (hv i) hn i.isLt) (Fin.cases heB hp)
+  have hsB := (hD s).mp hsD
+  have hnω := num_mem_l hZF.1 hω hn
+  have heω := num_mem_l hZF.1 hω he
+  have hv0 : v 0 = e := num_unique_l hZF.1 (hv 0) he
+  refine_pack ⟨a, n, s, ⟨m, F, k, ha⟩, hnω, hsB, ?_⟩
+  intro X c R hM hBX η hη y
+  have hsX : M.IsSetFunctionFromTo I s n X :=
+    ⟨hsB.1, hsB.2.1, fun i hi => (hsB.2.2 i hi).elim fun z hz => ⟨z, hBX z hz.1, hz.2⟩⟩
+  obtain_dep ⟨f, hf, hfX⟩ := senv_fill_exists_l I hZF hsX (hBX e heB)
+  obtain_dep ⟨g, hg, hgX⟩ := senv_update_exists_l I hZF hfX heω y.property
+  obtainₛ E, hE := ⟪ω ⟶ X⟫ using I
+  refine (ssk_wit_decode_l I hZF.1 hnω hsX hf hg).trans
+    ((satisfies_decode_l I hZF.1 hM ha hE).trans
+      (hc X R hM.2.1 E hE g ((hE g).mpr hgX) (η.push y) ?_))
+  refine Fin.cases ?_ (fun i => ?_)
+  · exact (hg.2 (v 0) y.val).mpr (Or.inl ⟨hv0, rfl⟩)
+  · have hne : v i.succ ≠ e := by
+      intro h
+      have hh := num_injective_l (ZF.modelsKP hZF) (hv i.succ) (h.symm ▸ he)
+      simp only [Fin.val_succ] at hh
+      omega
+    exact (hg.2 (v i.succ) (η.bound i).val).mpr (Or.inr ⟨hne,
+      (hf.2 (v i.succ) (η.bound i).val).mpr ⟨num_mem_l hZF.1 hω (hv i.succ),
+        Or.inl ⟨num_lt_l hZF.1 (hv i.succ) hn i.succ.isLt, (hη i).symm ▸ hs i.succ⟩⟩⟩)
+
+end YesMetaZFC.SetTheory.Internal

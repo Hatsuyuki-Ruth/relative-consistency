@@ -1,0 +1,74 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.SetTheory.InnerModel.OD.Definition
+public import YesMetaZFC.Tactic.DSL.SetTheory.Predicate
+
+@[expose] public section
+
+/-! # 序数可定义的实际偏函数图
+
+将原二元公式的唯一值部分限制到一个真实累积层，得到 OD 偏函数。它为固定
+集合参数的定义提供统一内部编码，输入集合不必属于 OD。
+-/
+namespace YesMetaZFC.SetTheory.InnerModel
+open Definitional.Project
+universe u
+variable {M : Structure.{u}}
+
+noncomputable def od_unique_s {n} (φ : BinarySchema n) : BinarySchema n where
+  code := closedₛ[by simp -implicitDefEqProofs [Definitional.Formula.FreeClosed]] .conj φ.code.erase (.forallE (.imp
+    (binary_pred_m φ (fun i => .bound ⟨i.val+3, by omega⟩) (.bound 2) .newest)
+    (Formula.extensionalEq .newest (.bound 1))))
+
+theoremₛ od_unique_sat_l (hE : Extensional M) {n} (φ : BinarySchema n) (ρ : Env M n) (a x : M.Domain) :
+    (od_unique_s φ).denote ρ a x ↔ φ.denote ρ a x ∧ ∀ y, φ.denote ρ a y → y = x := by
+  simp only [od_unique_s, schema_eval, Formula.satisfies_conj_iff, Formula.satisfies_forall_iff,
+    Formula.satisfies_imp_iff, binary_pred_sat_l, Formula.satisfies_extensionalEq_iff_eq hE]
+  rfl
+
+variable (I : kpair_convention_l.Interpretation M) {n : Nat} (φ : BinarySchema n) in
+set_predicate Od_graph_d / od_graph_m (e:assign[n] V F) in M using I, φ :=
+  ⟪Formula.satisfies_isRelation_iff(F) ∧
+    (∀ a x, Formula.satisfies_orderedPairMem_iff(a, x, F) ↔ a ∈ V ∧ x ∈ V ∧ binary_pred_sat_l(e, a, x))⟫
+
+@[simp] theoremₛ od_graph_closed_l {n d} (φ) (e : Fin n → Term d) (V F : Term d)
+    (he : ∀ i, (e i).freeSupport = []) (hV : V.freeSupport = []) (hF : F.freeSupport = []) :
+    (od_graph_m φ e V F).FreeClosed := by balance [od_graph_m_freeClosed]
+
+noncomputable def od_graph_s {n} (φ : BinarySchema n) : UnarySchema (n+1) := {
+  code := closedₛ .existsE (.conj (v_m kpair_convention_l (.bound 2) .newest)
+    (od_graph_m φ (fun i => .bound ⟨i.val+3, by omega⟩) .newest (.bound 1))) }
+
+theoremₛ od_graph_schema_l (I : kpair_convention_l.Interpretation M) (hE) ..
+    (φ ρ) (a F : M.Domain) :
+    (od_graph_s φ).denote (ρ.push a) F ↔ ∃ V, V_d I a V ∧ Od_graph_d I φ ρ V F := by
+  simp only [od_graph_s, schema_eval, Formula.satisfies_exists_iff, Formula.satisfies_conj_iff,
+    v_sat_l I hE, od_graph_sat_l I]
+  rfl
+
+/-- 只要某行唯一指定 x，就有一个 OD 偏函数在该行取值 x。 -/
+theoremₛ od_graph_exists_l (hZF : M.Models ZF) (I)
+    .. (φ ρ) (hρ : ∀ i, M.IsOrdinal (ρ.bound i))
+    {A x} (hx : ∀ y, φ.denote ρ A y ↔ y = x) :
+    ∃ F, Od_d F ∧ M.IsSetFunction I F ∧ M.PairMember I A x F := by
+  obtainₛ P, hP := ⟪{A, x}⟫
+  obtain_dep ⟨a, V, hv, hp⟩ := ZF.v_cover_l I hZF P
+  have ht := v_transitive_l I hv
+  let ψ := od_unique_s φ
+  obtain_dep ⟨F, hf, hF⟩ := ZF.exists_setRelationOn_of_denote hZF I ψ ρ V
+  have graph : Od_graph_d I ψ ρ V F := ⟨hf.1, hF⟩
+  have hOD : Od_d F := by
+    apply od_of_unique_l hZF (od_graph_s ψ) (ρ.push a) (Fin.cases (v_ordinal_l I hv) hρ)
+    intro G
+    refine (od_graph_schema_l I hZF.1 ψ ρ a G).trans ⟨?_, fun he => he.symm ▸ ⟨V, hv, graph⟩⟩
+    rintro ⟨W, hw, hg⟩
+    have eq := ZF.v_unique_l I hZF hw hv; subst W
+    exact hg.1.eq_of_pairMember_iff hZF.1 hf.1 (fun u y => (hg.2 u y).trans (hF u y).symm)
+  refine ⟨F, hOD, ⟨hf.1, fun u y z hy hz => ?_⟩, ?_⟩
+  · exact ((od_unique_sat_l hZF.1 φ ρ u z).mp ((hF u z).mp hz).2.2).2 y
+      ((od_unique_sat_l hZF.1 φ ρ u y).mp ((hF u y).mp hy).2.2).1
+  · exact (hF A x).mpr ⟨ht P hp A ((hP A).mpr (Or.inl rfl)), ht P hp x ((hP x).mpr (Or.inr rfl)),
+      (od_unique_sat_l hZF.1 φ ρ A x).mpr ⟨(hx x).mpr rfl, fun y hy => (hx y).mp hy⟩⟩
+
+end YesMetaZFC.SetTheory.InnerModel

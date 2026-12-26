@@ -1,0 +1,132 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.SetTheory.LargeCardinal.Cardinals.SourceProjection
+public import YesMetaZFC.SetTheory.Filter.Projection
+
+@[expose] public section
+
+/-! # 任意两个载体之间的实际超滤推前 -/
+namespace YesMetaZFC.SetTheory.LargeCardinal
+open Definitional.Project Internal InnerModel
+universe u
+variable {M : Structure.{u}}
+
+/-- 实际逆像由分离给出，因而后续函数列无需逐项选择逆像。 -/
+theoremₛ ed_pull_l (hZF : M.Models ZF) (X f A : M.Domain) :
+    ∃ B, FilterZF.Pull_d X f A B := by
+  obtainₛ B, hB := ⟪x ∈ X | ∃ y ∈ A, rd_entry0_sat_l(x, y, f)⟫
+  exact ⟨B, hB⟩
+
+/-- 全幂集上的实际推前方程，源和目标各用其原载体。 -/
+set_predicate Ed_push_d / ed_push_m (X Y U f V) in M :=
+  ⟪∀ A, A ∈ V ↔ A ⊆ Y ∧ ∃ B ∈ U, FilterZF.pull_sat_l(X,f,A,B)⟫
+
+theoremₛ Ed_push_d.member_l (hE : Extensional M) {X Y U f V A B}
+    (h : Ed_push_d X Y U f V) (hA : M.MemberSubset A Y) (hB : FilterZF.Pull_d X f A B) :
+    M.mem A V ↔ M.mem B U := by
+  refine ⟨fun hA => ?_, fun hB' => (h A).mpr ⟨hA, B, hB', hB⟩⟩
+  obtain_dep ⟨C, hC, hc⟩ := ((h A).mp hA).2
+  exact hE.eq_of_same_members C B (fun x => (hc x).trans (hB x).symm) ▸ hC
+
+/-- 任意实际函数的推前仍为全幂集上的超滤；所有集合和逆像都内部构造。 -/
+theoremₛ ed_push_measure_l (hZF) {X Y U f}
+    (hU : FilterZF.Maximal_d (ℳ := M) X U) (hf : Fn0_d X Y f) :
+    ∃ V, Ed_push_d X Y U f V ∧ FilterZF.Maximal_d (ℳ := M) Y V := by
+  obtainₛ Q, hQ := ⟪𝒫(X)⟫
+  obtainₛ V, spec := ⟪A ∈ 𝒫(Y) | ∃ C ∈ U, FilterZF.Pull_d(X, f, A, C)⟫
+  change Ed_push_d X Y U f V at spec
+  have up {A B C D} (hAB : M.MemberSubset A B)
+      (hC : FilterZF.Pull_d X f A C) (hD : FilterZF.Pull_d X f B D) :
+      M.MemberSubset C D := fun x hx =>
+    (hD x).mpr (((hC x).mp hx).imp_right fun ⟨y, hy, hxy⟩ => ⟨y, hAB y hy, hxy⟩)
+  have hF : FilterZF.IsFilter_d (ℳ := M) Y V := by
+    refine ⟨fun A hA => ((spec A).mp hA).1, ?_, ?_, ?_⟩
+    · apply (spec Y).mpr
+      refine ⟨fun _ hx => hx, X, hU.1.2.1, fun x => ?_⟩
+      exact ⟨fun hx => ⟨hx, hf.2.1 x hx⟩, And.left⟩
+    · intro A B hA hAB hB
+      obtain_dep ⟨C, hCU, hC⟩ := ((spec A).mp hA).2
+      obtain_dep ⟨D, hD⟩ := ed_pull_l hZF X f B
+      exact (spec B).mpr ⟨hB, D, hU.1.2.2.1 C D hCU (up hAB hC hD)
+        (fun x hx => ((hD x).mp hx).1), hD⟩
+    · intro A B hA hB
+      obtain_dep ⟨C, hCU, hC⟩ := ((spec A).mp hA).2
+      obtain_dep ⟨D, hDU, hD⟩ := ((spec B).mp hB).2
+      obtainₛ E, hE := ⟪z ∈ A | z ∈ B⟫
+      obtain_dep ⟨F, hF⟩ := ed_pull_l hZF X f E
+      have bound : M.MemberSubset E Y := fun x hx => ((spec A).mp hA).1 x ((hE x).mp hx).1
+      have inter : ∀ x, M.mem x F ↔ M.mem x C ∧ M.mem x D := by
+        intro x
+        refine ⟨?_, ?_⟩
+        · rintro hx
+          obtain_dep ⟨hx, y, hy, hxy⟩ := (hF x).mp hx
+          exact ⟨(hC x).mpr ⟨hx, y, ((hE y).mp hy).1, hxy⟩,
+            (hD x).mpr ⟨hx, y, ((hE y).mp hy).2, hxy⟩⟩
+        · rintro ⟨hc, hd⟩
+          obtain_dep ⟨hx, y, hy, hxy⟩ := (hC x).mp hc
+          obtain_dep ⟨_, z, hz, hxz⟩ := (hD x).mp hd
+          have eq := hf.2.2 x hx z (hf.bound_l hxz).2 y (hf.bound_l hxy).2 hxz hxy
+          exact (hF x).mpr ⟨hx, y, (hE y).mpr ⟨hy, eq ▸ hz⟩, hxy⟩
+      exact ⟨E, (spec E).mpr ⟨bound, F, FilterZF.inter_mem_d hU.1 hCU hDU inter, hF⟩,
+        fun x hx => ((hE x).mp hx).1, fun x hx => ((hE x).mp hx).2⟩
+  refine ⟨V, spec, FilterZF.maximal_of_decides_d (ZF.modelsKP hZF) hF ?_ ?_⟩
+  · intro A hA
+    obtain_dep ⟨B, hBU, hB⟩ := ((spec A).mp hA).2
+    obtain_dep ⟨x, hx⟩ := hU.2.1 B hBU
+    balance via [hB]
+  · intro A B hA hB
+    obtain_dep ⟨C, hC⟩ := ed_pull_l hZF X f A
+    obtain_dep ⟨D, hD⟩ := ed_pull_l hZF X f B
+    have comp : ∀ x, M.mem x D ↔ M.mem x X ∧ ¬ M.mem x C := by
+      intro x
+      refine ⟨?_, ?_⟩
+      · rintro hx
+        obtain_dep ⟨hx, y, hy, hxy⟩ := (hD x).mp hx
+        refine ⟨hx, fun hc => ?_⟩
+        obtain_dep ⟨_, z, hz, hxz⟩ := (hC x).mp hc
+        have eq := hf.2.2 x hx z (hf.bound_l hxz).2 y (hf.bound_l hxy).2 hxz hxy
+        exact ((hB y).mp hy).2 (eq ▸ hz)
+      · rintro ⟨hx, hc⟩
+        obtain_dep ⟨y, hy, hxy⟩ := hf.2.1 x hx
+        exact (hD x).mpr ⟨hx, y, (hB y).mpr ⟨hy,
+          fun ha => hc ((hC x).mpr ⟨hx, y, ha, hxy⟩)⟩, hxy⟩
+    exact (FilterZF.maximal_decides_d (ZF.modelsKP hZF) hQ hU
+      (fun x hx => ((hC x).mp hx).1) comp).elim
+      (fun hc => Or.inl ((spec.member_l hZF.1 hA hC).mpr hc))
+      (fun hd => Or.inr ((spec.member_l hZF.1 (fun x hx => ((hB x).mp hx).1) hD).mpr hd))
+
+/-- 短交与逆像交换：推前保持原完备度，不增加任何选择要求。 -/
+theoremₛ ed_push_complete_l (hZF) {X Y L U f V}
+    (hU : FilterZF.IsFilter_d (ℳ := M) X U) (hf h) (hc : Ed_complete_d L X U) : Ed_complete_d L Y V := by
+  intro μ hμ F hF
+  let I := kp_pair_l (ZF.modelsKP hZF)
+  -- 逆像唯一，所以替换公理直接给出整列逆像；此处不调用选择公理。
+  obtainₛ (point) G, hG, spec := ⟪i ∈ μ ↦ B ∈ U | ∃ A, Rd_entry_d(i, A, F) ∧ FilterZF.Pull_d(X, f, A, B)⟫ using I
+  case value =>
+    intro i hi
+    obtain_dep ⟨A, _, hiA⟩ := hF.2.1 i hi
+    obtain_dep ⟨B, hB⟩ := ed_pull_l hZF X f A
+    refine ⟨B, ?_, ⟨A, hiA, hB⟩, ?_⟩
+    · exact (h.member_l hZF.1 ((h A).mp (hF.bound_l hiA).2).1 hB).mp (hF.bound_l hiA).2
+    · intro C hC
+      obtain_dep ⟨A', hiA', hC⟩ := hC
+      have eq := hF.2.2 i hi A' (hF.bound_l hiA').2 A (hF.bound_l hiA).2 hiA' hiA
+      exact hZF.1.eq_of_same_members B C fun x => (hB x).trans ((eq ▸ hC) x).symm
+  obtain_dep ⟨E, hEU, hE⟩ := hc μ hμ G (fn0_of_function_l (ZF.modelsKP hZF) hG)
+  obtainₛ A, ha := ⟪x ∈ Y | Ed_all_d(μ, V, F, x)⟫
+  obtain_dep ⟨B, hB⟩ := ed_pull_l hZF X f A
+  refine ⟨A, (h.member_l hZF.1 (fun x hx => ((ha x).mp hx).1) hB).mpr
+    (hU.2.2.1 E B hEU ?_ (fun x hx => ((hB x).mp hx).1)), ha⟩
+  intro x hx
+  obtain_dep ⟨hxX, hxE⟩ := (hE x).mp hx
+  obtain_dep ⟨y, hyX, hxy⟩ := hf.2.1 x hxX
+  refine (hB x).mpr ⟨hxX, y, (ha y).mpr ⟨hyX, fun i hi C hCV hiC => ?_⟩, hxy⟩
+  obtain_dep ⟨D, hDU, hiD⟩ := hG.2.2 i hi
+  obtain_dep ⟨C', hiC', hd⟩ := ((spec i D).mp hiD).2
+  have eq := hF.2.2 i hi C' (hF.bound_l hiC').2 C hCV hiC' hiC
+  obtain_dep ⟨_, z, hz, hxz⟩ := (hd x).mp (hxE i hi D hDU hiD)
+  have ez := hf.2.2 x hxX z (hf.bound_l hxz).2 y hyX hxz hxy
+  exact eq ▸ ez ▸ hz
+
+end YesMetaZFC.SetTheory.LargeCardinal

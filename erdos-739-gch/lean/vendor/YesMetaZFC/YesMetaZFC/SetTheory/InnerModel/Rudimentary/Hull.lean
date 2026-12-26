@@ -1,0 +1,69 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.SetTheory.InnerModel.Rudimentary.Closure
+
+@[expose] public section
+
+/-! # 最小闭包的 Σ₁ 公开接口 -/
+
+namespace YesMetaZFC.SetTheory.InnerModel
+open Definitional.Project
+universe u
+variable {M : Structure.{u}}
+
+noncomputable def Rd_closure_d (U C : M.Domain) : Prop := ∃ ω, Omega0_d ω ∧ Rd_iter_d U ω C
+
+noncomputable def rd_closure_s : S1_binary 0 where
+  matrix := {
+    code := closedₛ[by simp -implicitDefEqProofs [Definitional.Formula.FreeClosed]] Formula.existsMem .newest (.conj (omega0_m .newest)
+      ((rc_value_s rd_iter_op_s).matrix_m (fun _ => .bound 3) .newest (.bound 2) (.bound 1)))
+    delta0 := deltaₛ .existsMem _ (.conj (omega0_delta_l _)
+      ((rc_value_s rd_iter_op_s).matrix.delta0.bind_l _)) }
+
+theoremₛ rd_closure_sat_l (hE : Extensional M) (ρ : Env M 0) (U C : M.Domain) :
+    rd_closure_s.schema.denote ρ U C ↔ Rd_closure_d U C := by
+  have hc ω T : (rc_value_s rd_iter_op_s).matrix_binary.toBinarySchema.denote
+      ((⟨fun _ => U, ρ.free⟩ : Env M 1).push ω) C T ↔
+      ∃ A F, Rc_cert_d rd_iter_op_s (rd_seed_env_l U) A F T ∧ M.mem ω A ∧ Rd_entry_d ω C F := by
+    apply Iff.trans ?_ (rc_matrix_sat_l hE rd_iter_op_s (rd_seed_env_l U) ω C T)
+    rfl
+  rw [S1_binary.sat_l]
+  simp only [schema_read, rd_closure_s, Formula.satisfies_existsMem_iff, Formula.satisfies_conj_iff,
+    omega0_sat_l hE, S1_binary.matrix_sat_l]
+  change (∃ T ω, M.mem ω T ∧ Omega0_d ω ∧
+    (rc_value_s rd_iter_op_s).matrix_binary.toBinarySchema.denote
+      ((⟨fun _ => U, ρ.free⟩ : Env M 1).push ω) C T) ↔ _
+  simp only [hc]
+  exact ⟨fun ⟨T, ω, _, hω, A, F, hF, ha, hy⟩ => ⟨ω, hω, T, A, F, hF, ha, hy⟩,
+    fun ⟨ω, hω, T, A, F, hF, ha, hy⟩ => ⟨T, ω, hF.trans A hF.domain ω ha, hω, A, F, hF, ha, hy⟩⟩
+
+theoremₛ rd_closure_exists_l (hM : M.Models KPi) (U) : ∃ C, Rd_closure_d U C := by
+  obtain ⟨ω, hω⟩ := omega0_exists_l hM
+  balance via [rd_iter_exists_l hM U ω]
+
+/-- 闭包、包含性和最小性均是已经证明的结论，而非构造的输入合同。 -/
+theoremₛ rd_closure_spec_l (hM) {U C} (hc : Rd_closure_d U C) :
+    Rd_closed_d C ∧ M.MemberSubset U C ∧
+      ∀ D, Rd_closed_d D → M.MemberSubset U D → M.MemberSubset C D := by
+  obtain_dep ⟨ω, hω, hc⟩ := hc
+  have hs := rd_iter_omega_closed_l hM hω hc
+  exact ⟨hs.1, hs.2, fun _ hd hu => rd_iter_le_l hM hd hu hc⟩
+
+theoremₛ rd_closure_unique_l (hM) {U C D}
+    (hc) (hd : Rd_closure_d U D) : C = D := by
+  have hc := rd_closure_spec_l hM hc
+  have hd := rd_closure_spec_l hM hd
+  exact (KPi.models_iff_l.mp hM).1.1.eq_of_same_members C D
+    (fun t => ⟨hc.2.2 D hd.1 hd.2.1 t, hd.2.2 C hc.1 hc.2.1 t⟩)
+
+theoremₛ rd_closure_transitive_l (hM) ..
+    (hu : M.TransitiveSet U) (hc) : M.TransitiveSet C :=
+  hc.elim fun _ h => rd_iter_transitive_l hM hu h.2
+
+theoremₛ rd_closure_mono_l (hM) {U V C D} (huv : M.MemberSubset U V)
+    (hc) (hd : Rd_closure_d V D) : M.MemberSubset C D :=
+  (rd_closure_spec_l hM hc).2.2 D (rd_closure_spec_l hM hd).1
+    (fun t ht => (rd_closure_spec_l hM hd).2.1 t (huv t ht))
+
+end YesMetaZFC.SetTheory.InnerModel

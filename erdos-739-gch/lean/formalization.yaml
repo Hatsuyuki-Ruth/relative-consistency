@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: "The relative consistency of a chromatic gap under GCH (Erdős 739)"
+  description: >-
+    Galvin asked whether every infinite cardinal below a graph's chromatic
+    number occurs as the chromatic number of a subgraph. We prove in Lean
+    that if ZFC has a model, then ZFC has a model in which the generalized
+    continuum hypothesis (GCH) holds and Galvin's assertion fails. In this
+    model a triangle-free graph on ω₂ has chromatic number ℵ₂. Every
+    ℵ₁-colourable subgraph is countably colourable, so no subgraph has
+    chromatic number ℵ₁, even if we delete both vertices and edges.
+    Both forcing stages preserve GCH, cardinals and cofinalities.
+  authors: ["Ruth Wang"]
+  responsible_maintainers: ["Ruth Wang"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.LO, math.CO]
+  msc2020: ["03E35", "05C63"]
+
+sources:
+  - title: "Chromatic gaps at double successors under GCH"
+    authors: ["GPT-6.3 Astra"]
+    type: paper
+    id: "erdos-739-gch/paper/galvin-simultaneous-lean.pdf"
+    location: "December 2026 research draft, Lean edition, §§1–7, Theorem 1 and Corollary 7"
+    relationship: formalizes
+    note: >-
+      The informal proof preceded the Lean development. References L1–L16
+      link the paper to the formal proofs. The selected theorem states the
+      relative consistency result that follows from Theorem 1. The library
+      also proves the stronger graph properties and Corollary 7. Priority
+      for the GCH result is unknown.
+  - title: "Erdős Problems, problem 739"
+    type: other
+    id: "https://www.erdosproblems.com/739"
+    contributors:
+      - name: Fred Galvin
+        role: problem proposer
+    relationship: background
+    note: >-
+      The catalogue states Galvin's question for arbitrary subgraphs.
+      We study the relative consistency of a negative answer under GCH.
+  - title: "Chromatic numbers of subgraphs"
+    authors: [Fred Galvin]
+    type: paper
+    id: "https://doi.org/10.1007/BF02276099"
+    location: "Periodica Mathematica Hungarica 4 (1973), 117–119"
+    relationship: background
+    note: "Source of the question about intermediate chromatic numbers."
+  - title: "Consistency results on infinite graphs"
+    authors: [Péter Komjáth]
+    type: paper
+    id: "https://doi.org/10.1007/BF02772573"
+    location: "Israel Journal of Mathematics 61 (1988), Theorem 1"
+    relationship: background
+    note: >-
+      Komjáth constructed an ℵ₂-chromatic graph with no ℵ₁-chromatic
+      subgraph in a model where the continuum is ℵ₃. Both forcing stages
+      in the present construction preserve GCH.
+  - title: "The chromatic number of infinite graphs — A survey"
+    authors: [Péter Komjáth]
+    type: paper
+    id: "https://doi.org/10.1016/j.disc.2010.11.004"
+    location: "Discrete Mathematics 311 (2011), 1448–1450"
+    relationship: background
+    note: "Historical context for the earlier consistency result cited in §1."
+  - title: "Incompactness for chromatic numbers of graphs"
+    authors: [Saharon Shelah]
+    type: paper
+    id: "https://doi.org/10.1017/CBO9780511983917.030"
+    location: "A Tribute to Paul Erdős (1990), Theorem 4.1"
+    relationship: background
+    note: >-
+      Section 1 cites Shelah's positive result in the constructible universe
+      L for graphs of size and chromatic number ℵ₂ with target ℵ₁. The
+      formal proof of relative consistency does not use this result.
+
+related_formalizations:
+  - id: "https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5"
+    relationship: builds-on
+    note: >-
+      YesMetaZFC supplies first-order syntax, soundness and completeness,
+      constructibility and forcing over models of ZFC. The project uses a
+      local port of 684 modules to Lean's module system. The changes are
+      documented in vendor/YesMetaZFC/README.md. Erdos739/ defines the two
+      forcing orders and proves the chromatic gap.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/739.lean#L98-L103"
+    relationship: other
+    note: >-
+      Erdos739.erdos_739.variants.gch states an implication about graphs in
+      Lean's ambient universe. Here the graph quantifiers range over sets
+      inside a model. The relative consistency proof settles neither the
+      ambient implication nor its negation.
+
+status:
+  scope: >-
+    Comparator checks one theorem, Erdos739.Palomar.relativeConsistency.
+    Its only premise is the existence of a first-order model of ZFC.
+    The library proves Con(ZFC) → Con(ZFC + GCH + ¬Galvin) and, assuming
+    Con(ZFC), nonderivability of Galvin's assertion from ZFC + GCH.
+    The formalization excludes the positive result in L and the forcing
+    arguments for Theorems 8 and 9. It proves neither the consistency of
+    ZFC itself nor full independence of Galvin's assertion.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Erdos739.Palomar.relativeConsistency
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+alignment:
+  - declaration: Erdos739.Palomar.relativeConsistency_iff
+    file: Solution.lean
+    note: >-
+      Soundness and completeness identify model existence with syntactic
+      consistency on both sides. The ZFC schemes range over finite formulas
+      with parameters. Graphs, cardinals, palettes and colourings are all
+      internal to the model.
+  - declaration: Erdos739.Direct.relativeConsistency
+    file: Erdos739/DirectConstruction.lean
+    note: >-
+      This is the syntactic implication used by the Solution. The same file
+      derives Erdos739.Direct.not_derives_galvin.
+  - declaration: Erdos739.Direct.theoremOne
+    file: Erdos739/TheoremOne.lean
+    note: >-
+      Theorem 1 gives both forcing orders and proves that they preserve
+      cardinals, cofinalities and GCH. Assuming Con(ZFC), the theorem
+      Erdos739.Direct.countermodel obtains a starting model and realizes
+      both generics.
+  - declaration: Erdos739.Direct.FinalOrder.gap
+    file: Erdos739/GenericGap.lean
+    note: >-
+      The generic graph witnesses the gap at ℵ₁. At each vertex the earlier
+      neighbours, if any, form a cofinal sequence of order type ω₁.
+  - declaration: Erdos739.corollary7
+    file: Erdos739/Bounded.lean
+    note: >-
+      A subgraph is countably colourable if each vertex keeps only a bounded
+      part of its earlier neighbourhood. The bound may vary with the vertex.
+
+fidelity:
+  divergences: >-
+    The draft describes a forcing extension of a universe satisfying ZFC + GCH.
+    The Lean forcing theorem starts with an externally countable model of that
+    theory. The model need be neither transitive nor externally well-founded.
+    Erdos739.Forcing.initial uses Gödel's constructible universe and
+    completeness to obtain this starting model from Con(ZFC). The Challenge
+    assumes only that ZFC has a model. Its conclusion asserts the existence
+    of a model of ZFC + GCH with a counterexample. The supporting theorems
+    specify the cardinals and give a triangle-free witness. In the preparation
+    step the paper uses a Δ-system. The Lean proof finds a compatible pair directly.
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        GPT-6.3 Astra wrote the mathematical argument in the manuscript,
+        summarized it in the report and linked both documents to the
+        corresponding Lean declarations.
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        GPT-6.3 Astra ported the required YesMetaZFC modules and formalized
+        the two forcing stages, the graph construction and the relative
+        consistency argument. It also wrote the standalone statement,
+        proved its equivalence to the syntactic formulation and checked
+        the proofs with Lean 4.36.0, Lake and Comparator.
+  notes: >-
+    GPT-6.3 Astra developed the mathematical construction and formalized
+    it in Lean under the project author's general guidance.
+
+review:
+  status: unchecked
+  notes: >-
+    No independent human or peer review is recorded. The clean build
+    produced 414 axiom reports. The only sorry marks the theorem to prove
+    in Challenge.lean. All six kernels accepted the Solution in the recorded
+    sandboxed run of lake comparator --paranoid (../verification/comparator.log).
+    Lean and Nanoda also checked a separate export of eight library results
+    and their dependencies (../verification/checker.log). An independent
+    review of how well the definitions capture the intended mathematics
+    remains outstanding.

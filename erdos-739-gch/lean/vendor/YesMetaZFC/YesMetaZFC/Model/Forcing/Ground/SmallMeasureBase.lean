@@ -1,0 +1,79 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.Model.Forcing.Names.CheckPools
+public import YesMetaZFC.Model.Forcing.Ground.TreeShift
+public import YesMetaZFC.SetTheory.LargeCardinal.Cardinals.DiagonalMeasure
+public import YesMetaZFC.Tactic.DSL.SetTheory.Predicate
+
+@[expose] public section
+
+/-! # 小强迫中的旧测度基 -/
+namespace YesMetaZFC.Model.Forcing.Internal
+open SetTheory SetTheory.Definitional.Project InnerModel LargeCardinal
+universe u
+variable {M : Structure.{u}} {B R z b : M.Domain} {G : M.Domain → Prop}
+variable {Z : M.Models ZF}
+
+set_predicate Sm_hit_d / sm_hit_m (b t p a) in M :=
+  ⟪∃ s, check_sat_l(b, a, s) ∧ rd_entry0_sat_l(s, p, t)⟫
+
+
+/-- 用实际子集名字读取每个旧元素在哪些已接受条件下进入新集合。 -/
+theoremₛ sm_trace_l (O : Cond_order_d M B R z) (gen : Generic_d M B R z G) (hb : G b)
+    {e : M.Domain → (extension_l M Z B R z G).Domain} (ei : Function.Injective e)
+    (ec : ∀ a t, Check_d M b a t → Qval_d M B R z G t (e a))
+    {D} {X : (extension_l M Z B R z G).Domain}
+    (sub : (extension_l M Z B R z G).MemberSubset X (e D)) :
+    ∃ t, ∀ a, (extension_l M Z B R z G).mem (e a) X ↔ ∃ p, G p ∧ Sm_hit_d b t p a := by
+  have hbB := (gen.proper b hb).1
+  obtain_dep ⟨d,cd,_,_⟩ := zf_check_l M Z hbB D
+  obtain ⟨W,pool⟩ := ck_pool_exists_l Z hbB D
+  obtain_dep ⟨t,ht,tx⟩ := pool.represent_l Z O hbB cd gen (ec D d cd) sub
+  refine ⟨t,fun a => (qval_mem_l O Z gen tx).trans ⟨?_,?_⟩⟩
+  · rintro ⟨s,p,⟨v,pair,hv⟩,hp,sv⟩
+    obtain_dep ⟨s',p',a',pair',_,_,cs⟩ := (pool t).mp ht v hv
+    obtain ⟨rfl,rfl⟩ := kpair_injective_l M pair' pair
+    obtain rfl := ei (qval_unique_l (ec a' s' cs) sv)
+    balance via []
+  · rintro ⟨p,hp,s,cs,entry⟩
+    exact ⟨s,p,entry,hp,ec a s cs⟩
+
+/-- 把小条件域上的实际测度一族按单射排进 κ 以内的序数。 -/
+theoremₛ sm_inter_l (Z : M.Models ZF) {κ D U μ k F}
+    (top : M.mem D U) (complete : Ed_complete_d κ D U) (hμ : M.mem μ κ)
+    (size : M.IsSetInjectionFromTo (kp_pair_l (ZF.modelsKP Z)) k B μ)
+    (fn : M.IsSetFunctionFromTo (kp_pair_l (ZF.modelsKP Z)) F B U) :
+    ∃ C, M.mem C U ∧ ∀ p, M.mem p B → ∀ A, Rd_entry_d p A F → M.MemberSubset C A := by
+  classical
+  let I := kp_pair_l (ZF.modelsKP Z)
+  obtainₛ H, hH, graph := ⟪i ∈ μ ↦ A ∈ U |
+    (∃ p ∈ B, Rd_entry_d(p, i, k) ∧ Rd_entry_d(p, A, F)) ∨ (¬ ∃ p ∈ B, Rd_entry_d(p, i, k)) ∧ A = D⟫ using I
+  case total =>
+    intro i _
+    by_cases h : ∃ p, M.mem p B ∧ Rd_entry_d p i k
+    · obtain_dep ⟨p,hp,pi⟩ := h
+      obtain_dep ⟨A,_,pA⟩ := fn.2.2 p hp
+      exact ⟨A,(Or.inl ⟨p,hp,pi,pA⟩)⟩
+    · exact ⟨D,(Or.inr ⟨h,rfl⟩)⟩
+  case unique =>
+    intro i _ A A' h h'
+    rcases h with ⟨p,hp,pi,pA⟩ | ⟨no,rfl⟩ <;>
+      rcases h' with ⟨q,hq,qi,qA⟩ | ⟨no',rfl⟩
+    · have eq := size.2 p q i pi qi
+      exact fn.1.2 p A A' pA (eq ▸ qA)
+    · exact (no' ⟨p,hp,pi⟩).elim
+    · exact (no ⟨q,hq,qi⟩).elim
+    · rfl
+  case bound =>
+    intro i A _ h
+    rcases h with ⟨p,_,_,pA⟩ | ⟨_,rfl⟩
+    · exact fn.output_mem_of_pairMember pA
+    · exact top
+  obtain_dep ⟨C,hC,law⟩ := complete μ hμ H (fn0_of_function_l (ZF.modelsKP Z) hH)
+  refine ⟨C,hC,fun p hp A pA x hx => ?_⟩
+  obtain_dep ⟨i,hi,pi⟩ := size.1.2.2 p hp
+  exact ((law x).mp hx).2 i hi A (fn.output_mem_of_pairMember pA)
+    ((graph i A).mpr ⟨hi,(Or.inl ⟨p,hp,pi,pA⟩)⟩)
+
+end YesMetaZFC.Model.Forcing.Internal

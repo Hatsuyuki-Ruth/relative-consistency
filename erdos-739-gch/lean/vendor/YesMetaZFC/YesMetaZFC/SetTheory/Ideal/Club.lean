@@ -1,0 +1,121 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.Model.SetTheory.ProjectBounded
+public import YesMetaZFC.SetTheory.KP.Ordinal
+public import YesMetaZFC.SetTheory.Ideal.Syntax
+public import YesMetaZFC.Tactic.DSL.SetTheory.Predicate
+
+@[expose] public section
+
+/-! # 序数闭无界集与 Δ₀ 绝对性
+
+定义序数累积点、闭无界集与平稳集，提供纯粹的 Δ₀ 语法与沿成员满单射的
+跨结构绝对性，并在 KP 强度下给出自我、尾集与后继排斥引理。
+-/
+
+namespace YesMetaZFC.SetTheory.Ideal
+open Definitional.Project
+universe u v
+variable {M : Structure.{u}}
+
+set_predicate Oc_acc_d / oc_acc_m (C α) in M :=
+  ⟪(∃ ξ ∈ α, ξ ∈ C) ∧ ∀ β ∈ α,  ∃ ξ' ∈ α, β ∈ ξ' ∧ ξ' ∈ C⟫
+
+theoremₛ oc_acc_delta_l {n} (C α : Term n) : Formula.IsDelta0 (oc_acc_m C α) :=
+  .conj (.existsMem _ (.mem _ _)) (.forallMem _ (.existsMem _ (.conj (.mem _ _) (.mem _ _))))
+
+set_predicate Oc_closed_d / oc_closed_m (κ C) in M :=
+  ⟪C ⊆ κ ∧ ∀ α ∈ κ, Oc_acc_d(C, α) → α ∈ C⟫
+
+theoremₛ oc_closed_delta_l {n} (κ C : Term n) : Formula.IsDelta0 (oc_closed_m κ C) :=
+  .conj (.atom _ _ _) (.forallMem _ (.imp (oc_acc_delta_l ..) (.mem _ _)))
+
+set_predicate Oc_unbounded_d / oc_unbounded_m (κ C) in M :=
+  ⟪∀ β ∈ κ,  ∃ α ∈ C, β ∈ α⟫
+
+theoremₛ oc_unbounded_delta_l .. (κ C) : Formula.IsDelta0 (oc_unbounded_m κ C) :=
+  .forallMem _ (.existsMem _ (.mem _ _))
+
+set_predicate Oc_club_d / oc_club_m (κ C) in M :=
+  ⟪Oc_closed_d(κ, C) ∧ Oc_unbounded_d(κ, C)⟫
+
+theoremₛ oc_club_delta_l .. (κ C) : Formula.IsDelta0 (oc_club_m κ C) :=
+  .conj (oc_closed_delta_l ..) (oc_unbounded_delta_l ..)
+
+set_predicate Oc_stationary_d / oc_stationary_m (κ S) in M :=
+  ⟪S ⊆ κ ∧ ∀ C, Oc_club_d(κ, C) → ∃ α ∈ S, α ∈ C⟫
+
+theoremₛ Oc_acc_d.limit_l {C α} (hα : M.IsOrdinal α) (h : Oc_acc_d C α) :
+    M.IsLimitOrdinal α :=
+  ⟨hα, h.1.imp fun _ hx => hx.1, fun β hβ => (h.2 β hβ).imp fun _ hξ => ⟨hξ.1, hξ.2.1⟩⟩
+
+theoremₛ Oc_acc_d.not_empty_l {C α} (he : ∀ x, ¬ M.mem x α) : ¬ Oc_acc_d C α :=
+  fun h => h.1.elim fun x hx => he x hx.1
+
+theoremₛ Oc_acc_d.not_successor_l (hKP : M.Models KP) {C α γ}
+    (hα) (hs : M.SuccessorOf α γ) : ¬ Oc_acc_d C α := by
+  intro h
+  obtain_dep ⟨ξ, hξα, hγξ, _⟩ := h.2 γ hs.predecessor_mem
+  rcases (hs ξ).mp hξα with hξγ | hsame
+  · balance [KP.mem_irrefl_d, ((hα.mem hs.predecessor_mem).transitive ξ hξγ γ hγξ)]
+  · exact KP.mem_irrefl_d hKP γ (hKP.1.eq_of_same_members ξ γ hsame ▸ hγξ)
+
+theoremₛ Oc_club_d.mem_of_limit_subset_l {κ C α} (hC : Oc_club_d κ C)
+    (hα : M.IsLimitOrdinal α) (hακ : M.mem α κ)
+    (h : ∀ β, M.mem β α → ∃ ξ, M.mem ξ α ∧ M.mem β ξ ∧ M.mem ξ C) : M.mem α C := by
+  obtain_dep ⟨β, hβ⟩ := hα.2.1
+  obtain_dep ⟨ξ, hξα, _, hξC⟩ := h β hβ
+  exact hC.1.2 α hακ ⟨⟨ξ, hξα, hξC⟩, h⟩
+
+section Transfer
+
+variable {E : Structure.{v}} (e : M.Domain → E.Domain)
+  (hi : Function.Injective e) (he : ∀ a y, E.mem y (e a) ↔ ∃ x, M.mem x a ∧ e x = y)
+include hi he
+
+theoremₛ oc_acc_transfer_l (C α : M.Domain) :
+    Oc_acc_d (M := E) (e C) (e α) ↔ Oc_acc_d (M := M) C α := by
+  transferₛ via e using [oc_acc_delta_l ..]
+
+theoremₛ oc_closed_transfer_l (κ C : M.Domain) :
+    Oc_closed_d (M := E) (e κ) (e C) ↔ Oc_closed_d (M := M) κ C := by
+  transferₛ via e using [oc_closed_delta_l ..]
+
+theoremₛ oc_unbounded_transfer_l (κ C) :
+    Oc_unbounded_d (M := E) (e κ) (e C) ↔ Oc_unbounded_d (M := M) κ C := by
+  transferₛ via e using [oc_unbounded_delta_l ..]
+
+/-- 闭无界性沿任意成员满单射绝对保持与反射。 -/
+theoremₛ oc_club_transfer_l (κ C) :
+    Oc_club_d (M := E) (e κ) (e C) ↔ Oc_club_d (M := M) κ C := by
+  transferₛ via e using [oc_club_delta_l ..]
+
+end Transfer
+
+/-- 任意非零极限序数自身是闭无界集，因而是平稳集。 -/
+theoremₛ oc_self_club_l {κ} (hκ : M.IsLimitOrdinal κ) : Oc_club_d κ κ :=
+  ⟨⟨fun _ h => h, fun _ h _ => h⟩, hκ.2.2⟩
+
+theoremₛ oc_stationary_self_l .. (hκ) : Oc_stationary_d κ κ :=
+  ⟨fun _ h => h, fun _ hC =>
+    let ⟨β, hβ⟩ := hκ.2.1
+    let ⟨α, hαC, _⟩ := hC.2 β hβ
+    ⟨α, hC.1.1 α hαC, hαC⟩⟩
+
+/-- KP 中任意小于极限序数 κ 的尾集 {α ∈ κ : γ ∈ α} 为闭无界集。 -/
+theoremₛ oc_tail_club_l (hKP) {κ γ}
+    (hκ) (hγ : M.mem γ κ) :
+    ∃ C, Oc_club_d κ C ∧ ∀ α, M.mem α C ↔ M.mem α κ ∧ M.mem γ α := by
+  letₛ C := ⟪α ∈ κ | γ ∈ α⟫ via₀ hKP
+  refine ⟨C, ⟨⟨fun α hα => ((hC α).mp hα).1, fun α hακ ⟨⟨ξ, hξα, hξC⟩, _⟩ => ?_⟩, fun β hβ => ?_⟩, hC⟩
+  · exact (hC α).mpr ⟨hακ, (hκ.1.mem hακ).transitive ξ hξα γ ((hC ξ).mp hξC).2⟩
+  · rcases hκ.1.wellOrder.linear.compare β hβ γ hγ with hsame | hβγ | hγβ
+    · obtain_dep ⟨α, hακ, hβα⟩ := hκ.2.2 β hβ
+      exact ⟨α, (hC α).mpr ⟨hακ, hKP.1.eq_of_same_members β γ hsame ▸ hβα⟩, hβα⟩
+    · obtain_dep ⟨α, hακ, hγα⟩ := hκ.2.2 γ hγ
+      exact ⟨α, (hC α).mpr ⟨hακ, hγα⟩, (hκ.1.mem hακ).transitive γ hγα β hβγ⟩
+    · obtain_dep ⟨α, hακ, hβα⟩ := hκ.2.2 β hβ
+      exact ⟨α, (hC α).mpr ⟨hακ, (hκ.1.mem hακ).transitive β hβα γ hγβ⟩, hβα⟩
+
+end YesMetaZFC.SetTheory.Ideal

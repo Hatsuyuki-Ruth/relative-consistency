@@ -1,0 +1,19 @@
+name = "erdos739_consistency"
+license = "Apache-2.0"
+defaultTargets = ["Erdos739"]
+
+[[lean_lib]]
+name = "Erdos739"
+
+[[require]]
+name = "YesMetaZFC"
+path = "vendor/YesMetaZFC"
+
+[[lean_lib]]
+name = "PalomarStatement"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

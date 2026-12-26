@@ -1,0 +1,1810 @@
+Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+git version 2.43.0
+bubblewrap 0.9.0
+✔ [3/1752] Built PalomarStatement (1.3s)
+✔ [5/1752] Built YesMetaZFC.Tactic.LocalAlias (2.2s)
+✔ [7/1752] Built YesMetaZFC.Tactic.ProofNodes (2.2s)
+✔ [9/1752] Built YesMetaZFC.Tactic.Flow.Index (2.8s)
+✔ [11/1752] Built YesMetaZFC.Tactic.ObtainDep (3.7s)
+✔ [13/1752] Built YesMetaZFC.Tactic.Transfer.Base (1.8s)
+✔ [15/1752] Built YesMetaZFC.Tactic.Slots (4.8s)
+✔ [17/1752] Built YesMetaZFC.Tactic.Flow (2.2s)
+✔ [19/1752] Built YesMetaZFC.Tactic.Forward (2.8s)
+✔ [21/1752] Built YesMetaZFC.Tactic.Transfer.Reading (1.6s)
+✔ [23/1752] Built YesMetaZFC.Tactic.Transfer.Link (1.4s)
+✔ [25/1752] Built YesMetaZFC.Tactic.Balance (3.4s)
+✔ [27/1752] Built YesMetaZFC.Tactic.Transfer.Syntax (1.3s)
+✔ [29/1752] Built YesMetaZFC.Tactic.Core (1.1s)
+✔ [31/1752] Built YesMetaZFC.Tactic.Transfer (1.9s)
+✔ [32/1752] Built YesMetaZFC.Tactic.DeepRflAttr (2.0s)
+✔ [34/1752] Built YesMetaZFC.Tactic.DSL.SetTheory.Syntax (2.1s)
+✔ [36/1752] Built YesMetaZFC.Logic.FirstOrder.NatPairing (2.1s)
+✔ [39/1752] Built YesMetaZFC.Model.Boolean.Order (2.0s)
+✔ [41/1752] Built YesMetaZFC.Model.Forcing.Order.Tree (2.1s)
+✔ [43/1752] Built YesMetaZFC.Model.Values (1.9s)
+✔ [45/1752] Built YesMetaZFC.Logic.Signature (1.6s)
+✔ [47/1752] Built YesMetaZFC.Model.Boolean.Algebra (1.6s)
+✔ [49/1752] Built YesMetaZFC.Model.Forcing.External.Generic (1.6s)
+✔ [51/1752] Built YesMetaZFC.Model.Boolean.ChainFixedPoint (1.7s)
+✔ [53/1752] Built YesMetaZFC.Model.Forcing.Boolean.Conditions (1.1s)
+✔ [55/1752] Built YesMetaZFC.Model.Boolean.Filter (1.1s)
+✔ [57/1752] Built YesMetaZFC.Logic.Syntax.Core (1.5s)
+✔ [59/1752] Built YesMetaZFC.Model.Boolean.Ultrafilter (1.4s)
+✔ [61/1752] Built YesMetaZFC.Logic.FirstOrder.QuantifierFragment (1.4s)
+✔ [63/1752] Built YesMetaZFC.Logic.Syntax (1.8s)
+✔ [65/1752] Built YesMetaZFC.Model.Forcing.Boolean.Generic (1.8s)
+✔ [66/1752] Built YesMetaZFC.Logic.Theory.Basic (1.8s)
+✔ [69/1752] Built YesMetaZFC.Tactic.DSL.FirstOrder.SurfaceSyntax (1.0s)
+✔ [71/1752] Built YesMetaZFC.Model.FirstOrder.Semantics (2.0s)
+✔ [73/1752] Built YesMetaZFC.Logic.FirstOrder.FormulaComplexity (2.1s)
+✔ [75/1752] Built YesMetaZFC.Logic.FirstOrder.FunctionMap (2.3s)
+✔ [77/1752] Built YesMetaZFC.SetTheory.Binding (1.6s)
+✔ [79/1752] Built YesMetaZFC.SetTheory.Language (2.7s)
+✔ [81/1752] Built YesMetaZFC.Logic.FirstOrder.Context.Basic (1.0s)
+✔ [83/1752] Built YesMetaZFC.Model.FirstOrder.Theory (1.0s)
+✔ [85/1752] Built YesMetaZFC.Tactic.DSL.FirstOrder.Relation (2.0s)
+✔ [87/1752] Built YesMetaZFC.Model.Henkin.Signature (2.4s)
+✔ [89/1752] Built YesMetaZFC.Model.SetTheory.Structure (1.9s)
+✔ [91/1752] Built YesMetaZFC.Logic.FirstOrder.Context (1.7s)
+✔ [93/1752] Built YesMetaZFC.Logic.FirstOrder.Derivation.Substitution.Basic (2.0s)
+✔ [95/1752] Built YesMetaZFC.SetTheory.Definitional.Language (2.6s)
+✔ [97/1752] Built YesMetaZFC.Model.SmallGraph.RootSum (1.7s)
+✔ [98/1752] Built YesMetaZFC.SetTheory.Definitional.Theory.Basic (1.7s)
+✔ [101/1752] Built YesMetaZFC.Tactic.DeriveFreeClosed (2.2s)
+✔ [103/1752] Built YesMetaZFC.Model.SetTheory.DefinitionalSemantics (2.2s)
+✔ [105/1752] Built YesMetaZFC.Logic.FirstOrder.Derivation.Core (2.7s)
+✔ [107/1752] Built YesMetaZFC.Logic.FirstOrder.FreshVariable (2.6s)
+✔ [109/1752] Built YesMetaZFC.SetTheory.Definitional.ClosedFormula (2.6s)
+✔ [111/1752] Built YesMetaZFC.Model.SetTheory.FormulaLocality (1.7s)
+✔ [113/1752] Built YesMetaZFC.Model.SmallGraph.Sets (1.8s)
+✔ [115/1752] Built YesMetaZFC.Logic.FirstOrder.Derivation.Structural (1.8s)
+✔ [117/1752] Built YesMetaZFC.Model.Boolean.Names (2.3s)
+✔ [119/1752] Built YesMetaZFC.SetTheory.Definitional.Project.Syntax (1.9s)
+✔ [121/1752] Built YesMetaZFC.Model.SetTheory.DefinitionalTheory (2.3s)
+✔ [123/1752] Built YesMetaZFC.Tactic.DSL.Closed (1.9s)
+✔ [125/1752] Built YesMetaZFC.Logic.FirstOrder.Derivation.Propositional (1.9s)
+✔ [127/1752] Built YesMetaZFC.Model.Forcing.External.Valuation (1.8s)
+✔ [129/1752] Built YesMetaZFC.Model.SmallGraph.Choice (1.9s)
+✔ [130/1752] Built YesMetaZFC.Model.SmallGraph.Infinity (1.0s)
+✔ [131/1752] Built YesMetaZFC.SetTheory.Definitional.Project.Class.Syntax (1.5s)
+✔ [132/1752] Built YesMetaZFC.Tactic.DeepRfl (1.9s)
+✔ [135/1752] Built YesMetaZFC.SetTheory.Theory.Basic (2.3s)
+✔ [137/1752] Built YesMetaZFC.Logic.FirstOrder.Derivation.Equality (1.7s)
+✔ [139/1752] Built YesMetaZFC.Model.Forcing.External.Truth (1.8s)
+✔ [143/1752] Built YesMetaZFC.SetTheory.Definitional.Project.Hierarchy.Syntax (1.9s)
+✔ [145/1752] Built YesMetaZFC.Logic.FirstOrder.Derivation.Quantifier (1.0s)
+✔ [147/1752] Built YesMetaZFC.Logic.FirstOrder.Derivation.Classical (1.8s)
+✔ [149/1752] Built YesMetaZFC.Model.Forcing.External.Extension (1.8s)
+✔ [151/1752] Built YesMetaZFC.SetTheory.Definitional.Project.Hierarchy.Substitution (1.8s)
+✔ [153/1752] Built YesMetaZFC.SetTheory.Definitional.Project (2.2s)
+✔ [155/1752] Built YesMetaZFC.SetTheory.Definitional.Project.Definitions (2.2s)
+✔ [156/1752] Built YesMetaZFC.Logic.FirstOrder.Derivation.Consistency (2.0s)
+✔ [159/1752] Built YesMetaZFC.Logic.FirstOrder.Derivation.Substitution (2.3s)
+✔ [161/1752] Built YesMetaZFC.Model.SetTheory.ClosedFormula (2.1s)
+✔ [162/1752] Built YesMetaZFC.Model.SetTheory.ProjectBounded (2.1s)
+✔ [164/1752] Built YesMetaZFC.Tactic.DSL.SetTheory.PredicateSound (2.1s)
+✔ [166/1752] Built YesMetaZFC.SetTheory.Definitional.Project.ClosedEnv (2.2s)
+✔ [169/1752] Built YesMetaZFC.SetTheory.Definitional.Project.FlatPairing (1.7s)
+✔ [171/1752] Built YesMetaZFC.Model.SetTheory.Theory (1.9s)
+✔ [173/1752] Built YesMetaZFC.SetTheory.Definitional.Project.Hierarchy (1.6s)
+✔ [175/1752] Built YesMetaZFC.SetTheory.Definitional.Project.Order (1.9s)
+✔ [177/1752] Built YesMetaZFC.Model.FirstOrder.SubstitutionSemantics (2.1s)
+✔ [179/1752] Built YesMetaZFC.SetTheory.Definitional.Project.Derivation (2.6s)
+✔ [180/1752] Built YesMetaZFC.Tactic.DSL.Schema (2.4s)
+✔ [183/1752] Built YesMetaZFC.Model.SetTheory.OrderSemantics (2.4s)
+✔ [184/1752] Built YesMetaZFC.SetTheory.Definitional.Project.Ord.Syntax (2.6s)
+✔ [187/1752] Built YesMetaZFC.Model.FirstOrder.Valuation (2.6s)
+✔ [189/1752] Built YesMetaZFC.Model.FirstOrder.Morphism (3.1s)
+✔ [191/1752] Built YesMetaZFC.Model.FirstOrder.Soundness (2.5s)
+✔ [193/1752] Built YesMetaZFC.SetTheory.Definitional.Project.Hierarchy.Levy (2.2s)
+✔ [194/1752] Built YesMetaZFC.Tactic.DSL.SetTheory.Ordinal (2.2s)
+✔ [197/1752] Built YesMetaZFC.SetTheory.Definitional.Project.Predicate (2.6s)
+✔ [199/1752] Built YesMetaZFC.Model.SetTheory.ProjectSemantics (2.0s)
+✔ [201/1752] Built YesMetaZFC.Model.FirstOrder.Elementary (2.3s)
+✔ [203/1752] Built YesMetaZFC.Logic.FirstOrder.Derivation (1.0s)
+✔ [205/1752] Built YesMetaZFC.SetTheory.Definitional.Project.GlobalOrder (2.1s)
+✔ [207/1752] Built YesMetaZFC.Tactic.DSL.SetTheory.Surface (2.6s)
+✔ [209/1752] Built YesMetaZFC.Model.Semantics.Instances (3.1s)
+✔ [211/1752] Built YesMetaZFC.Model.FirstOrder.Substructure (2.2s)
+✔ [213/1752] Built YesMetaZFC.Model.Henkin.ProofTheoryCore (2.5s)
+✔ [215/1752] Built YesMetaZFC.Model.Henkin.Elimination (3.2s)
+✔ [217/1752] Built YesMetaZFC.SetTheory.Axioms.Common (2.2s)
+✔ [219/1752] Built YesMetaZFC.Model.Semantics.Substitution (2.3s)
+✔ [221/1752] Built YesMetaZFC.Model.Henkin.ProofTheory (2.0s)
+✔ [223/1752] Built YesMetaZFC.SetTheory.Axioms.KP (1.6s)
+✔ [225/1752] Built YesMetaZFC.Tactic.DSL.SetTheory.Predicate (4.0s)
+✔ [227/1752] Built YesMetaZFC.Model.Semantics.Background (1.0s)
+✔ [229/1752] Built YesMetaZFC.Model.Henkin.Transport (2.6s)
+✔ [231/1752] Built YesMetaZFC.SetTheory.Axioms.ZF (2.4s)
+✔ [233/1752] Built YesMetaZFC.SetTheory.Axioms.KPInduction (2.5s)
+✔ [235/1752] Built YesMetaZFC.Tactic.DSL.SetTheory (2.3s)
+✔ [236/1752] Built YesMetaZFC.Model.SetTheory.ProjectSoundness (2.0s)
+✔ [237/1752] Built YesMetaZFC.Model.Henkin.Embedding (2.9s)
+✔ [238/1752] Built YesMetaZFC.Model.Henkin.Construction (2.0s)
+✔ [243/1752] Built YesMetaZFC.SetTheory.Collection (2.5s)
+✔ [245/1752] Built YesMetaZFC.Model.SetTheory.ProjectExtensional (2.6s)
+✔ [247/1752] Built YesMetaZFC.Model.Henkin.Schedule (1.7s)
+✔ [249/1752] Built YesMetaZFC.SetTheory.Axioms.ZFC (2.3s)
+✔ [251/1752] Built YesMetaZFC.SetTheory.Separation (3.6s)
+✔ [253/1752] Built YesMetaZFC.Model.Henkin.WitnessSupport (3.7s)
+✔ [255/1752] Built YesMetaZFC.Model.Henkin.MaximalTheory (2.5s)
+✔ [257/1752] Built YesMetaZFC.Model.SetTheory.ProjectElementary (2.7s)
+✔ [259/1752] Built YesMetaZFC.Model.Henkin.SyntaxNatCoding (2.5s)
+✔ [261/1752] Built YesMetaZFC.SetTheory.Extension (2.0s)
+✔ [263/1752] Built YesMetaZFC.Model.ZFC.Pure.PureModel (3.1s)
+✔ [265/1752] Built YesMetaZFC.Model.Henkin.Conservativity (3.7s)
+✔ [267/1752] Built YesMetaZFC.Model.SetTheory.FunctionSemantics (1.9s)
+✔ [269/1752] Built YesMetaZFC.Model.Henkin.CanonicalModel (2.5s)
+✔ [271/1752] Built YesMetaZFC.Model.SetTheory.CountableSyntax (2.0s)
+✔ [273/1752] Built YesMetaZFC.Model.SetTheory.ProjectEmbedding (2.3s)
+✔ [275/1752] Built YesMetaZFC.Model.SmallGraph.ZFC (2.5s)
+✔ [277/1752] Built YesMetaZFC.SetTheory.Card.Syntax (1.7s)
+✔ [279/1752] Built YesMetaZFC.SetTheory.Replacement (1.7s)
+✔ [281/1752] Built YesMetaZFC.Model.SetTheory.Countable (1.7s)
+✔ [283/1752] Built YesMetaZFC.Model.Henkin.TruthLemma (1.8s)
+✔ [285/1752] Built YesMetaZFC.SetTheory.SetConstruction (2.1s)
+✔ [287/1752] Built YesMetaZFC.Model.SetTheory.ProjectReflection (2.0s)
+✔ [288/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.Syntax (2.1s)
+✔ [290/1752] Built YesMetaZFC.SetTheory.Card.Arithmetic.Syntax (1.8s)
+✔ [292/1752] Built YesMetaZFC.Model.Henkin.StrongCompleteness (2.0s)
+✔ [294/1752] Built YesMetaZFC.SetTheory.ProductConstruction (1.8s)
+✔ [296/1752] Built YesMetaZFC.SetTheory.Ord.Basic (1.9s)
+✔ [299/1752] Built YesMetaZFC.SetTheory.Foundation (1.9s)
+✔ [301/1752] Built YesMetaZFC.SetTheory.Kuratowski (1.9s)
+✔ [303/1752] Built YesMetaZFC.SetTheory.Card.Properties.Syntax (1.8s)
+✔ [305/1752] Built YesMetaZFC.Model.SetTheory.ProjectCompleteness (1.8s)
+✔ [307/1752] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Syntax (1.0s)
+✔ [309/1752] Built YesMetaZFC.SetTheory.KP.Sigma1 (2.2s)
+✔ [311/1752] Built YesMetaZFC.SetTheory.Card.Aleph.Syntax (1.9s)
+✔ [313/1752] Built YesMetaZFC.SetTheory.KP.OrdinalCore (2.0s)
+✔ [315/1752] Built YesMetaZFC.Model.SetTheory.Sigma1Image (1.8s)
+✔ [317/1752] Built YesMetaZFC.SetTheory.FunctionConstruction (2.1s)
+✔ [319/1752] Built YesMetaZFC.SetTheory.Ord.Induction (2.1s)
+✔ [321/1752] Built YesMetaZFC.Model.Forcing.Names.Realization (2.6s)
+✔ [323/1752] Built YesMetaZFC.SetTheory.Card.Basic (1.0s)
+✔ [325/1752] Built YesMetaZFC.SetTheory.KP.Kuratowski (2.3s)
+✔ [326/1752] Built YesMetaZFC.SetTheory.Ord.Recursion (2.2s)
+✔ [328/1752] Built YesMetaZFC.SetTheory.FunctionSpaceConstruction (2.2s)
+✔ [331/1752] Built YesMetaZFC.Model.Forcing.Check.Syntax (1.7s)
+✔ [333/1752] Built YesMetaZFC.Model.Forcing.Ground.Graph (1.7s)
+✔ [335/1752] Built YesMetaZFC.SetTheory.Card.Arithmetic.Basic (1.7s)
+✔ [337/1752] Built YesMetaZFC.SetTheory.Ord.Normal (1.5s)
+✔ [339/1752] Built YesMetaZFC.SetTheory.Card.CantorBernstein (1.6s)
+✔ [341/1752] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Construction (1.7s)
+✔ [343/1752] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Semantics (1.6s)
+✔ [345/1752] Built YesMetaZFC.SetTheory.InnerModel.Recursion.Graph (1.5s)
+✔ [347/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.Basic (1.6s)
+✔ [349/1752] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Bounded (1.6s)
+✔ [351/1752] Built YesMetaZFC.SetTheory.FunctionSeparation (1.3s)
+✔ [353/1752] Built YesMetaZFC.SetTheory.Card.Properties.Basic (1.3s)
+✔ [355/1752] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Recursion (1.3s)
+✔ [357/1752] Built YesMetaZFC.SetTheory.Card.Aleph.Basic (1.1s)
+✔ [359/1752] Built YesMetaZFC.SetTheory.Ord.OrderType (1.4s)
+✔ [361/1752] Built YesMetaZFC.SetTheory.Card.Aleph.Existence (811ms)
+✔ [363/1752] Built YesMetaZFC.SetTheory.Card.Aleph.Hartogs (877ms)
+✔ [365/1752] Built YesMetaZFC.SetTheory.Choice (854ms)
+✔ [367/1752] Built YesMetaZFC.Tactic.Witness.View (801ms)
+✔ [369/1752] Built YesMetaZFC.Tactic.Witness.Construction (2.4s)
+✔ [371/1752] Built YesMetaZFC.Tactic.Witness.Function (779ms)
+✔ [373/1752] Built YesMetaZFC.Tactic.Witness.Composition (789ms)
+✔ [375/1752] Built YesMetaZFC.Tactic.Witness.Let (1.5s)
+✔ [377/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.LimitLength (1.2s)
+✔ [379/1752] Built YesMetaZFC.Model.Forcing.Check.BoundedOperations (1.2s)
+✔ [381/1752] Built YesMetaZFC.Tactic.Witness (1.5s)
+✔ [383/1752] Built YesMetaZFC.SetTheory.Card.Cantor (2.2s)
+✔ [384/1752] Built YesMetaZFC.SetTheory.GlobalChoice (2.2s)
+✔ [385/1752] Built YesMetaZFC.SetTheory.Ord.Natural (2.2s)
+✔ [388/1752] Built YesMetaZFC.SetTheory.Ord.Closure (2.3s)
+✔ [389/1752] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Graph (2.3s)
+✔ [390/1752] Built YesMetaZFC.SetTheory.Cumulative (2.2s)
+✔ [392/1752] Built YesMetaZFC.SetTheory.TaggedUnionConstruction (1.9s)
+✔ [393/1752] Built YesMetaZFC.SetTheory.FunctionRetraction (1.0s)
+✔ [394/1752] Built YesMetaZFC.SetTheory.Card.OrdinalImage (2.1s)
+✔ [400/1752] Built YesMetaZFC.SetTheory.Fiber (2.0s)
+✔ [403/1752] Built YesMetaZFC.SetTheory.FunctionCoordinates (1.0s)
+✔ [404/1752] Built YesMetaZFC.Model.Forcing.Atomic.Recursion (2.5s)
+✔ [405/1752] Built YesMetaZFC.SetTheory.Card.Omega (2.3s)
+✔ [406/1752] Built YesMetaZFC.SetTheory.Axioms.DependentChoice (2.2s)
+✔ [407/1752] Built YesMetaZFC.SetTheory.KP.Finite (2.7s)
+✔ [408/1752] Built YesMetaZFC.SetTheory.Filter.Internal (2.8s)
+✔ [409/1752] Built YesMetaZFC.SetTheory.DependentChoice (2.8s)
+✔ [411/1752] Built YesMetaZFC.Tactic.Witness.Maps (3.2s)
+✔ [419/1752] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Closure (2.3s)
+✔ [420/1752] Built YesMetaZFC.SetTheory.RelationChain (2.8s)
+✔ [421/1752] Built YesMetaZFC.SetTheory.CumulativeUnion (2.4s)
+✔ [422/1752] Built YesMetaZFC.SetTheory.Card.Aleph.Recursion (2.4s)
+✔ [423/1752] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Step (2.4s)
+✔ [424/1752] Built YesMetaZFC.SetTheory.KP.Sigma1Operations (2.1s)
+✔ [425/1752] Built YesMetaZFC.SetTheory.CollectionChoice (1.9s)
+✔ [426/1752] Built YesMetaZFC.SetTheory.Continuum (1.9s)
+✔ [434/1752] Built YesMetaZFC.Model.SetTheory.DependentChoice (2.1s)
+✔ [436/1752] Built YesMetaZFC.SetTheory.Filter.Extension (2.1s)
+✔ [439/1752] Built YesMetaZFC.SetTheory.IndexedIteration (1.0s)
+✔ [440/1752] Built YesMetaZFC.SetTheory.Boolean.Algebra (2.5s)
+✔ [441/1752] Built YesMetaZFC.SetTheory.KP.Sigma1Matrix (1.0s)
+✔ [442/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.Composition (2.1s)
+✔ [444/1752] Built YesMetaZFC.Tactic.Witness.Standard (2.1s)
+✔ [445/1752] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Identity (2.0s)
+✔ [447/1752] Built YesMetaZFC.SetTheory.KP.Sigma1Graph (1.8s)
+✔ [451/1752] Built YesMetaZFC.SetTheory.Card.Finite (2.2s)
+✔ [452/1752] Built YesMetaZFC.Model.Forcing.Boolean.Internal (2.4s)
+✔ [453/1752] Built YesMetaZFC.SetTheory.IndexedChoice (2.5s)
+✔ [455/1752] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Normal (2.5s)
+✔ [460/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.Countable (2.5s)
+✔ [462/1752] Built YesMetaZFC.Model.SetTheory.EnumeratedChoice (2.6s)
+✔ [463/1752] Built YesMetaZFC.SetTheory.Filter.Relative (2.6s)
+✔ [464/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.OrderType (2.2s)
+✔ [465/1752] Built YesMetaZFC.SetTheory.InnerModel.Recursion.FunctionGraph (2.2s)
+✔ [466/1752] Built YesMetaZFC.SetTheory.Card.Properties.Regularity (2.2s)
+✔ [467/1752] Built YesMetaZFC.SetTheory.MembershipInduction (2.2s)
+✔ [468/1752] Built YesMetaZFC.SetTheory.Ord.FiniteSequenceParsing (2.1s)
+✔ [469/1752] Built YesMetaZFC.SetTheory.FunctionSpaceAlgebra (3.1s)
+✔ [470/1752] Built YesMetaZFC.SetTheory.Card.FiniteParameters (2.0s)
+✔ [472/1752] Built YesMetaZFC.SetTheory.Card.OrdinalCardinality (2.1s)
+✔ [480/1752] Built YesMetaZFC.SetTheory.Card.FiniteOrdinal (2.2s)
+✔ [485/1752] Built YesMetaZFC.SetTheory.ChoiceMaximal (2.3s)
+✔ [486/1752] Built YesMetaZFC.SetTheory.Ord.CanonicalPairing (2.4s)
+✔ [487/1752] Built YesMetaZFC.SetTheory.Card.FiniteImage (2.3s)
+✔ [488/1752] Built YesMetaZFC.SetTheory.Filter.Countable (2.0s)
+✔ [489/1752] Built YesMetaZFC.SetTheory.Ord.SubsetRank (1.0s)
+✔ [490/1752] Built YesMetaZFC.SetTheory.GeneralizedContinuum (2.1s)
+✔ [491/1752] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Algebra (2.4s)
+✔ [492/1752] Built YesMetaZFC.Model.Forcing.Truth.Definability (2.5s)
+✔ [493/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.Comparison (2.6s)
+✔ [495/1752] Built YesMetaZFC.SetTheory.Card.PowerBound (2.1s)
+✔ [501/1752] Built YesMetaZFC.SetTheory.CumulativeRank (2.1s)
+✔ [506/1752] Built YesMetaZFC.SetTheory.InnerModel.Recursion.Composition (2.3s)
+✔ [507/1752] Built YesMetaZFC.SetTheory.Collapse.RelationSyntax (2.1s)
+✔ [508/1752] Built YesMetaZFC.Model.SetTheory.KPInduction (2.2s)
+✔ [509/1752] Built YesMetaZFC.SetTheory.Card.ChoiceCardinality (2.4s)
+✔ [510/1752] Built YesMetaZFC.SetTheory.Filter.Finite (2.0s)
+✔ [511/1752] Built YesMetaZFC.SetTheory.Ord.Code.Pair (2.2s)
+✔ [512/1752] Built Erdos739.Statement (2.1s)
+✔ [513/1752] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Noncommutative (2.4s)
+✔ [514/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.Existence (2.6s)
+✔ [517/1752] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Comparison (2.5s)
+✔ [522/1752] Built YesMetaZFC.Model.Forcing.Atomic.Equivalence (1.0s)
+✔ [526/1752] Built YesMetaZFC.Model.Forcing.Distributive.Basic (2.1s)
+✔ [530/1752] Built YesMetaZFC.Model.Forcing.Atomic.Truth (2.2s)
+✔ [531/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.Boundedness (2.2s)
+✔ [532/1752] Built YesMetaZFC.Model.Forcing.Extension.Generic (2.1s)
+✔ [533/1752] Built YesMetaZFC.SetTheory.Card.SmallEnumeration (1.9s)
+✔ [534/1752] Built YesMetaZFC.SetTheory.TransitiveClosure (1.9s)
+✔ [535/1752] Built YesMetaZFC.SetTheory.CumulativeSelection (2.0s)
+✔ [536/1752] Built YesMetaZFC.SetTheory.Collapse.RelationEvaluationExistence (1.8s)
+✔ [537/1752] Built YesMetaZFC.SetTheory.Collapse.RelationExistence (1.8s)
+✔ [538/1752] Built YesMetaZFC.SetTheory.Descriptive.Borel.Boolean (1.8s)
+✔ [547/1752] Built YesMetaZFC.SetTheory.Collapse.RelationSequence (1.0s)
+✔ [551/1752] Built YesMetaZFC.SetTheory.Filter.Projection (2.0s)
+✔ [553/1752] Built YesMetaZFC.Model.SetTheory.DirectedSystem.Basic (1.9s)
+✔ [555/1752] Built YesMetaZFC.Model.SetTheory.Internal.Quotient (1.0s)
+✔ [556/1752] Built YesMetaZFC.SetTheory.KP.Transitive (1.7s)
+✔ [557/1752] Built YesMetaZFC.SetTheory.Ideal.Syntax (1.9s)
+✔ [558/1752] Built YesMetaZFC.SetTheory.Ord.PrimePower (1.8s)
+✔ [559/1752] Built YesMetaZFC.Model.Forcing.Closed.Basic (2.1s)
+✔ [563/1752] Built YesMetaZFC.Model.Forcing.Extension.Isomorphism (1.9s)
+✔ [564/1752] Built YesMetaZFC.SetTheory.Ord.Code.SquareCertificate (2.1s)
+✔ [568/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.RegularLength (1.6s)
+✔ [570/1752] Built YesMetaZFC.SetTheory.Card.Arithmetic.Equinumerosity (2.1s)
+✔ [572/1752] Built YesMetaZFC.SetTheory.KP.Natural (1.7s)
+✔ [573/1752] Built YesMetaZFC.SetTheory.Rank (1.8s)
+✔ [576/1752] Built YesMetaZFC.SetTheory.Collapse.RelationIso (1.7s)
+✔ [578/1752] Built YesMetaZFC.SetTheory.Ideal.FiniteSupport (1.6s)
+✔ [580/1752] Built YesMetaZFC.SetTheory.InnerModel.Recursion.Cover (1.8s)
+✔ [582/1752] Built YesMetaZFC.Model.Forcing.Maximum.Normal (2.0s)
+✔ [585/1752] Built YesMetaZFC.SetTheory.RankImage (1.7s)
+✔ [586/1752] Built YesMetaZFC.SetTheory.Card.Arithmetic.Multiplication (1.7s)
+✔ [587/1752] Built YesMetaZFC.SetTheory.Card.Arithmetic.Exponentiation (1.8s)
+✔ [591/1752] Built YesMetaZFC.SetTheory.Combinatorics.FiniteError (1.7s)
+✔ [593/1752] Built YesMetaZFC.SetTheory.Ord.NaturalPrime (1.9s)
+✔ [594/1752] Built YesMetaZFC.Model.Forcing.Truth.Truth (2.4s)
+✔ [595/1752] Built YesMetaZFC.SetTheory.KP.Ordinal (1.9s)
+✔ [597/1752] Built YesMetaZFC.SetTheory.Hereditary (1.8s)
+✔ [601/1752] Built YesMetaZFC.SetTheory.InnerModel.Recursion.Existence (2.0s)
+✔ [602/1752] Built YesMetaZFC.Model.SetTheory.Nonstandard.StandardCut.Numeral (2.1s)
+✔ [603/1752] Built YesMetaZFC.SetTheory.Collapse.RelationRank (1.9s)
+✔ [604/1752] Built YesMetaZFC.SetTheory.Card.Aleph.Multiplication (1.5s)
+✔ [605/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Selection (1.7s)
+✔ [607/1752] Built YesMetaZFC.SetTheory.Ideal.Club (1.7s)
+✔ [612/1752] Built YesMetaZFC.SetTheory.Card.Arithmetic.PowerSet (1.0s)
+✔ [613/1752] Built YesMetaZFC.SetTheory.CumulativeCertificate (1.8s)
+✔ [616/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.Normal (1.9s)
+✔ [617/1752] Built YesMetaZFC.Model.Forcing.Names.PairConstruction (2.1s)
+✔ [618/1752] Built YesMetaZFC.SetTheory.Ord.DefinableMinimum (1.8s)
+✔ [619/1752] Built YesMetaZFC.SetTheory.KP.TransitiveInduction (1.8s)
+✔ [620/1752] Built YesMetaZFC.Model.SetTheory.Nonstandard.StandardCut (1.7s)
+✔ [621/1752] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Closure (1.8s)
+✔ [622/1752] Built YesMetaZFC.SetTheory.Collapse.Congruence (1.0s)
+✔ [625/1752] Built YesMetaZFC.Model.SetTheory.Internal.Theory (2.3s)
+✔ [633/1752] Built YesMetaZFC.SetTheory.Card.SmallBound (1.9s)
+✔ [634/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Coordinates (1.7s)
+✔ [635/1752] Built YesMetaZFC.SetTheory.Ord.Code.Natural (1.9s)
+✔ [636/1752] Built YesMetaZFC.SetTheory.Card.InfiniteBound (1.0s)
+✔ [637/1752] Built YesMetaZFC.SetTheory.Ideal.ClubIntersection (1.8s)
+✔ [638/1752] Built YesMetaZFC.SetTheory.Card.Cofinality.SubsetSequence (1.7s)
+✔ [639/1752] Built YesMetaZFC.SetTheory.OrdinalChoice (1.7s)
+✔ [642/1752] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Hull (1.7s)
+✔ [644/1752] Built YesMetaZFC.SetTheory.Collapse.Mostowski (1.6s)
+✔ [647/1752] Built YesMetaZFC.Model.Forcing.Maximum.WitnessPool (1.9s)
+✔ [649/1752] Built YesMetaZFC.Model.Forcing.Proper.Generic.Hull (1.9s)
+✔ [654/1752] Built YesMetaZFC.Model.Forcing.Truth.OrderCongruence (2.2s)
+✔ [655/1752] Built YesMetaZFC.SetTheory.Descriptive.Coding.FunctionCode (1.8s)
+✔ [656/1752] Built YesMetaZFC.SetTheory.Card.BoundedComparison (1.7s)
+✔ [657/1752] Built YesMetaZFC.Model.SetTheory.Internal.Support (1.9s)
+✔ [658/1752] Built YesMetaZFC.SetTheory.Ord.Code.Prefix (1.9s)
+✔ [659/1752] Built YesMetaZFC.SetTheory.Descriptive.Coding.RelationCode (1.8s)
+✔ [660/1752] Built YesMetaZFC.Model.SetTheory.Source.Basic (2.4s)
+✔ [661/1752] Built YesMetaZFC.SetTheory.Card.CountablePair (1.8s)
+✔ [662/1752] Built YesMetaZFC.SetTheory.Ideal.ClubLimits (1.6s)
+✔ [670/1752] Built YesMetaZFC.SetTheory.Card.PowerFunction (2.0s)
+✔ [674/1752] Built YesMetaZFC.SetTheory.HereditaryPairBound (1.9s)
+✔ [677/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Tuple (2.1s)
+✔ [678/1752] Built YesMetaZFC.SetTheory.Filter.Source (1.7s)
+✔ [679/1752] Built YesMetaZFC.SetTheory.InnerModel.Separation.Tuple (1.8s)
+✔ [680/1752] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Operator (1.9s)
+✔ [681/1752] Built YesMetaZFC.SetTheory.Collapse.Uniqueness (1.8s)
+✔ [682/1752] Built YesMetaZFC.SetTheory.Collapse.Cardinality (1.7s)
+✔ [683/1752] Built YesMetaZFC.SetTheory.Collapse.NaturalBasis (1.9s)
+✔ [689/1752] Built YesMetaZFC.Model.Forcing.Maximum.UniqueRules (1.7s)
+✔ [693/1752] Built Erdos739.Chromatic (1.7s)
+✔ [694/1752] Built YesMetaZFC.Model.SetTheory.Images.BinaryImage (1.8s)
+✔ [695/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Relation (1.6s)
+✔ [696/1752] Built YesMetaZFC.SetTheory.Card.CountableUnion (1.9s)
+✔ [697/1752] Built YesMetaZFC.SetTheory.Card.FiniteSequenceSyntax (1.9s)
+✔ [698/1752] Built YesMetaZFC.SetTheory.Combinatorics.Splitting (1.9s)
+✔ [699/1752] Built YesMetaZFC.SetTheory.Collapse.EmbeddingFixed (1.9s)
+✔ [700/1752] Built YesMetaZFC.SetTheory.Collapse.FunctionSupport (1.6s)
+✔ [703/1752] Built YesMetaZFC.SetTheory.InnerModel.Separation.Atomic (1.8s)
+✔ [704/1752] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Hierarchy (1.8s)
+✔ [710/1752] Built YesMetaZFC.SetTheory.Filter.SourceUltrafilter (1.9s)
+✔ [712/1752] Built YesMetaZFC.Model.SetTheory.Images.NaturalBasisImage (1.7s)
+✔ [714/1752] Built Erdos739.Interpretation (1.7s)
+✔ [715/1752] Built YesMetaZFC.SetTheory.Card.SmallUnion (1.7s)
+✔ [716/1752] Built YesMetaZFC.SetTheory.Card.Properties.SuccessorRegularity (1.7s)
+✔ [717/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Image (1.8s)
+✔ [718/1752] Built YesMetaZFC.Model.Forcing.Maximum.Bounded (2.0s)
+✔ [719/1752] Built YesMetaZFC.Model.Forcing.Check.SupportBound (2.2s)
+✔ [724/1752] Built YesMetaZFC.SetTheory.CountableClub (1.9s)
+✔ [727/1752] Built YesMetaZFC.SetTheory.PartialFunction (1.0s)
+✔ [729/1752] Built YesMetaZFC.SetTheory.Card.FiniteSequenceEnd (1.6s)
+✔ [733/1752] Built YesMetaZFC.SetTheory.Card.FiniteSequenceRecursion (1.6s)
+✔ [734/1752] Built YesMetaZFC.SetTheory.CumulativeClosure (1.9s)
+✔ [735/1752] Built YesMetaZFC.SetTheory.CountableHull (1.0s)
+✔ [736/1752] Built Erdos739.Consistency (1.6s)
+✔ [737/1752] Built YesMetaZFC.SetTheory.HereditaryClosure (1.7s)
+✔ [738/1752] Built YesMetaZFC.SetTheory.HereditaryCover (1.7s)
+✔ [740/1752] Built YesMetaZFC.SetTheory.InnerModel.Separation.Formula (1.8s)
+✔ [742/1752] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Class (1.8s)
+✔ [751/1752] Built YesMetaZFC.SetTheory.InnerModel.Relative.Hierarchy (1.0s)
+✔ [752/1752] Built YesMetaZFC.SetTheory.Ord.Code.Sequence (1.6s)
+✔ [753/1752] Built YesMetaZFC.Model.Forcing.Truth.ClosedTruth (1.8s)
+✔ [754/1752] Built YesMetaZFC.SetTheory.PartialFunctionCCC (1.8s)
+✔ [755/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Step (1.0s)
+✔ [756/1752] Built YesMetaZFC.Model.Forcing.Stage.NameMap.Construction (1.9s)
+✔ [757/1752] Built YesMetaZFC.Model.Forcing.Extension.Choice (2.2s)
+✔ [758/1752] Built Erdos739.Gap (1.5s)
+✔ [762/1752] Built YesMetaZFC.SetTheory.Card.FiniteSequenceNumbering (1.8s)
+✔ [764/1752] Built YesMetaZFC.SetTheory.CumulativeFunction (1.7s)
+✔ [768/1752] Built YesMetaZFC.SetTheory.Card.FiniteSequenceJoin (1.9s)
+✔ [772/1752] Built YesMetaZFC.SetTheory.CumulativeRelative (1.8s)
+✔ [774/1752] Built YesMetaZFC.SetTheory.Card.FiniteSequenceLift (1.8s)
+✔ [777/1752] Built YesMetaZFC.SetTheory.Axioms.Constructible (1.7s)
+✔ [778/1752] Built YesMetaZFC.SetTheory.InnerModel.Separation.Family (1.7s)
+✔ [779/1752] Built YesMetaZFC.SetTheory.Collapse.Transport (1.7s)
+✔ [780/1752] Built YesMetaZFC.Model.SetTheory.Types.CanonicalCode (1.8s)
+✔ [781/1752] Built YesMetaZFC.SetTheory.HereditaryAlgebra (1.8s)
+✔ [782/1752] Built YesMetaZFC.SetTheory.InaccessibleHierarchy (1.8s)
+✔ [783/1752] Built YesMetaZFC.Model.Forcing.Stage.NameMap.Composition (1.7s)
+✔ [784/1752] Built YesMetaZFC.Model.Forcing.Stage.NameMap.Identity (1.8s)
+✔ [785/1752] Built YesMetaZFC.Model.Forcing.Stage.NameMap.Check (1.8s)
+✔ [786/1752] Built YesMetaZFC.Model.Forcing.Stage.NameMap.Support (1.7s)
+✔ [787/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Formula (2.1s)
+✔ [788/1752] Built YesMetaZFC.Model.Forcing.TwoStep.Basic (1.9s)
+✔ [789/1752] Built Erdos739.Columns (1.8s)
+✔ [797/1752] Built YesMetaZFC.Model.Forcing.Names.CheckPools (1.9s)
+✔ [802/1752] Built YesMetaZFC.SetTheory.CumulativeFinite (1.6s)
+✔ [805/1752] Built YesMetaZFC.SetTheory.CumulativeRelativeRead (1.5s)
+✔ [807/1752] Built YesMetaZFC.SetTheory.Card.FiniteSequenceCountable (1.9s)
+✔ [808/1752] Built YesMetaZFC.SetTheory.Card.FiniteSequenceRecode (1.9s)
+✔ [810/1752] Built YesMetaZFC.SetTheory.InnerModel.Separation.Definable (1.7s)
+✔ [812/1752] Built YesMetaZFC.Model.SetTheory.Sigma1Substructure (1.8s)
+✔ [816/1752] Built YesMetaZFC.SetTheory.HereditaryFunction (1.7s)
+✔ [819/1752] Built YesMetaZFC.Model.Forcing.Proper.Hereditary.NameBound (1.7s)
+✔ [821/1752] Built YesMetaZFC.SetTheory.CumulativeRelativeAlgebra (1.9s)
+✔ [822/1752] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.FamilyBound (1.9s)
+✔ [823/1752] Built YesMetaZFC.Model.SetTheory.Internal.Countable (2.0s)
+✔ [824/1752] Built Erdos739.DoubleSuccessor (2.0s)
+✔ [828/1752] Built YesMetaZFC.SetTheory.CountableChain (1.0s)
+✔ [831/1752] Built YesMetaZFC.SetTheory.Descriptive.Topology.Space (1.9s)
+✔ [833/1752] Built YesMetaZFC.SetTheory.InaccessibleEnumeration (2.1s)
+✔ [835/1752] Built YesMetaZFC.Model.Forcing.Reflection.Criterion (2.2s)
+✔ [836/1752] Built YesMetaZFC.SetTheory.InnerModel.Separation.Enclosure (2.3s)
+✔ [838/1752] Built YesMetaZFC.SetTheory.FinitaryHullSyntax (2.2s)
+✔ [841/1752] Built YesMetaZFC.SetTheory.CountableDirected (2.3s)
+✔ [843/1752] Built YesMetaZFC.SetTheory.HereditarySequences (2.3s)
+✔ [845/1752] Built YesMetaZFC.Model.SetTheory.Reflection.SkolemSyntax (2.4s)
+✔ [846/1752] Built YesMetaZFC.SetTheory.CumulativeRelativeClosure (2.4s)
+✔ [847/1752] Built YesMetaZFC.SetTheory.FinitaryHullStep (1.8s)
+✔ [848/1752] Built YesMetaZFC.SetTheory.Descriptive.Coding.Prefix (1.7s)
+✔ [849/1752] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.SetImage (1.7s)
+✔ [854/1752] Built Erdos739.Ladders (1.9s)
+✔ [855/1752] Built Erdos739.Profiles (2.1s)
+✔ [856/1752] Built YesMetaZFC.SetTheory.Ideal.CountableClubTrace (2.0s)
+✔ [860/1752] Built YesMetaZFC.SetTheory.InnerModel.Separation.Bounded (1.9s)
+✔ [862/1752] Built YesMetaZFC.Model.SetTheory.Internal.TarskiVaughtSyntax (1.8s)
+✔ [865/1752] Built YesMetaZFC.SetTheory.CumulativeRelativeRestriction (1.9s)
+✔ [866/1752] Built YesMetaZFC.SetTheory.FinitaryClub (1.7s)
+✔ [867/1752] Built YesMetaZFC.SetTheory.Descriptive.Topology.Topology (1.8s)
+✔ [868/1752] Built YesMetaZFC.Model.SetTheory.Internal.FiniteSource (2.2s)
+✔ [869/1752] Built Erdos739.Greedy (1.9s)
+✔ [871/1752] Built YesMetaZFC.SetTheory.InnerModel.Separation.Witness (1.7s)
+✔ [873/1752] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Separation (1.6s)
+✔ [876/1752] Built YesMetaZFC.SetTheory.FinitaryHull (1.9s)
+✔ [881/1752] Built Erdos739.Scheduling (1.9s)
+✔ [882/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Sigma1 (2.1s)
+✔ [883/1752] Built Erdos739.Bounded (1.6s)
+✔ [886/1752] Built YesMetaZFC.SetTheory.InnerModel.Recursion.LocalCover (1.7s)
+✔ [888/1752] Built YesMetaZFC.Model.SetTheory.Embedding.ElementarySyntax (1.8s)
+✔ [889/1752] Built YesMetaZFC.SetTheory.FinitaryTraceSyntax (1.7s)
+✔ [891/1752] Built YesMetaZFC.SetTheory.FinitarySlice (1.8s)
+✔ [894/1752] Built YesMetaZFC.SetTheory.BinaryWitnessClub (1.9s)
+✔ [895/1752] Built YesMetaZFC.SetTheory.InnerModel.Recursion.LocalExtend (1.7s)
+✔ [897/1752] Built YesMetaZFC.SetTheory.InnerModel.Recursion.LocalRestrict (1.8s)
+✔ [899/1752] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Model (1.9s)
+✔ [903/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.LocalSuccessor (1.9s)
+✔ [905/1752] Built YesMetaZFC.Model.SetTheory.LevyReflection.Parameters (1.9s)
+✔ [907/1752] Built YesMetaZFC.SetTheory.Descriptive.Tree.TreeTail (2.0s)
+✔ [908/1752] Built Erdos739.GraphConclusion (1.9s)
+✔ [909/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Projection (1.6s)
+✔ [913/1752] Built YesMetaZFC.Model.SetTheory.Internal.TarskiVaught (1.9s)
+✔ [915/1752] Built YesMetaZFC.SetTheory.FinitaryTrace (1.9s)
+✔ [917/1752] Built YesMetaZFC.Model.SetTheory.LevyReflection.Collection (1.8s)
+✔ [919/1752] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Constructibility (2.0s)
+✔ [921/1752] Built YesMetaZFC.Model.SetTheory.Embedding.Elementary (1.8s)
+✔ [923/1752] Built YesMetaZFC.SetTheory.Descriptive.Coding.SequenceCons (1.9s)
+✔ [925/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.State (1.9s)
+✔ [927/1752] Built YesMetaZFC.Model.SetTheory.LevyReflection.Step (1.7s)
+✔ [929/1752] Built YesMetaZFC.SetTheory.Descriptive.Topology.Completion (2.3s)
+✔ [930/1752] Built YesMetaZFC.SetTheory.Descriptive.Borel.Relabel (2.4s)
+✔ [931/1752] Built YesMetaZFC.Model.SetTheory.Source.Elementary (1.9s)
+✔ [935/1752] Built YesMetaZFC.Model.SetTheory.LevyReflection.Closure (1.6s)
+✔ [937/1752] Built YesMetaZFC.SetTheory.Descriptive.Tree.TreeShift (1.9s)
+✔ [939/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Join (1.6s)
+✔ [941/1752] Built YesMetaZFC.SetTheory.Descriptive.Game.GameShift (2.1s)
+✔ [943/1752] Built YesMetaZFC.Model.SetTheory.TransfiniteChoice (2.2s)
+✔ [944/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.JoinOrder (1.8s)
+✔ [945/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Operator (1.6s)
+✔ [948/1752] Built YesMetaZFC.Model.SetTheory.Internal.Hereditary (1.0s)
+✔ [950/1752] Built YesMetaZFC.Model.SetTheory.ClassChoice (1.9s)
+✔ [953/1752] Built YesMetaZFC.SetTheory.Descriptive.Borel.Universe (2.2s)
+✔ [954/1752] Built YesMetaZFC.Model.SetTheory.LevyReflection.Relativization (2.5s)
+✔ [955/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.OperatorWitness (2.1s)
+✔ [957/1752] Built YesMetaZFC.Model.SetTheory.Internal.FunctionCode (1.9s)
+✔ [959/1752] Built YesMetaZFC.Model.SetTheory.Relations.Separation (1.5s)
+✔ [962/1752] Built YesMetaZFC.Model.Forcing.Proper.Elementary.Membership (2.1s)
+✔ [963/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Coherence (2.2s)
+✔ [966/1752] Built YesMetaZFC.SetTheory.Descriptive.Game.ClosedDeterminacy (2.0s)
+✔ [969/1752] Built YesMetaZFC.SetTheory.InnerModel.Jensen.ZF.Separation (1.0s)
+✔ [970/1752] Built YesMetaZFC.Model.SetTheory.LevyReflection.Decode (1.9s)
+✔ [971/1752] Built YesMetaZFC.Model.SetTheory.LevyReflection.Arguments (1.0s)
+✔ [974/1752] Built YesMetaZFC.SetTheory.Descriptive.RealPair.Finite (2.2s)
+✔ [977/1752] Built YesMetaZFC.Model.Forcing.Reflection.Transitive (1.6s)
+✔ [978/1752] Built YesMetaZFC.Model.SetTheory.Embedding.PredicateTrace (2.7s)
+✔ [980/1752] Built YesMetaZFC.SetTheory.InnerModel.Jensen.ZF.Model (1.8s)
+✔ [982/1752] Built YesMetaZFC.SetTheory.Descriptive.Game.GameStrategyProjection (2.0s)
+✔ [985/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.History (2.1s)
+✔ [987/1752] Built YesMetaZFC.Model.SetTheory.LevyReflection.Bounded (1.8s)
+✔ [989/1752] Built YesMetaZFC.SetTheory.Descriptive.Tree.HistoryTree (2.1s)
+✔ [991/1752] Built YesMetaZFC.Model.SetTheory.LevyReflection (1.8s)
+✔ [993/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.HistorySuccessor (1.8s)
+✔ [995/1752] Built YesMetaZFC.SetTheory.Descriptive.Tree.Trace (1.0s)
+✔ [997/1752] Built YesMetaZFC.Model.SetTheory.Internal.Isomorphism (1.9s)
+✔ [999/1752] Built YesMetaZFC.SetTheory.InnerModel.OD.Code (1.6s)
+✔ [1001/1752] Built YesMetaZFC.Model.Forcing.Proper.Hereditary.Atomic (2.0s)
+✔ [1002/1752] Built YesMetaZFC.Model.SetTheory.Internal.SmallSkolemSyntax (2.5s)
+✔ [1004/1752] Built YesMetaZFC.SetTheory.InnerModel.OD.Definition (1.9s)
+✔ [1006/1752] Built YesMetaZFC.SetTheory.Descriptive.Analytic.Code (1.9s)
+✔ [1008/1752] Built YesMetaZFC.SetTheory.Descriptive.Game.Closed (1.9s)
+✔ [1010/1752] Built YesMetaZFC.Model.SetTheory.Embedding.Range (1.9s)
+✔ [1013/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.HistoryLimit (2.1s)
+✔ [1014/1752] Built YesMetaZFC.Model.SetTheory.Internal.UniversalClosure (2.0s)
+✔ [1016/1752] Built YesMetaZFC.Model.SetTheory.Internal.Collapse (1.9s)
+✔ [1019/1752] Built YesMetaZFC.SetTheory.InnerModel.OD.Complexity (1.9s)
+✔ [1021/1752] Built YesMetaZFC.Model.SetTheory.Reflection.RankSkolem (2.0s)
+✔ [1023/1752] Built YesMetaZFC.SetTheory.InnerModel.OD.Graph (1.8s)
+✔ [1025/1752] Built YesMetaZFC.SetTheory.Descriptive.Normal.Closed (2.2s)
+✔ [1027/1752] Built YesMetaZFC.Model.SetTheory.Internal.Extensionality (1.9s)
+✔ [1029/1752] Built YesMetaZFC.Model.SetTheory.Embedding.ElementaryTrace (2.5s)
+✔ [1031/1752] Built YesMetaZFC.SetTheory.InnerModel.OD.Brackets (2.4s)
+✔ [1033/1752] Built YesMetaZFC.SetTheory.InnerModel.HOD.Definition (2.4s)
+✔ [1035/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.HistoryLocal (2.6s)
+✔ [1037/1752] Built YesMetaZFC.SetTheory.Descriptive.Tree.TreeWellFounded (2.4s)
+✔ [1038/1752] Built YesMetaZFC.Model.SetTheory.Internal.SmallHull (2.1s)
+✔ [1041/1752] Built YesMetaZFC.SetTheory.Ideal.ClubNormal (2.1s)
+✔ [1043/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Macro (2.1s)
+✔ [1045/1752] Built YesMetaZFC.Model.SetTheory.Internal.SeparationHull (2.2s)
+✔ [1047/1752] Built YesMetaZFC.SetTheory.InnerModel.OD.Parameters (2.2s)
+✔ [1049/1752] Built YesMetaZFC.SetTheory.InnerModel.OD.BinaryParameters (3.8s)
+✔ [1051/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Uniform (2.1s)
+✔ [1053/1752] Built YesMetaZFC.SetTheory.Collapse.Sigma1Bound (2.2s)
+✔ [1055/1752] Built YesMetaZFC.Model.SetTheory.Internal.CollectionCode (2.1s)
+✔ [1057/1752] Built YesMetaZFC.SetTheory.InnerModel.OD.RelativeClosure (2.1s)
+✔ [1059/1752] Built YesMetaZFC.Model.SetTheory.Internal.SeparationTransport (2.1s)
+✔ [1061/1752] Built YesMetaZFC.SetTheory.InnerModel.OD.Separation (1.4s)
+✔ [1063/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.InternalState (1.7s)
+✔ [1065/1752] Built YesMetaZFC.SetTheory.InnerModel.HOD.Relative (1.8s)
+✔ [1067/1752] Built YesMetaZFC.Model.SetTheory.Relations.CollectCode (2.8s)
+✔ [1069/1752] Built YesMetaZFC.SetTheory.InnerModel.Condensation.Collapse (1.8s)
+✔ [1071/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.InitialSigma1 (1.7s)
+✔ [1073/1752] Built YesMetaZFC.SetTheory.InnerModel.OD.Relations (2.0s)
+✔ [1075/1752] Built YesMetaZFC.SetTheory.InnerModel.HOD.Schemas (1.9s)
+✔ [1077/1752] Built YesMetaZFC.Model.SetTheory.Internal.Uniformization (2.2s)
+✔ [1079/1752] Built YesMetaZFC.Model.SetTheory.Embedding.Theory (2.2s)
+✔ [1081/1752] Built YesMetaZFC.SetTheory.InnerModel.Condensation.Size (1.9s)
+✔ [1083/1752] Built YesMetaZFC.SetTheory.InnerModel.Order.Statement (1.0s)
+✔ [1085/1752] Built YesMetaZFC.SetTheory.InnerModel.HOD.Presentation (2.0s)
+✔ [1087/1752] Built YesMetaZFC.SetTheory.InnerModel.HOD.Models (1.8s)
+✔ [1089/1752] Built YesMetaZFC.SetTheory.InnerModel.Jensen.ZF.Choice (825ms)
+✔ [1091/1752] Built YesMetaZFC.Model.SetTheory.Source.Theory (1.5s)
+✔ [1093/1752] Built YesMetaZFC.SetTheory.InnerModel.GCH.Model (1.3s)
+✔ [1095/1752] Built YesMetaZFC.Model.SetTheory.Internal.UniformizationSource (1.2s)
+✔ [1097/1752] Built YesMetaZFC.Model.SetTheory.Reflection.TransitiveSequence (1.4s)
+✔ [1098/1752] Built Erdos739.Forcing (1.9s)
+✔ [1099/1752] Built YesMetaZFC.Model.SetTheory.Source.Field (1.6s)
+✔ [1100/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.SourceProjection (1.9s)
+✔ [1105/1752] Built YesMetaZFC.Model.SetTheory.Source.BinaryRelation (1.9s)
+✔ [1107/1752] Built YesMetaZFC.Model.SetTheory.Embedding.AttemptRelative (2.5s)
+✔ [1108/1752] Built YesMetaZFC.Model.SetTheory.Source.CollectionBasis (3.3s)
+✔ [1111/1752] Built YesMetaZFC.Model.SetTheory.Internal.BinaryDecode (2.1s)
+✔ [1113/1752] Built YesMetaZFC.Model.SetTheory.Source.FinitePartial (2.8s)
+✔ [1114/1752] Built YesMetaZFC.Model.SetTheory.Relations.SeparationSource (2.8s)
+✔ [1116/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.SourceComposition (2.8s)
+✔ [1118/1752] Built YesMetaZFC.Model.Forcing.Ground.Collapse (2.9s)
+✔ [1121/1752] Built YesMetaZFC.Model.SetTheory.Internal.NaturalBasis (2.3s)
+✔ [1122/1752] Built YesMetaZFC.Model.SetTheory.Relations.Constant (2.4s)
+✔ [1123/1752] Built YesMetaZFC.Model.SetTheory.Source.Relation (2.5s)
+✔ [1124/1752] Built YesMetaZFC.Model.SetTheory.Internal.ClosureLetters (2.5s)
+✔ [1125/1752] Built YesMetaZFC.Model.SetTheory.Embedding.RankFixed (2.4s)
+✔ [1128/1752] Built YesMetaZFC.Model.SetTheory.Relations.Collection (2.9s)
+✔ [1133/1752] Built YesMetaZFC.Model.Forcing.Proper.Elementary.Countable (2.1s)
+✔ [1134/1752] Built YesMetaZFC.Model.Forcing.CCC.Basic (2.2s)
+✔ [1135/1752] Built YesMetaZFC.Model.SetTheory.Internal.RealTrace (2.3s)
+✔ [1136/1752] Built YesMetaZFC.Model.Forcing.Proper.Generic.Evaluation (2.4s)
+✔ [1141/1752] Built YesMetaZFC.Model.Forcing.Functions.Generic (2.4s)
+✔ [1142/1752] Built YesMetaZFC.Model.SetTheory.Truth.SetTruthReals (2.6s)
+✔ [1143/1752] Built YesMetaZFC.SetTheory.Descriptive.Tree.RetractionFixed (2.5s)
+✔ [1144/1752] Built YesMetaZFC.Model.Forcing.Stage.Embedding (2.2s)
+✔ [1147/1752] Built YesMetaZFC.Model.Forcing.CCC.Bounds (2.4s)
+✔ [1151/1752] Built YesMetaZFC.Model.SetTheory.Source.RankSizeInitial (2.8s)
+✔ [1152/1752] Built YesMetaZFC.Model.SetTheory.Source.ClosureSyntax (2.9s)
+✔ [1153/1752] Built YesMetaZFC.Model.Forcing.Proper.Master.Syntax (2.5s)
+✔ [1155/1752] Built YesMetaZFC.Model.Forcing.CCC.Syntax (2.8s)
+✔ [1159/1752] Built YesMetaZFC.Model.Forcing.Proper.Generic.Countable (2.6s)
+✔ [1160/1752] Built YesMetaZFC.Model.Forcing.Stage.Reduction (2.1s)
+✔ [1161/1752] Built YesMetaZFC.Model.Forcing.Ground.TreeShift (2.4s)
+✔ [1162/1752] Built YesMetaZFC.SetTheory.InnerModel.Relative.TruthSyntax (3.1s)
+✔ [1163/1752] Built YesMetaZFC.Model.Forcing.Stage.Composition (2.9s)
+✔ [1164/1752] Built YesMetaZFC.Model.SetTheory.Types.PointwiseWitness (3.2s)
+✔ [1165/1752] Built YesMetaZFC.Model.Forcing.Proper.Syntax (2.3s)
+✔ [1172/1752] Built YesMetaZFC.Model.Forcing.Extension.DenseFamily (2.7s)
+✔ [1175/1752] Built YesMetaZFC.Model.Forcing.Proper.Master.Basic (2.5s)
+✔ [1176/1752] Built YesMetaZFC.Model.Forcing.Order.GlobalDense (2.7s)
+✔ [1177/1752] Built YesMetaZFC.Model.Forcing.Stage.AntichainChoice (2.4s)
+✔ [1178/1752] Built YesMetaZFC.Model.SetTheory.Relations.Parity (4.9s)
+✔ [1179/1752] Built YesMetaZFC.Model.Forcing.CCC.Predense (2.8s)
+✔ [1180/1752] Built YesMetaZFC.Model.Forcing.Stage.Generic (2.5s)
+✔ [1181/1752] Built YesMetaZFC.Model.SetTheory.Images.OrdinalSequenceImage (2.1s)
+✔ [1188/1752] Built YesMetaZFC.SetTheory.InnerModel.Relative.PayoffLayer (2.6s)
+✔ [1191/1752] Built YesMetaZFC.Model.SetTheory.Internal.TruthImage (2.7s)
+✔ [1192/1752] Built YesMetaZFC.Model.Forcing.Stage.Names (2.0s)
+✔ [1193/1752] Built YesMetaZFC.Model.SetTheory.Source.Transport (1.0s)
+✔ [1194/1752] Built YesMetaZFC.Model.SetTheory.Relations.PointwiseWitness (2.6s)
+✔ [1195/1752] Built YesMetaZFC.Model.SetTheory.Relations.Ultrafilter (2.6s)
+✔ [1196/1752] Built YesMetaZFC.Model.Forcing.Closed.Master (2.3s)
+✔ [1197/1752] Built YesMetaZFC.Model.Forcing.Boolean.GroundGeneric (2.5s)
+✔ [1198/1752] Built YesMetaZFC.Model.Forcing.Proper.Generic.Member (2.7s)
+✔ [1199/1752] Built YesMetaZFC.Model.Forcing.Embedding.Rank (2.3s)
+✔ [1209/1752] Built YesMetaZFC.Model.Forcing.Stage.AntichainDense (2.4s)
+✔ [1210/1752] Built YesMetaZFC.Model.SetTheory.Embedding.Relative (2.5s)
+✔ [1211/1752] Built YesMetaZFC.Model.Forcing.Proper.Master.CCC (2.7s)
+✔ [1212/1752] Built YesMetaZFC.Model.SetTheory.Embedding.Reflect (2.2s)
+✔ [1213/1752] Built YesMetaZFC.SetTheory.InnerModel.Relative.PayoffModelMinimum (2.6s)
+✔ [1214/1752] Built YesMetaZFC.SetTheory.Descriptive.Game.GameWitness (2.8s)
+✔ [1216/1752] Built YesMetaZFC.Model.Forcing.Stage.Atomic.Pull (2.4s)
+✔ [1223/1752] Built YesMetaZFC.Model.SetTheory.Relations.Small (2.8s)
+✔ [1224/1752] Built YesMetaZFC.Model.Forcing.Ground.CheckPool (2.4s)
+✔ [1225/1752] Built YesMetaZFC.Model.Forcing.Extension.GenericSet (2.6s)
+✔ [1226/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.SourceModel (2.9s)
+✔ [1227/1752] Built YesMetaZFC.Model.Forcing.Functions.ValueIsomorphism (2.6s)
+✔ [1233/1752] Built YesMetaZFC.Model.SetTheory.Internal.FiniteRecordRelative (3.4s)
+✔ [1234/1752] Built YesMetaZFC.Model.Forcing.Proper.Basic (2.0s)
+✔ [1235/1752] Built YesMetaZFC.SetTheory.InnerModel.Relative.TruthImage (2.2s)
+✔ [1236/1752] Built YesMetaZFC.Model.SetTheory.Relations.FunctionCapture (2.6s)
+✔ [1237/1752] Built YesMetaZFC.Model.Forcing.Stage.Atomic.Basic (2.7s)
+✔ [1238/1752] Built YesMetaZFC.Model.SetTheory.Reflection.ZfcTransfer (3.7s)
+✔ [1239/1752] Built YesMetaZFC.Model.Forcing.Order.GenericTreeGround (2.6s)
+✔ [1240/1752] Built YesMetaZFC.Model.SetTheory.Relations.Hierarchy (2.7s)
+✔ [1241/1752] Built YesMetaZFC.Model.Forcing.Ground.SubsetOrder (2.4s)
+✔ [1243/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.Restriction (2.3s)
+✔ [1253/1752] Built YesMetaZFC.Model.SetTheory.Relations.FunctionFamily (2.5s)
+✔ [1254/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.Los (3.1s)
+✔ [1255/1752] Built YesMetaZFC.Model.Forcing.Check.Order (2.4s)
+✔ [1257/1752] Built YesMetaZFC.Model.Forcing.Proper.Hereditary.NameReduction (2.2s)
+✔ [1261/1752] Built YesMetaZFC.Model.Forcing.Names.SequenceForcing (2.5s)
+✔ [1262/1752] Built YesMetaZFC.Model.Forcing.Closed.Proper (2.8s)
+✔ [1263/1752] Built YesMetaZFC.SetTheory.InnerModel.Relative.PayoffQuerySound (3.6s)
+✔ [1266/1752] Built YesMetaZFC.Model.Forcing.Stage.Extension (2.6s)
+✔ [1269/1752] Built YesMetaZFC.Model.SetTheory.Relations.RankImage (2.5s)
+✔ [1270/1752] Built YesMetaZFC.Model.Forcing.Functions.Surjection (3.3s)
+✔ [1271/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.RelationNormalize (3.6s)
+✔ [1272/1752] Built YesMetaZFC.Model.Forcing.Functions.Cover (2.6s)
+✔ [1274/1752] Built YesMetaZFC.Model.Forcing.Proper.Generic.Operations (2.7s)
+✔ [1279/1752] Built YesMetaZFC.Model.Forcing.Extension.FunctionNames (3.1s)
+✔ [1280/1752] Built YesMetaZFC.Model.Forcing.Ground.Ordinals (3.0s)
+✔ [1281/1752] Built YesMetaZFC.Model.Forcing.Automorphism.RealSetName (2.4s)
+✔ [1282/1752] Built YesMetaZFC.Model.SetTheory.Reflection.ReflectedSeed (2.7s)
+✔ [1283/1752] Built YesMetaZFC.Model.Forcing.Order.ProductRight (2.7s)
+✔ [1284/1752] Built YesMetaZFC.Model.SetTheory.Reflection.RankAbsolute (2.4s)
+✔ [1286/1752] Built YesMetaZFC.Model.Forcing.Distributive.NoNewCountable (2.7s)
+✔ [1293/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.FullEmbedding (2.5s)
+✔ [1294/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.Projection (2.2s)
+✔ [1295/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Cardinals.DerivedPredicate (2.6s)
+✔ [1296/1752] Built YesMetaZFC.Model.Forcing.Ground.Regularity (2.4s)
+✔ [1297/1752] Built YesMetaZFC.Model.Forcing.Ground.FilterSet (2.3s)
+✔ [1300/1752] Built YesMetaZFC.Model.Forcing.Homogeneous.HOD (2.6s)
+✔ [1305/1752] Built YesMetaZFC.Model.Forcing.Ground.RealCodeImage (2.9s)
+✔ [1307/1752] Built YesMetaZFC.Model.SetTheory.Source.OmegaClosed (5.1s)
+✔ [1309/1752] Built YesMetaZFC.Model.Forcing.Distributive.Extension (2.2s)
+✔ [1311/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.ProjectionLaws (2.3s)
+✔ [1313/1752] Built YesMetaZFC.Model.Forcing.Collapse.NameCode (2.8s)
+✔ [1315/1752] Built Erdos739.GenericUnion (1.0s)
+✔ [1317/1752] Built YesMetaZFC.Model.Forcing.Ground.RealGround (2.0s)
+✔ [1319/1752] Built YesMetaZFC.Model.SetTheory.Relations.OmegaCut (2.6s)
+✔ [1321/1752] Built YesMetaZFC.Model.Forcing.Collapse.ProductCoordinates (2.4s)
+✔ [1323/1752] Built Erdos739.Projection (2.9s)
+✔ [1325/1752] Built Erdos739.PrepData (3.0s)
+✔ [1327/1752] Built Erdos739.GenericGraph (2.8s)
+✔ [1329/1752] Built YesMetaZFC.Model.Forcing.Proper.Generic.Elementary (10s)
+✔ [1331/1752] Built YesMetaZFC.Model.SetTheory.Relations.CompositionGraph (2.5s)
+✔ [1333/1752] Built YesMetaZFC.Model.Forcing.Ground.ProductProjection (2.8s)
+✔ [1335/1752] Built Erdos739.PrepOrder (2.4s)
+✔ [1337/1752] Built YesMetaZFC.Model.Forcing.Proper.Generic.ElementaryOn (2.3s)
+✔ [1339/1752] Built YesMetaZFC.Model.Forcing.Proper.Family.IndexedSyntax (2.3s)
+✔ [1341/1752] Built Erdos739.GenericColumn (2.4s)
+✔ [1343/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.RelationCopyPull (2.6s)
+✔ [1345/1752] Built YesMetaZFC.Model.Forcing.Ground.RealValue (2.5s)
+✔ [1346/1752] Built YesMetaZFC.Model.Forcing.Ground.BackgroundExtension (2.0s)
+✔ [1347/1752] Built Erdos739.PrepParameters (2.3s)
+✔ [1351/1752] Built Erdos739.Density (2.0s)
+✔ [1353/1752] Built YesMetaZFC.Model.Forcing.Proper.Family.ClosedSyntax (2.5s)
+✔ [1355/1752] Built YesMetaZFC.Model.Forcing.Proper.Family.Indexed (2.4s)
+✔ [1356/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.CopyConstant (2.0s)
+✔ [1359/1752] Built Erdos739.PrepRows (2.0s)
+✔ [1361/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.Copy (2.6s)
+✔ [1363/1752] Built Erdos739.Transfer (1.9s)
+✔ [1365/1752] Built Erdos739.Requests (1.0s)
+✔ [1367/1752] Built YesMetaZFC.Model.Forcing.Collapse.ProductRealCollapse (2.9s)
+✔ [1369/1752] Built YesMetaZFC.Model.SetTheory.ReducedPower.Overview (2.2s)
+✔ [1371/1752] Built Erdos739.PrepExtend (2.7s)
+✔ [1373/1752] Built Erdos739.Matching (2.6s)
+✔ [1375/1752] Built Erdos739.Copying (2.6s)
+✔ [1377/1752] Built YesMetaZFC.Model.Forcing.Collapse.ProductTopTruth (2.8s)
+✔ [1379/1752] Built Erdos739.PrepUnion (1.8s)
+✔ [1381/1752] Built Erdos739.Construction (1.8s)
+✔ [1383/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Cardinals.WoodinInitial (1.6s)
+✔ [1385/1752] Built Erdos739.PrepClosed (1.2s)
+✔ [1387/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Cardinals.SourceProjection (1.3s)
+✔ [1389/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Cardinals.NormalMeasure (1.7s)
+✔ [1391/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Extender.NormalSyntax (1.6s)
+✔ [1393/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Cardinals.MeasurePush (1.6s)
+✔ [1395/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Cardinals.JointFiber (1.7s)
+✔ [1397/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Extender.Product (733ms)
+✔ [1399/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Extender.Truncation (1.1s)
+✔ [1401/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Cardinals.WoodinExtender (773ms)
+✔ [1403/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Cardinals.MeasureNormalization (721ms)
+✔ [1405/1752] Built YesMetaZFC.SetTheory.LargeCardinal.Cardinals.DiagonalMeasure (717ms)
+✔ [1407/1752] Built YesMetaZFC.Model.Forcing.Ground.SmallMeasureBase (690ms)
+✔ [1409/1752] Built YesMetaZFC.Model.Forcing.Ground.SmallPower (739ms)
+✔ [1411/1752] Built YesMetaZFC.Model.Forcing.Proper.Hereditary.Cardinal (729ms)
+✔ [1413/1752] Built YesMetaZFC.Model.Forcing.Proper.Hereditary.Correspondence (725ms)
+✔ [1415/1752] Built YesMetaZFC.Model.Forcing.Proper.Hereditary.Hull (1.3s)
+✔ [1417/1752] Built YesMetaZFC.Model.Forcing.Proper.Family.ClosedLift (1.3s)
+✔ [1419/1752] Built YesMetaZFC.Model.Forcing.Proper.Family.Basic (712ms)
+✔ [1421/1752] Built YesMetaZFC.Model.Forcing.Proper.Family.Syntax (705ms)
+✔ [1423/1752] Built YesMetaZFC.Model.Forcing.Proper.Family.Forcing (711ms)
+✔ [1425/1752] Built YesMetaZFC.Model.Forcing.Proper.Generic.Ground (699ms)
+✔ [1427/1752] Built YesMetaZFC.Model.Forcing.Proper.Preservation.Cover (754ms)
+✔ [1429/1752] Built YesMetaZFC.Model.Forcing.Proper.Preservation.CoverValue (716ms)
+✔ [1431/1752] Built YesMetaZFC.Model.Forcing.Proper.Preservation.Countable (743ms)
+✔ [1433/1752] Built YesMetaZFC.Model.Forcing.Closed.Extension (679ms)
+✔ [1435/1752] Built Erdos739.PrepPreservation (688ms)
+✔ [1437/1752] Built Erdos739.PrepDense (684ms)
+✔ [1439/1752] Built Erdos739.PrepLift (711ms)
+✔ [1441/1752] Built Erdos739.PrepGeneric (702ms)
+✔ [1443/1752] Built Erdos739.PrepRead (700ms)
+✔ [1445/1752] Built Erdos739.PrepProfiles (707ms)
+✔ [1447/1752] Built Erdos739.PrepDecide (1.1s)
+✔ [1449/1752] Built Erdos739.PrepAmalgamate (1.0s)
+✔ [1451/1752] Built Erdos739.PrepBound (684ms)
+✔ [1453/1752] Built Erdos739.PrepRounds (718ms)
+✔ [1455/1752] Built Erdos739.PrepGuess (1.1s)
+✔ [1457/1752] Built Erdos739.PrepRowDecide (1.1s)
+✔ [1459/1752] Built Erdos739.PrepTags (1.1s)
+✔ [1461/1752] Built Erdos739.PrepDiamond (1.1s)
+✔ [1463/1752] Built Erdos739.PrepChainCondition (1.0s)
+✔ [1465/1752] Built Erdos739.PrepMatching (1.2s)
+✔ [1467/1752] Built Erdos739.PrepCardinals (712ms)
+✔ [1469/1752] Built Erdos739.PrepSmall (698ms)
+✔ [1471/1752] Built Erdos739.PrepPattern (728ms)
+✔ [1473/1752] Built Erdos739.PrepSizes (691ms)
+✔ [1475/1752] Built Erdos739.PrepSize (1.1s)
+✔ [1477/1752] Built Erdos739.PrepPatternBound (1.0s)
+✔ [1479/1752] Built Erdos739.PrepNice (1.0s)
+✔ [1481/1752] Built Erdos739.PrepCover (1.1s)
+✔ [1483/1752] Built Erdos739.PrepEvaluation (1.0s)
+✔ [1485/1752] Built Erdos739.PrepThinning (986ms)
+✔ [1487/1752] Built Erdos739.PrepPower (659ms)
+✔ [1489/1752] Built Erdos739.PrepCovering (718ms)
+✔ [1491/1752] Built Erdos739.PrepStage (701ms)
+✔ [1493/1752] Built Erdos739.QData (764ms)
+✔ [1495/1752] Built Erdos739.QLength (685ms)
+✔ [1497/1752] Built Erdos739.QPrefix (690ms)
+✔ [1499/1752] Built Erdos739.QFresh (1.0s)
+✔ [1501/1752] Built Erdos739.QColours (1.1s)
+✔ [1503/1752] Built Erdos739.QOmission (1.0s)
+✔ [1505/1752] Built Erdos739.QInstall (1.1s)
+✔ [1507/1752] Built Erdos739.QTop (1.0s)
+✔ [1509/1752] Built Erdos739.QExceptional (1.1s)
+✔ [1511/1752] Built Erdos739.QRecolour (1.0s)
+✔ [1513/1752] Built Erdos739.QOrder (1.1s)
+✔ [1515/1752] Built Erdos739.QSize (1.0s)
+✔ [1517/1752] Built Erdos739.QInterval (1.1s)
+✔ [1519/1752] Built Erdos739.QExtension (1.1s)
+✔ [1521/1752] Built Erdos739.QGraph (1.1s)
+✔ [1523/1752] Built Erdos739.QBoundary (1.2s)
+✔ [1525/1752] Built Erdos739.QChain (1.2s)
+✔ [1527/1752] Built Erdos739.QStage (1.3s)
+✔ [1529/1752] Built Erdos739.QPartial (734ms)
+✔ [1531/1752] Built Erdos739.QLimit (695ms)
+✔ [1533/1752] Built Erdos739.LemmaThree (660ms)
+✔ [1535/1752] Built Erdos739.DirectColumns (740ms)
+✔ [1537/1752] Built Erdos739.DirectSplice (725ms)
+✔ [1539/1752] Built Erdos739.DirectData (783ms)
+✔ [1541/1752] Built Erdos739.DirectRestriction (724ms)
+✔ [1543/1752] Built Erdos739.DirectLift (701ms)
+✔ [1545/1752] Built Erdos739.DirectOrder (720ms)
+✔ [1547/1752] Built Erdos739.DirectRecursion (734ms)
+✔ [1549/1752] Built Erdos739.DirectProjection (725ms)
+✔ [1551/1752] Built Erdos739.DirectDecision (701ms)
+✔ [1553/1752] Built Erdos739.DirectGraph (726ms)
+✔ [1555/1752] Built Erdos739.DirectRead (708ms)
+✔ [1557/1752] Built Erdos739.DirectAtomic (756ms)
+✔ [1559/1752] Built Erdos739.DirectEntry (773ms)
+✔ [1561/1752] Built Erdos739.DirectBase (715ms)
+✔ [1563/1752] Built Erdos739.LemmaFour (703ms)
+✔ [1565/1752] Built Erdos739.DirectSize (1.5s)
+✔ [1567/1752] Built Erdos739.FusionChain (1.5s)
+✔ [1569/1752] Built Erdos739.DirectAntichains (1.5s)
+✔ [1571/1752] Built Erdos739.DirectCoverage (1.4s)
+✔ [1573/1752] Built Erdos739.DirectSlots (1.3s)
+✔ [1575/1752] Built Erdos739.FusionCollect (1.2s)
+✔ [1577/1752] Built Erdos739.DirectBound (1.3s)
+✔ [1579/1752] Built Erdos739.FusionClub (1.3s)
+✔ [1581/1752] Built Erdos739.DirectChainCondition (1.2s)
+✔ [1583/1752] Built Erdos739.RequestSlots (1.4s)
+✔ [1585/1752] Built Erdos739.DirectPreservation (1.3s)
+✔ [1587/1752] Built Erdos739.RequestTags (1.2s)
+✔ [1589/1752] Built Erdos739.FusionGraph (1.3s)
+✔ [1591/1752] Built Erdos739.LabelClub (1.2s)
+✔ [1593/1752] Built Erdos739.DirectGCH (1.3s)
+✔ [1595/1752] Built Erdos739.FusionColumn (1.3s)
+✔ [1597/1752] Built Erdos739.FusionLower (1.2s)
+✔ [1599/1752] Built Erdos739.Labelling (1.3s)
+✔ [1601/1752] Built Erdos739.DirectMatrices (1.3s)
+✔ [1603/1752] Built Erdos739.LabelUnion (1.3s)
+✔ [1605/1752] Built Erdos739.DirectPrefix (1.3s)
+✔ [1607/1752] Built Erdos739.FusionRecursion (1.4s)
+✔ [1609/1752] Built Erdos739.LemmaFive (1.2s)
+✔ [1611/1752] Built Erdos739.DirectPlan (1.3s)
+✔ [1613/1752] Built Erdos739.RequestDecision (1.4s)
+✔ [1615/1752] Built Erdos739.MatrixName (1.1s)
+✔ [1617/1752] Built Erdos739.ClassificationTrace (1.0s)
+✔ [1619/1752] Built Erdos739.MatrixValue (1.1s)
+✔ [1621/1752] Built Erdos739.ClassificationPlay (1.1s)
+✔ [1623/1752] Built Erdos739.ClassificationRecursion (1.0s)
+✔ [1625/1752] Built Erdos739.MatrixDecisions (1.2s)
+✔ [1627/1752] Built Erdos739.ClassificationPartition (1.1s)
+✔ [1629/1752] Built Erdos739.NameRecursion (1.1s)
+✔ [1631/1752] Built Erdos739.ClassificationRoot (1.1s)
+✔ [1633/1752] Built Erdos739.NameSelection (1.1s)
+✔ [1635/1752] Built Erdos739.ColumnSlots (1.1s)
+✔ [1637/1752] Built Erdos739.FinalOrder (1.1s)
+✔ [1639/1752] Built Erdos739.ClassificationWitness (696ms)
+✔ [1641/1752] Built Erdos739.LemmaSix (710ms)
+✔ [1643/1752] Built Erdos739.RealizedFormula (834ms)
+✔ [1645/1752] Built Erdos739.JointChoices (731ms)
+✔ [1647/1752] Built Erdos739.Branch (713ms)
+✔ [1649/1752] Built Erdos739.BranchDecision (717ms)
+✔ [1651/1752] Built Erdos739.LadderTop (708ms)
+✔ [1653/1752] Built Erdos739.LadderPrescribe (725ms)
+✔ [1655/1752] Built Erdos739.LadderPolicy (717ms)
+✔ [1657/1752] Built Erdos739.LadderUpdate (738ms)
+✔ [1659/1752] Built Erdos739.LadderValid (684ms)
+✔ [1661/1752] Built Erdos739.LadderCopy (749ms)
+✔ [1663/1752] Built Erdos739.LadderAnswer (721ms)
+✔ [1665/1752] Built Erdos739.LadderLayer (822ms)
+✔ [1667/1752] Built Erdos739.LadderBatch (901ms)
+✔ [1669/1752] Built Erdos739.LadderTransition (794ms)
+✔ [1671/1752] Built Erdos739.LadderRound (725ms)
+✔ [1673/1752] Built Erdos739.LadderSuccessor (731ms)
+✔ [1675/1752] Built Erdos739.LadderFormula (919ms)
+✔ [1677/1752] Built Erdos739.LadderHistory (953ms)
+✔ [1679/1752] Built Erdos739.LadderRead (770ms)
+✔ [1681/1752] Built Erdos739.LadderRestart (713ms)
+✔ [1683/1752] Built Erdos739.LadderRecursion (743ms)
+✔ [1685/1752] Built Erdos739.LadderFinal (734ms)
+✔ [1687/1752] Built Erdos739.LadderRecords (753ms)
+✔ [1689/1752] Built Erdos739.LadderOmission (737ms)
+✔ [1691/1752] Built Erdos739.LadderUnionOmission (734ms)
+✔ [1693/1752] Built Erdos739.LadderColumns (748ms)
+✔ [1695/1752] Built Erdos739.LadderColumnLimit (759ms)
+✔ [1697/1752] Built Erdos739.LadderCut (742ms)
+✔ [1699/1752] Built Erdos739.LadderSpacing (732ms)
+✔ [1701/1752] Built Erdos739.LadderEnumeration (725ms)
+✔ [1703/1752] Built Erdos739.LadderPrefixes (743ms)
+✔ [1705/1752] Built Erdos739.LadderJoin (774ms)
+✔ [1707/1752] Built Erdos739.LadderJoinValid (754ms)
+✔ [1709/1752] Built Erdos739.LadderBoundary (721ms)
+✔ [1711/1752] Built Erdos739.LadderAppend (770ms)
+✔ [1713/1752] Built Erdos739.LadderShortTable (766ms)
+✔ [1715/1752] Built Erdos739.LadderShortLimit (743ms)
+✔ [1717/1752] Built Erdos739.RealizationData (750ms)
+✔ [1719/1752] Built Erdos739.RealizationAnswers (750ms)
+✔ [1721/1752] Built Erdos739.RealizationPrefix (758ms)
+✔ [1723/1752] Built Erdos739.RealizationDecision (708ms)
+✔ [1725/1752] Built Erdos739.RealizationColour (729ms)
+✔ [1727/1752] Built Erdos739.RealizationRule (734ms)
+✔ [1729/1752] Built Erdos739.RealizationAttach (714ms)
+✔ [1731/1752] Built Erdos739.RealizationStep (720ms)
+✔ [1733/1752] Built Erdos739.RealizationTrace (805ms)
+✔ [1735/1752] Built Erdos739.RealizationBound (718ms)
+✔ [1737/1752] Built Erdos739.RealizationRecursion (723ms)
+✔ [1739/1752] Built Erdos739.RealizationFinal (707ms)
+✔ [1741/1752] Built Erdos739.DirectConstruction (734ms)
+✔ [1743/1752] Built Erdos739.GenericGap (716ms)
+✔ [1745/1752] Built Erdos739.TheoremOne (752ms)
+✔ [1747/1752] Built Erdos739 (567ms)
+✔ [1750/1752] Built Solution (1.0s)
+Build completed successfully (1752 jobs).
+@[expose] def Erdos739.RelativeConsistency : Prop :=
+Consistent ZFC → Consistent CounterTheory
+@[expose] def Erdos739.CounterTheory : YesMetaZFC.SetTheory.Theory :=
+fun s => Base s ∨ s = NotGalvin
+@[expose] def Erdos739.GalvinIn.{u} : {M : Structure} → {𝒞 : OrderedPairConvention} → 𝒞.Interpretation M → Prop :=
+fun {M} {𝒞} I =>
+  ∀ (V E ω κ : M.Domain),
+    Graph I V E →
+      M.IsOmega ω →
+        Structure.IsInfiniteCardinal I ω κ → ¬Colourable I V E κ → ∃ W D, Subgraph I V E W D ∧ ChromaticEq I W D κ
+Erdos739.relativeConsistency_iff_not_derives : RelativeConsistency ↔ Consistent ZFC → ¬Derives Base Galvin
+Erdos739.relativeConsistency_iff_countermodel :
+  RelativeConsistency ↔ Consistent ZFC → ∃ M Z, GCH_d (pairs Z) ∧ HasCounterexample Z ∧ ∃ e, Function.Surjective e
+Erdos739.Forcing.relativeConsistency_iff_over_gch : RelativeConsistency ↔ Consistent Base → Consistent CounterTheory
+Erdos739.Forcing.relativeConsistency_of_two_stages {Prepared : Structure → Prop}
+  (prepare : ∀ (M : Structure) (r : Forcing.Ready M), Forcing.Stage r Prepared)
+  (build :
+    ∀ (M : Structure) (r : Forcing.Ready M), Prepared M → Forcing.Stage r fun N => N.SatisfiesSentence AlephOneGap) :
+  RelativeConsistency
+'Erdos739.RelativeConsistency' depends on axioms: [propext]
+'Erdos739.subgraph_iff' does not depend on any axioms
+'Erdos739.exists_chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.satisfies_galvin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.counterTheory_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.relativeConsistency_iff_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.relativeConsistency_iff_not_derives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.gap_refutes_galvin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.relativeConsistency_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.consistent_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.relativeConsistency_iff_over_gch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.sentence_of_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.relativeConsistency_of_two_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def Erdos739.TheoremOneIn.{u} : {M : Structure} → {𝒞 : OrderedPairConvention} → 𝒞.Interpretation M → Prop :=
+fun {M} {𝒞} I =>
+  ∃ ω θ L E,
+    M.IsOmega ω ∧
+      Hartogs_d I θ ω ∧
+        Hartogs_d I L θ ∧
+          Graph I L E ∧
+            TriangleFree I E ∧
+              LadderShape I L E θ ∧
+                ChromaticEq I L E L ∧ ∀ (W D : M.Domain), Subgraph I L E W D → Colourable I W D θ → Colourable I W D ω
+@[expose] def Erdos739.PreparedIn.{u} : {M : Structure} → {𝒞 : OrderedPairConvention} → 𝒞.Interpretation M → Prop :=
+fun {M} {𝒞} I =>
+  ∃ ω θ L E Z H,
+    M.IsOmega ω ∧
+      Hartogs_d I θ ω ∧
+        Hartogs_d I L θ ∧
+          (∀ (n : M.Domain), M.mem n E ↔ M.mem n ω ∧ ∃ m, M.mem m ω ∧ Structure.IsOrdinalAddition I n m m) ∧
+            Profiles I Z L θ E ∧ FunctionalDiamond I H θ
+Erdos739.double_successor_iff.{u} {M : Structure} {𝒞 : OrderedPairConvention} {I : 𝒞.Interpretation M}
+  {E θ μ L : M.Domain} (Z : M.Models ZFC) (graph : Graph I L E) (om : M.IsOrdinal μ)
+  (ht : Structure.IsHartogsNumber I θ μ) (hl : Structure.IsHartogsNumber I L θ) :
+  Hits I L E θ ∧ Columns I L E θ μ ↔
+    chromatic Z graph = L ∧ ∀ (W D : M.Domain) (sub : Subgraph I L E W D), chromatic Z ⋯ ≠ θ
+Erdos739.corollary7.{u} {M : Structure} {𝒞 : OrderedPairConvention} {I : 𝒞.Interpretation M} {L W D E θ : M.Domain}
+  (Z : M.Models ZF) {ω : M.Domain} (hw : M.IsOmega ω) (ht : Structure.IsHartogsNumber I θ ω)
+  (hl : Structure.IsHartogsNumber I L θ) (shape : LadderShape I L E θ)
+  (lower : ∀ (W D : M.Domain), Subgraph I L E W D → Colourable I W D θ → Colourable I W D ω) (sub : Subgraph I L E W D)
+  (bounded : BoundedEarlier I L D) : Colourable I W D ω
+Erdos739.Forcing.Run.theoremOne.{u} {M : Structure} {B R z L θ ω T S : M.Domain} {G : M.Domain → Prop}
+  (r : Forcing.Run M B R z G) (hw : M.IsOmega ω) (ht : Structure.IsHartogsNumber (pairs ⋯) θ ω)
+  (hl : Structure.IsHartogsNumber (pairs ⋯) L θ) (graph : Forcing.GraphOrder ⋯ B R z L θ T S)
+  (book : Forcing.Bookkeeping M B R z L θ ω T) (dense : Forcing.HitDensity M B R z L θ T)
+  (thetaCard : Structure.IsCardinal (pairs ⋯) (r.j θ)) (lambdaCard : Structure.IsCardinal (pairs ⋯) (r.j L)) :
+  r.N.SatisfiesSentence TheoremOneGraph
+Erdos739.Forcing.theoremOneConsistency (prepare : Forcing.Prepare) (build : Forcing.Build) : TheoremOneConsistency
+Erdos739.Forcing.relativeConsistency (prepare : Forcing.Prepare) (build : Forcing.Build) : RelativeConsistency
+'Erdos739.columns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.double_successor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Columns.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.gap_of_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Spaced.unique_exceptional' does not depend on any axioms
+'Erdos739.LadderData.triangleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.greedy_colourable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.bounded_ladder_embeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.bounded_colourable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.corollary7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.theoremOne_of_ladders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.gap_of_theoremOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.prepared_iff' depends on axioms: [propext, Quot.sound]
+'Erdos739.Profiles.before_split' does not depend on any axioms
+'Erdos739.schedule_after' depends on axioms: [propext, Quot.sound]
+'Erdos739.schedule_unique' does not depend on any axioms
+'Erdos739.Forcing.CopyAt.earlier' does not depend on any axioms
+'Erdos739.Forcing.update_independent' does not depend on any axioms
+'Erdos739.Forcing.copied_entry' depends on axioms: [propext, Quot.sound]
+'Erdos739.Forcing.Projection.generic' depends on axioms: [propext, Quot.sound]
+'Erdos739.Forcing.Projection.restrict_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.alternatives_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.hitDensity_of_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.Run.union_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.Run.graph_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.Run.column_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.Run.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.Run.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.Run.hartogs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.Run.theoremOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.theoremOneConsistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Forcing.relativeConsistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos739.Prep.ProductOrder.closed.{u} {M : Structure} {ω θ L E B R z : M.Domain} {Z : M.Models ZFC}
+  (O : Prep.ProductOrder (pairs Z) ω θ L E B R z) (params : Prep.Parameters (pairs Z) ω θ L E) :
+  YesMetaZFC.Model.Forcing.Internal.Closed_d (pairs Z) B R z ω
+Erdos739.Prep.preservation.{u} {M : Structure} {ω θ L E B R z : M.Domain} {G : M.Domain → Prop}
+  (r : Forcing.Run M B R z G) (O : Prep.ProductOrder (pairs ⋯) ω θ L E B R z)
+  (params : Prep.Parameters (pairs ⋯) ω θ L E) : Prep.Preserved r ω θ
+Erdos739.Prep.Tables.lemmaTwo_i.{u} {M : Structure} {ω θ L E B R z : M.Domain} {G : M.Domain → Prop}
+  {r : Forcing.Run M B R z G} {T H : r.N.Domain} (tables : Prep.Tables r θ L E T H)
+  (ord : Prep.ProductOrder (pairs ⋯) ω θ L E B R z) (data : Prep.Parameters (pairs ⋯) ω θ L E) :
+  Rows (pairs ⋯) T (r.j L) (r.j θ) (r.j E) ∧
+    ∀ (a b f g : r.N.Domain),
+      Structure.PairMember (pairs ⋯) a f T →
+        Structure.PairMember (pairs ⋯) b g T →
+          (a ≠ b → ∃ d, r.N.mem d (r.j θ) ∧ FirstSplit (pairs ⋯) f g d) ∧
+            ∀ (j : r.N.Domain), r.N.mem j (r.j θ) → AgreeAt (pairs ⋯) f g j → AgreeBelow (pairs ⋯) f g j
+Erdos739.Prep.Tables.diamond.{u} {M : Structure} {ω θ L E B R z : M.Domain} {G : M.Domain → Prop}
+  {r : Forcing.Run M B R z G} {T H : r.N.Domain} (tables : Prep.Tables r θ L E T H)
+  (O : Prep.ProductOrder (pairs ⋯) ω θ L E B R z) (params : Prep.Parameters (pairs ⋯) ω θ L E) :
+  FunctionalDiamond (pairs ⋯) H (r.j θ)
+@[expose] def Erdos739.Prep.Thinning.{u} : {M : Structure} →
+  {𝒞 : OrderedPairConvention} → 𝒞.Interpretation M → M.Domain → M.Domain → M.Domain → M.Domain → Prop :=
+fun {M} {𝒞} I ω θ L E =>
+  ∀ (S : M.Domain),
+    (∀ (α : M.Domain), M.mem α L → ∃ s k t, Prep.Tagged I ω θ L E S α s k t) →
+      ∃ α β s u k t,
+        α ≠ β ∧
+          Prep.Tagged I ω θ L E S α s k t ∧
+            Prep.Tagged I ω θ L E S β u k t ∧ Prep.Aligned s u ∧ Prep.SameRow s.rows α u.rows β
+Erdos739.Prep.Tables.matching.{u} {M : Structure} {ω θ L E B R z : M.Domain} {G : M.Domain → Prop}
+  {r : Forcing.Run M B R z G} {T H : r.N.Domain} (tables : Prep.Tables r θ L E T H)
+  (O : Prep.ProductOrder (pairs ⋯) ω θ L E B R z) (params : Prep.Parameters (pairs ⋯) ω θ L E)
+  (thin : Prep.Thinning (pairs ⋯) ω θ L E) : Matching (pairs ⋯) T (r.j L) (r.j θ)
+Erdos739.Prep.chain_condition.{u} {M : Structure} {ω θ L E B R z : M.Domain} {Z : M.Models ZFC}
+  (O : Prep.ProductOrder (pairs Z) ω θ L E B R z) (params : Prep.Parameters (pairs Z) ω θ L E)
+  (thin : Prep.Thinning (pairs Z) ω θ L E) : YesMetaZFC.Model.Forcing.Internal.Ccc_d M (pairs Z) θ B R z
+Erdos739.Prep.omega_two.{u} {M : Structure} {ω θ L E B R z : M.Domain} {G : M.Domain → Prop} (r : Forcing.Run M B R z G)
+  (O : Prep.ProductOrder (pairs ⋯) ω θ L E B R z) (params : Prep.Parameters (pairs ⋯) ω θ L E)
+  (thin : Prep.Thinning (pairs ⋯) ω θ L E) : Structure.IsHartogsNumber (pairs ⋯) (r.j L) (r.j θ)
+Erdos739.Prep.prepared.{u} {M : Structure} {ω θ L E B R z : M.Domain} {G : M.Domain → Prop} (r : Forcing.Run M B R z G)
+  (O : Prep.ProductOrder (pairs ⋯) ω θ L E B R z) (params : Prep.Parameters (pairs ⋯) ω θ L E)
+  (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l)) : Prepared r.N
+Erdos739.Prep.ground_thinning.{u} {M : Structure} {ω θ L E : M.Domain} {Z : M.Models ZFC}
+  (params : Prep.Parameters (pairs Z) ω θ L E) (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l)) :
+  Prep.Thinning (pairs Z) ω θ L E
+Erdos739.Prep.preserves_cardinals.{u} {M : Structure} {ω θ L E B R z : M.Domain} {G : M.Domain → Prop}
+  (r : Forcing.Run M B R z G) (O : Prep.ProductOrder (pairs ⋯) ω θ L E B R z) (data : Prep.Parameters (pairs ⋯) ω θ L E)
+  (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l)) {κ : M.Domain}
+  (card : Structure.IsCardinal (pairs ⋯) κ) : Structure.IsCardinal (pairs ⋯) (r.j κ)
+Erdos739.Prep.preserves_cofinalities.{u} {M : Structure} {ω θ L E B R z : M.Domain} {G : M.Domain → Prop}
+  (r : Forcing.Run M B R z G) (O : Prep.ProductOrder (pairs ⋯) ω θ L E B R z) (data : Prep.Parameters (pairs ⋯) ω θ L E)
+  (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l)) {κ δ : M.Domain}
+  (cf : Structure.IsCofinality (pairs ⋯) κ δ) : Structure.IsCofinality (pairs ⋯) (r.j κ) (r.j δ)
+Erdos739.Prep.preserves_gch.{u} {M : Structure} {ω θ L E B R z : M.Domain} {G : M.Domain → Prop}
+  (r : Forcing.Run M B R z G) (O : Prep.ProductOrder (pairs ⋯) ω θ L E B R z)
+  (params : Prep.Parameters (pairs ⋯) ω θ L E) (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l)) :
+  r.N.SatisfiesSentence (gch_sentence_l kpair_convention_l)
+Erdos739.Prep.lemmaTwo.{u} {M : Structure} (Z : M.Models ZFC)
+  (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l)) :
+  ∃ ω θ L E B R z p,
+    Prep.Parameters (pairs Z) ω θ L E ∧
+      Prep.ProductOrder (pairs Z) ω θ L E B R z ∧
+        YesMetaZFC.Model.Forcing.Internal.Cond_order_d M B R z ∧
+          M.mem p B ∧
+            p ≠ z ∧
+              Structure.Equinumerous (pairs Z) B L ∧
+                YesMetaZFC.Model.Forcing.Internal.Closed_d (pairs Z) B R z ω ∧
+                  YesMetaZFC.Model.Forcing.Internal.Ccc_d M (pairs Z) θ B R z ∧
+                    ∀ (G : M.Domain → Prop),
+                      YesMetaZFC.Model.Forcing.Internal.Generic_d M B R z G →
+                        ∃ r,
+                          r.N.SatisfiesSentence (gch_sentence_l kpair_convention_l) ∧
+                            Prepared r.N ∧
+                              (∀ (κ : M.Domain),
+                                  Structure.IsCardinal (pairs Z) κ → Structure.IsCardinal (pairs ⋯) (r.j κ)) ∧
+                                ∀ (κ δ : M.Domain),
+                                  Structure.IsCofinality (pairs Z) κ δ →
+                                    Structure.IsCofinality (pairs ⋯) (r.j κ) (r.j δ)
+Erdos739.Prep.prepared_model (h : Consistent ZFC) : ∃ V, Forcing.Ready V ∧ Prepared V
+Erdos739.Prep.preparation_consistency (h : Consistent ZFC) : Consistent Prep.PreparedTheory
+Erdos739.Prep.prepare : Forcing.Prepare
+Erdos739.Prep.theoremOneConsistency (build : Forcing.Build) : TheoremOneConsistency
+Erdos739.Prep.relativeConsistency (build : Forcing.Build) : RelativeConsistency
+'Erdos739.Prep.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.State.add_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.State.raiseHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.State.extend_guesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.chain_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.ProductOrder.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.preservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.generic_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.tables_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.Tables.lemmaTwo_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.Tables.split_at_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.Aligned.amalgamate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.ProductOrder.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.Aligned.merge_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.Certified.decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.decide_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.limit_decisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.guess_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.Tables.guess_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.Tables.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.decide_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.one_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.two_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.match_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.Tables.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.chain_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.omega_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.countable_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.same_pattern' depends on axioms: [propext, Quot.sound]
+'Erdos739.Prep.pattern_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.cover_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.closed_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.thinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.ground_thinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.small_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.order_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.order_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.support_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.nice_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.nice_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.name_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.preserves_gch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.small_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.preserves_cardinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.preserves_cofinalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.lemmaTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.prepared_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.preparation_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.gch_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.theoremOneConsistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.relativeConsistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos739.Q.graph_forcing.{u} {M : Structure} {Z : M.Models ZFC} {ω θ L E : M.Domain}
+  (params : Prep.Parameters (pairs Z) ω θ L E) (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l)) :
+  ∃ B R z x T S,
+    Q.Presentation (pairs Z) ω θ L B R z ∧
+      YesMetaZFC.Model.Forcing.Internal.Cond_order_d M B R z ∧
+        M.mem x B ∧
+          x ≠ z ∧
+            Structure.Equinumerous (pairs Z) B L ∧
+              Forcing.GraphOrder Z B R z L θ T S ∧
+                (∀ (γ : M.Domain),
+                    M.mem γ L → ∀ (p : M.Domain), YesMetaZFC.Model.Forcing.Internal.Dense_d M B R z (Q.High S γ) p) ∧
+                  ∀ (G : M.Domain → Prop) (r : Forcing.Run M B R z G),
+                    ∃ A F,
+                      r.Reads T A ∧
+                        Q.HighLadders (pairs ⋯) (r.j L) A ∧
+                          Symmetrizes (pairs ⋯) A F ∧
+                            Graph (pairs ⋯) (r.j L) F ∧
+                              TriangleFree (pairs ⋯) F ∧ LadderShape (pairs ⋯) (r.j L) F (r.j θ)
+Erdos739.Q.lemmaThree_i.{u} {M : Structure} {ω θ L : M.Domain} {p : Q.State M} {E : M.Domain} {Z : M.Models ZFC}
+  (params : Prep.Parameters (pairs Z) ω θ L E) (h : Q.State.Valid (pairs Z) ω θ L p) :
+  Q.BoundedColourings (pairs Z) ω p.graph p.records p.length
+Erdos739.Q.lemmaThree_ii.{u} {M : Structure} {ω θ L : M.Domain} {p : Q.State M} {E α β f e d : M.Domain}
+  {Z : M.Models ZFC} (params : Prep.Parameters (pairs Z) ω θ L E) (h : Q.State.Valid (pairs Z) ω θ L p)
+  (oa : M.IsOrdinal α) (ob : M.IsOrdinal β) (ab : M.MemberSubset α β) (br : M.MemberSubset β p.length)
+  (fn : Structure.IsSetFunctionFromTo (pairs Z) f α ω) (om : Q.OmitsTests (pairs Z) ω E f α p.graph p.records)
+  (ew : M.mem e ω) (free : M.mem d β → ¬Q.Exceptional (pairs Z) p.graph α d) :
+  ∃ F,
+    Structure.IsSetFunctionFromTo (pairs Z) F β ω ∧
+      Structure.IsRestrictionOf (pairs Z) f F α ∧
+        Q.ProperNew (pairs Z) p.graph α F ∧
+          Q.OmitsTests (pairs Z) ω E F β p.graph p.records ∧
+            (M.mem d β → ¬M.mem d α → Structure.PairMember (pairs Z) d e F)
+Erdos739.Q.State.Valid.omits_iff.{u} {M : Structure} {ω θ L : M.Domain} {p : Q.State M} {Z : M.Models ZFC}
+  {E f α β : M.Domain} (params : Prep.Parameters (pairs Z) ω θ L E) (h : Q.State.Valid (pairs Z) ω θ L p)
+  (oa : M.IsOrdinal α) (s : M.SuccessorOf α β) (fn : Structure.IsSetFunctionFromTo (pairs Z) f α ω) :
+  Q.OmitsTests (pairs Z) ω E f α p.graph p.records ↔ Q.OmitsRecords (pairs Z) ω E f α p.records
+Erdos739.Q.lemmaThree_iii.{u} {M : Structure} {ω θ L : M.Domain} {p q : Q.State M} {Z : M.Models ZFC}
+  {E f α β : M.Domain} (params : Prep.Parameters (pairs Z) ω θ L E) (h : Q.State.Valid (pairs Z) ω θ L p)
+  (h' : Q.State.Valid (pairs Z) ω θ L q) (le : Q.State.Extends (pairs Z) q p) (oa : M.IsOrdinal α)
+  (s : M.SuccessorOf α β) (sub : M.MemberSubset α p.length) (fn : Structure.IsSetFunctionFromTo (pairs Z) f α ω) :
+  Q.OmitsTests (pairs Z) ω E f α q.graph q.records ↔ Q.OmitsTests (pairs Z) ω E f α p.graph p.records
+Erdos739.Direct.lift_tables.{u} {M : Structure} {ω θ L E β K J T W : M.Domain} {p q : Q.State M} {Z : M.Models ZFC}
+  (params : Prep.Parameters (pairs Z) ω θ L E) (h : Q.State.Valid (pairs Z) ω θ L p)
+  (h' : Q.State.Valid (pairs Z) ω θ L q) (le : Q.State.Extends (pairs Z) q p)
+  (old : Direct.Family (pairs Z) ω E p.length p.records K T) (low : Direct.Family (pairs Z) ω E q.length q.records J W)
+  (sub : M.MemberSubset J β) (below : Direct.PreservesBelow (pairs Z) p.length β T W)
+  (ks : Structure.CardinalLessOrEqual (pairs Z) K θ) (js : Structure.CardinalLessOrEqual (pairs Z) J θ) :
+  ∃ U H,
+    M.IsUnionOfTwo U K J ∧
+      Structure.CardinalLessOrEqual (pairs Z) U θ ∧
+        Direct.Family (pairs Z) ω E q.length q.records U H ∧
+          Structure.IsRestrictionOf (pairs Z) W H β ∧
+            Direct.Preserves (pairs Z) p.length T H ∧ Direct.InheritedAbove (pairs Z) β q.graph T H
+'Erdos739.Q.State.Valid.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.State.Extends.tests' depends on axioms: [propext]
+'Erdos739.Q.State.Valid.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.State.Valid.past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.cofinal_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.fresh_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.Added.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.State.Valid.add_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.order_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.Presentation.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.Presentation.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.Presentation.graph_order' depends on axioms: [propext, Quot.sound]
+'Erdos739.Q.Presentation.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.Presentation.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.graph_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.omits_iff_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.State.Valid.omits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.lemmaThree_iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.State.Valid.odd_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.relabel_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.Combined.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.Combined.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.extend_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.State.Valid.guide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.maximal_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.Pool.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.solution_of_guide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.lemmaThree_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.lemmaThree_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Q.extend_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.extend_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Inherited.edge' does not depend on any axioms
+'Erdos739.Direct.lift_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos739.Direct.lemmaFour.{u} {M : Structure} {Z : M.Models ZFC} {ω θ L E Λ : M.Domain}
+  (params : Prep.Parameters (pairs Z) ω θ L E) (ol : M.IsOrdinal Λ) :
+  ∃ z b,
+    ∀ (N : M.Domain),
+      have d := { ω := ω, θ := θ, L := L, E := E, z := z, b := b, N := N };
+      Direct.Base Z d ∧
+        ∃ H,
+          Direct.Tower Z d Λ H ∧
+            ∀ (α B R : M.Domain),
+              Direct.AtStage H α B R →
+                YesMetaZFC.Model.Forcing.Internal.Cond_order_d M B R z ∧
+                  M.mem b B ∧
+                    b ≠ z ∧
+                      (∀ (β C S : M.Domain),
+                          Direct.AtStage H β C S → M.MemberSubset β α → ∃ π, Direct.Restriction Z d B R C S β π) ∧
+                        (∀ (x : M.Domain),
+                            M.mem x L →
+                              ∀ (u : M.Domain),
+                                M.mem u B →
+                                  u ≠ z →
+                                    ∃ v,
+                                      YesMetaZFC.Model.Forcing.Internal.Below_d M B R z v u ∧
+                                        ∃ q, q.Code v ∧ M.mem x q.graph.length) ∧
+                          ∀ (ξ : M.Domain),
+                            M.mem ξ α →
+                              (∃ F, Direct.ColumnTable M B z ξ F ∧ Forcing.ColumnOrder M B R z L ω F) ∧
+                                ∀ (x : M.Domain),
+                                  M.mem x L →
+                                    ∀ (u : M.Domain),
+                                      M.mem u B →
+                                        u ≠ z →
+                                          ∃ v,
+                                            YesMetaZFC.Model.Forcing.Internal.Below_d M B R z v u ∧
+                                              ∃ q, q.Code v ∧ M.mem ξ q.support ∧ M.mem x q.graph.length
+Erdos739.Direct.Stage.decision_iff.{u} {M : Structure} {d : Direct.Setup M} {α β H B R a u τ : M.Domain}
+  {Z : M.Models ZFC} {C S π σ k : M.Domain} (O : Direct.Stage (pairs Z) d H α B R)
+  (P : Direct.Stage (pairs Z) d H β C S) (ba : M.MemberSubset β α) (ok : Direct.Setup.Valid Z d)
+  (cut : Direct.CutMap (pairs Z) B C d.z β π) (proj : Forcing.Projection M B R d.z C S d.z π)
+  (ua : YesMetaZFC.Model.Forcing.Internal.Entry_d M u a π) (ns : YesMetaZFC.Model.Forcing.Internal.Name_d M C σ)
+  (bc : M.mem d.b C) (check : YesMetaZFC.Model.Forcing.Internal.Check_d M d.b k τ) :
+  YesMetaZFC.Model.Forcing.Internal.Eq_force_d M B R d.z u σ τ ↔
+    YesMetaZFC.Model.Forcing.Internal.Eq_force_d M C S d.z a σ τ
+Erdos739.Direct.Stage.entry_iff.{u} {M : Structure} {d : Direct.Setup M} {α β H B R b x y a u τ : M.Domain}
+  {Z : M.Models ZFC} {C S π : M.Domain} (O : Direct.Stage (pairs Z) d H α B R) (P : Direct.Stage (pairs Z) d H β C S)
+  (ba : M.MemberSubset β α) (ok : Direct.Setup.Valid Z d) (cut : Direct.CutMap (pairs Z) B C d.z β π)
+  (proj : Forcing.Projection M B R d.z C S d.z π) (ua : YesMetaZFC.Model.Forcing.Internal.Entry_d M u a π)
+  (nt : YesMetaZFC.Model.Forcing.Internal.Name_d M C τ) (bc : M.mem b C)
+  (ab : YesMetaZFC.Model.Forcing.Internal.Entry_d M a b S) :
+  YesMetaZFC.Model.Forcing.Internal.Nentry_d B R d.z b τ x y u ↔
+    YesMetaZFC.Model.Forcing.Internal.Nentry_d C S d.z b τ x y a
+Erdos739.Direct.Stage.bookkeeping.{u} {M : Structure} {d : Direct.Setup M} {α H T W B R : M.Domain} {Z : M.Models ZFC}
+  {Λ : M.Domain} (O : Direct.Stage (pairs Z) d H α B R) (base : Direct.Base Z d) (tower : Direct.Tower Z d Λ H)
+  (oa : M.IsOrdinal α) (graph : Direct.GraphTables M B d.z T W) (cover : Direct.Covers d H α B R) :
+  Forcing.Bookkeeping M B R d.z d.L d.θ d.ω T
+Erdos739.Direct.Tower.chain_condition.{u} {M : Structure} {d : Direct.Setup M} {α H B R : M.Domain} {Z : M.Models ZFC}
+  {Λ : M.Domain} (ok : Direct.Setup.Valid Z d) (hart : Structure.IsHartogsNumber (pairs Z) Λ d.L)
+  (tower : Direct.Tower Z d Λ H) (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l))
+  (slot : Direct.AtStage H α B R) : YesMetaZFC.Model.Forcing.Internal.Ccc_d M (pairs Z) d.L B R d.z
+Erdos739.Direct.Fusion.Chain.lower.{u} {M : Structure} {d : Direct.Setup M} {Z : M.Models ZFC} {α β H F : M.Domain}
+  (h : Direct.Fusion.Chain Z d H α F β) (ok : Direct.Setup.Valid Z d) :
+  ∃ δ q,
+    Direct.Fusion.CutPoint F β δ ∧
+      Direct.State.Valid (pairs Z) d H α q ∧
+        Direct.Fusion.Blank q δ ∧ ∀ (p : Direct.State M), Direct.Fusion.Along F p → Direct.State.Extends (pairs Z) q p
+Erdos739.Direct.Fusion.distributive.{u} {M : Structure} {d : Direct.Setup M} {Z : M.Models ZFC} {α H B R : M.Domain}
+  (O : Direct.Stage (pairs Z) d H α B R) (ok : Direct.Setup.Valid Z d) :
+  YesMetaZFC.Model.Forcing.Internal.Distributive_d B R d.z d.θ
+Erdos739.Direct.denseIntersection : Direct.DenseIntersection
+Erdos739.Direct.lemmaFive.{u} {M : Structure} {d : Direct.Setup M} {α H B R : M.Domain} {Z : M.Models ZFC}
+  {Λ : M.Domain} (ok : Direct.Setup.Valid Z d) (hart : Structure.IsHartogsNumber (pairs Z) Λ d.L)
+  (tower : Direct.Tower Z d Λ H) (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l))
+  (slot : Direct.AtStage H α B R) :
+  (∀ (β : M.Domain), M.mem β d.L → YesMetaZFC.Model.Forcing.Internal.Distributive_d B R d.z β) ∧
+    YesMetaZFC.Model.Forcing.Internal.Ccc_d M (pairs Z) d.L B R d.z ∧
+      ∀ (G : M.Domain → Prop) (run : Forcing.Run M B R d.z G),
+        run.N.SatisfiesSentence (gch_sentence_l kpair_convention_l) ∧
+          (∀ (κ : M.Domain), Structure.IsCardinal (pairs Z) κ → Structure.IsCardinal (pairs ⋯) (run.j κ)) ∧
+            ∀ (κ δ : M.Domain),
+              Structure.IsCofinality (pairs Z) κ δ → Structure.IsCofinality (pairs ⋯) (run.j κ) (run.j δ)
+Erdos739.Direct.Matrix.earlier.{u} {M : Structure} {d : Direct.Setup M} {H B R : M.Domain} {Z : M.Models ZFC}
+  {Λ F : M.Domain} (ok : Direct.Setup.Valid Z d) (hart : Structure.IsHartogsNumber (pairs Z) Λ d.L)
+  (tower : Direct.Tower Z d Λ H) (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l))
+  (slot : Direct.AtStage H Λ B R) (mat : Direct.Matrix Z d B R F) (base : Direct.Base Z d) :
+  ∃ δ C S, M.mem δ Λ ∧ Direct.AtStage H δ C S ∧ Direct.Matrix Z d C S F
+Erdos739.Direct.bookkeeping_slots.{u} {M : Structure} {Z : M.Models ZFC} {Λ ω : M.Domain} (hw : M.IsOmega ω)
+  (inf : Structure.IsInfiniteCardinal (pairs Z) ω Λ) :
+  ∃ P F,
+    Structure.IsCartesianProduct (pairs Z) P Λ Λ ∧
+      Structure.IsSetInjectionFromTo (pairs Z) F P Λ ∧
+        ∀ (α j ξ : M.Domain), Packed (pairs Z) F α j ξ → M.MemberSubset α ξ
+Erdos739.Direct.plan_exists.{u} {M : Structure} {d : Direct.Setup M} {Z : M.Models ZFC} {Λ : M.Domain}
+  (ok : Direct.Setup.Valid Z d) (hart : Structure.IsHartogsNumber (pairs Z) Λ d.L)
+  (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l)) : ∃ J U, Direct.Plan Z d Λ J U
+Erdos739.Direct.Matrix.typed.{u} {M : Structure} {d : Direct.Setup M} {Z : M.Models ZFC} {α H B R F : M.Domain}
+  (mat : Direct.Matrix Z d B R F) (O : Direct.Stage (pairs Z) d H α B R) (base : Direct.Base Z d)
+  (ct : ∃ e, Function.Surjective e) :
+  ∃ τ, Forcing.MapName M B R d.z d.L d.θ d.b d.b τ ∧ Direct.MatrixName (pairs Z) d.b F τ
+Erdos739.Direct.Selection.covers.{u} {M : Structure} {d : Direct.Setup M} {Z : M.Models ZFC} {H J B R N U Λ : M.Domain}
+  (sel : Direct.Selection Z d Λ J U N H) (plan : Direct.Plan Z d Λ J U) (base : Direct.Base Z (d.names N))
+  (hart : Structure.IsHartogsNumber (pairs Z) Λ d.L) (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l))
+  (ct : ∃ e, Function.Surjective e) (slot : Direct.AtStage H Λ B R) : Direct.Covers (d.names N) H Λ B R
+Erdos739.Direct.nameSelection : Direct.NameSelection
+Erdos739.Direct.final_order {M : Structure} {ω θ L E : M.Domain} (r : Forcing.Ready M)
+  (params : Prep.Parameters (pairs ⋯) ω θ L E) :
+  ∃ z b N Λ H B R T S, Direct.FinalOrder r { ω := ω, θ := θ, L := L, E := E, z := z, b := b, N := N } Λ H B R T S
+Erdos739.Direct.FinalOrder.generic_graph {M : Structure} {r : Forcing.Ready M} {d : Direct.Setup M}
+  {Λ H B R T S : M.Domain} (final : Direct.FinalOrder r d Λ H B R T S) {G : M.Domain → Prop}
+  (run : Forcing.Run M B R d.z G) :
+  have I := pairs ⋯;
+  have w := run.j d.ω;
+  have t := run.j d.θ;
+  have l := run.j d.L;
+  run.N.IsOmega w ∧
+    Structure.IsHartogsNumber I t w ∧
+      Structure.IsHartogsNumber I l t ∧
+        ∃ A E,
+          run.Reads T A ∧
+            Symmetrizes I A E ∧
+              Graph I l E ∧
+                TriangleFree I E ∧
+                  LadderShape I l E t ∧
+                    Columns I l E t w ∧
+                      (∀ (W D : run.N.Domain), Subgraph I l E W D → Colourable I W D t → Colourable I W D w) ∧
+                        (∀ (W D : run.N.Domain) (sub : Subgraph I l E W D), chromatic ⋯ ⋯ ≠ t) ∧
+                          ∀ (W D : run.N.Domain) (sub : Subgraph I l E W D), Colourable I W D w ∨ chromatic ⋯ ⋯ = l
+Erdos739.Direct.Classification.play_exists.{u} {M : Structure} {Z : M.Models ZFC} {P J U α R H B start : M.Domain}
+  {setup : Direct.Setup M} (O : Direct.Stage (pairs Z) setup H α B R) (ok : Direct.Setup.Valid Z setup)
+  (tt : Direct.Classification.Timetable (pairs Z) P setup.L setup.θ J U) (sb : M.mem start B) (sn : start ≠ setup.z)
+  (b τ S : M.Domain) : ∃ K, Direct.Classification.Play Z setup B R b τ P S α J U start K setup.θ
+Erdos739.Direct.Classification.classify.{u} {M : Structure} {Z : M.Models ZFC} {P J U T S α R H B start : M.Domain}
+  {setup : Direct.Setup M} (O : Direct.Stage (pairs Z) setup H α B R) (ok : Direct.Setup.Valid Z setup)
+  (graph : Direct.GraphTables M B setup.z T S) (tt : Direct.Classification.Timetable (pairs Z) P setup.L setup.θ J U)
+  (sb : M.mem start B) (sn : start ≠ setup.z) (b τ : M.Domain) :
+  ∃ root γ π tags, Direct.Classification.Partition Z setup B R b τ P S α start root γ π tags
+Erdos739.Direct.lemmaSix.{u} {M : Structure} {Z : M.Models ZFC} {P T S α R H B start : M.Domain}
+  {setup : Direct.Setup M} (O : Direct.Stage (pairs Z) setup H α B R) (ok : Direct.Setup.Valid Z setup)
+  (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l)) {Λ : M.Domain}
+  (names : Structure.IsSequenceOfLength (pairs Z) setup.N Λ) (le : M.MemberSubset α Λ)
+  (graph : Direct.GraphTables M B setup.z T S) (rows : Rows (pairs Z) P setup.L setup.θ setup.E) (sb : M.mem start B)
+  (sn : start ≠ setup.z) (b τ : M.Domain) :
+  ∃ root γ π slots tags, Direct.Classified Z setup B R b τ P S α start root γ π slots tags
+Erdos739.Direct.Classified.positive.{u} {M : Structure} {Z : M.Models ZFC} {setup : Direct.Setup M}
+  {B R b τ P S α start root γ π slots tags : M.Domain}
+  (self : Direct.Classified Z setup B R b τ P S α start root γ π slots tags) {r : Forcing.Request M} {m : M.Domain} :
+  Forcing.Request.Tagged (pairs Z) tags m r →
+    ∀ {v : M.Domain},
+      YesMetaZFC.Model.Forcing.Internal.Below_d M B R setup.z v root →
+        ∀ {p : Direct.State M},
+          p.Code v →
+            ∀ {c : M.Domain},
+              M.mem c setup.L →
+                ∃ u t l,
+                  YesMetaZFC.Model.Forcing.Internal.Below_d M B R setup.z u v ∧
+                    Forcing.Occurs S u t l ∧
+                      M.mem c l ∧
+                        Forcing.Request.Witness (pairs Z) B R setup.z b τ P setup.L slots t u r ∧
+                          ∀ (ξ : M.Domain),
+                            M.mem ξ p.support → ∃ k, M.mem k setup.E ∧ Direct.Classification.ColumnValue u ξ t k
+Erdos739.Direct.Classified.negative.{u} {M : Structure} {Z : M.Models ZFC} {setup : Direct.Setup M}
+  {B R b τ P S α start root γ π slots tags : M.Domain}
+  (self : Direct.Classified Z setup B R b τ P S α start root γ π slots tags) :
+  Forcing.NegativeBound (pairs Z) B R setup.z b τ P setup.L setup.θ S slots tags root γ
+Erdos739.Direct.Branches.realize.{u} {M : Structure} {Z : M.Models ZFC} {P J T S b y α D π τ R H B start γ : M.Domain}
+  {setup : Direct.Setup M} {root tags slots Λ : M.Domain}
+  (branches : Direct.Branches Z setup B R b τ P π tags J D root γ y) (O : Direct.Stage (pairs Z) setup H α B R)
+  (base : Direct.Base Z setup) (tower : Direct.Tower Z setup Λ H) (names : Direct.Listed Z setup Λ H)
+  (oa : M.IsOrdinal α) (le : M.MemberSubset α Λ) (graph : Direct.GraphTables M B setup.z T S)
+  (data : Direct.Classified Z setup B R b τ P S α start root γ π slots tags)
+  (map : Prep.Certified M B R setup.z b start τ setup.L setup.θ) :
+  Direct.PerProfile (pairs Z) B R setup.z b τ T S P setup.L setup.θ slots tags J D root γ y
+Erdos739.Direct.Classified.alternatives.{u} {M : Structure} {Z : M.Models ZFC}
+  {P J T S b y α D π τ R B start γ : M.Domain} {setup : Direct.Setup M} {root tags slots : M.Domain}
+  (data : Direct.Classified Z setup B R b τ P S α start root γ π slots tags)
+  (rows : Rows (pairs Z) P setup.L setup.θ setup.E)
+  (h : Direct.PerProfile (pairs Z) B R setup.z b τ T S P setup.L setup.θ slots tags J D root γ y) :
+  Forcing.Alternatives (pairs Z) B R setup.z b τ T S P setup.L setup.θ J D start
+Erdos739.Direct.ladderConstruction : Direct.LadderConstruction
+Erdos739.Direct.Ladder.Splice.answer.{u} {M : Structure} {Z : M.Models ZFC} {setup : Direct.Setup M}
+  {p q : Direct.State M} {α γ ξ B R H τ b S P F W U i j k a c f g u v t e π σ one root start tags slots Λ : M.Domain}
+  {r : Forcing.Request M} {C B' R' : M.Domain} (h : Direct.Ladder.Splice Z setup H α p q t one W C U)
+  (O : Direct.Stage (pairs Z) setup H α B R) (base : Direct.Base Z setup) (oa : M.IsOrdinal α)
+  (tower : Direct.Tower Z setup Λ H) (names : Direct.Listed Z setup Λ H)
+  (data : Direct.Classified Z setup B R b τ P S α start root γ π slots tags)
+  (profiles : Profiles (pairs Z) P setup.L setup.θ setup.E) (qe : q.Code e) (bb : M.mem b B)
+  (eb : YesMetaZFC.Model.Forcing.Internal.Below_d M B R setup.z e b) (it : M.mem i setup.θ) (di : M.mem r.d i)
+  (elig : Forcing.Request.Eligible (pairs Z) g v r)
+  (wit : Forcing.Request.Witness (pairs Z) B R setup.z b τ P setup.L slots t e r)
+  (cut : Direct.Ladder.Region (pairs Z) α π i f u g v C) (odd : ¬M.mem one setup.E)
+  (af : YesMetaZFC.Model.Forcing.Internal.Entry_d M a f P) (lab : YesMetaZFC.Model.Forcing.Internal.Entry_d M ξ j π)
+  (jc : YesMetaZFC.Model.Forcing.Internal.Entry_d M j c f) (jk : YesMetaZFC.Model.Forcing.Internal.Entry_d M j k u)
+  (xF : YesMetaZFC.Model.Forcing.Internal.Entry_d M ξ F U) (tc : YesMetaZFC.Model.Forcing.Internal.Entry_d M t c F)
+  (slot : Direct.AtStage H ξ B' R') (xs : YesMetaZFC.Model.Forcing.Internal.Entry_d M ξ σ setup.N) :
+  M.mem j r.d ∧
+    ∀ (w : M.Domain),
+      M.mem w B' →
+        w ≠ setup.z →
+          Direct.State.Cone (pairs Z) ξ { graph := q.graph, support := q.support, table := U } w →
+            YesMetaZFC.Model.Forcing.Internal.Nentry_d B' R' setup.z setup.b σ t k w
+Erdos739.Direct.Ladder.successor.{u} {M : Structure} {Z : M.Models ZFC} {setup : Direct.Setup M} {A : Q.State M}
+  {α γ B R H τ b T S P J D K X V i j π one root start tags slots Λ : M.Domain}
+  (O : Direct.Stage (pairs Z) setup H α B R) (base : Direct.Base Z setup) (oa : M.IsOrdinal α)
+  (tower : Direct.Tower Z setup Λ H) (names : Direct.Listed Z setup Λ H) (graph : Direct.GraphTables M B setup.z T S)
+  (map : Prep.Certified M B R setup.z b start τ setup.L setup.θ)
+  (data : Direct.Classified Z setup B R b τ P S α start root γ π slots tags)
+  (profiles : Profiles (pairs Z) P setup.L setup.θ setup.E) (diamond : FunctionalDiamond (pairs Z) D setup.θ)
+  (pair : Pairing (pairs Z) setup.θ J) (all : Direct.Ladder.Paths Z P setup.θ X)
+  (layer : Direct.Ladder.Layer Z setup H α B R π root X i A K V) (it : M.mem i setup.θ) (succ : M.SuccessorOf j i)
+  (os : M.SuccessorOf one setup.z) (ow : M.mem one setup.ω) (odd : ¬M.mem one setup.E) :
+  ∃ t A' K₀ V₀, Direct.Ladder.Round Z setup H α B R b τ P π tags J D root X i j one A K V t A' K₀ V₀
+Erdos739.Direct.Ladder.history.{u} {M : Structure} {Z : M.Models ZFC} {setup : Direct.Setup M}
+  {α γ B R H τ b T S P J D X π one root start tags slots Λ : M.Domain} (O : Direct.Stage (pairs Z) setup H α B R)
+  (base : Direct.Base Z setup) (oa : M.IsOrdinal α) (tower : Direct.Tower Z setup Λ H)
+  (names : Direct.Listed Z setup Λ H) (graph : Direct.GraphTables M B setup.z T S)
+  (map : Prep.Certified M B R setup.z b start τ setup.L setup.θ)
+  (data : Direct.Classified Z setup B R b τ P S α start root γ π slots tags)
+  (profiles : Profiles (pairs Z) P setup.L setup.θ setup.E) (diamond : FunctionalDiamond (pairs Z) D setup.θ)
+  (pair : Pairing (pairs Z) setup.θ J) (all : Direct.Ladder.Paths Z P setup.θ X) (os : M.SuccessorOf one setup.z)
+  (ow : M.mem one setup.ω) (odd : ¬M.mem one setup.E)
+  (limits : Direct.Ladder.LimitSteps Z setup H α B R b τ P π tags J D root γ X one) :
+  ∃ F, Direct.Ladder.History Z setup H α B R b τ P π tags J D root γ X one F setup.θ
+Erdos739.Direct.Ladder.branches_of_limits.{u} {M : Structure} {Z : M.Models ZFC} {setup : Direct.Setup M}
+  {α γ B R H τ b T S P J D X π one root start tags slots Λ : M.Domain} (O : Direct.Stage (pairs Z) setup H α B R)
+  (base : Direct.Base Z setup) (oa : M.IsOrdinal α) (tower : Direct.Tower Z setup Λ H)
+  (names : Direct.Listed Z setup Λ H) (graph : Direct.GraphTables M B setup.z T S)
+  (map : Prep.Certified M B R setup.z b start τ setup.L setup.θ)
+  (data : Direct.Classified Z setup B R b τ P S α start root γ π slots tags)
+  (profiles : Profiles (pairs Z) P setup.L setup.θ setup.E) (diamond : FunctionalDiamond (pairs Z) D setup.θ)
+  (pair : Pairing (pairs Z) setup.θ J) (all : Direct.Ladder.Paths Z P setup.θ X) (os : M.SuccessorOf one setup.z)
+  (ow : M.mem one setup.ω) (odd : ¬M.mem one setup.E)
+  (limits : Direct.Ladder.Limits Z setup H α B R b τ P π tags J D root γ X one) :
+  ∃ y, Direct.Branches Z setup B R b τ P π tags J D root γ y
+Erdos739.Direct.Ladder.limitSteps.{u} {M : Structure} {Z : M.Models ZFC} {setup : Direct.Setup M}
+  {α γ B R H τ b P J D X π one root tags : M.Domain} (O : Direct.Stage (pairs Z) setup H α B R)
+  (ok : Direct.Setup.Valid Z setup) (rb : M.mem root B) (ow : M.mem one setup.ω)
+  (profiles : Profiles (pairs Z) P setup.L setup.θ setup.E) (all : Direct.Ladder.Paths Z P setup.θ X) :
+  Direct.Ladder.LimitSteps Z setup H α B R b τ P π tags J D root γ X one
+Erdos739.Direct.Ladder.Run.completion.{u} {M : Structure} {Z : M.Models ZFC} {setup : Direct.Setup M} {A : Q.State M}
+  {Λ H α B R b τ P π tags J D root γ X one F δ Y K : M.Domain}
+  (run : Direct.Ladder.Run Z setup Λ H α B R b τ P π tags J D root γ X one F δ Y A K) :
+  Direct.Ladder.Completion Z setup H α B R P π γ F δ
+Erdos739.Direct.ladderLimits : Direct.LadderLimits
+Erdos739.Direct.commonLadder : Direct.CommonLadder
+Erdos739.Direct.Stage.hitDensity.{u} {M : Structure} {Z : M.Models ZFC} {d : Direct.Setup M}
+  {Λ H α B R T S P D : M.Domain} (O : Direct.Stage (pairs Z) d H α B R) (base : Direct.Base Z d)
+  (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l)) (oa : M.IsOrdinal α) (sub : M.MemberSubset α Λ)
+  (tower : Direct.Tower Z d Λ H) (listed : Direct.Listed Z d Λ H) (graph : Direct.GraphTables M B d.z T S)
+  (profiles : Profiles (pairs Z) P d.L d.θ d.E) (diamond : FunctionalDiamond (pairs Z) D d.θ) :
+  Forcing.HitDensity M B R d.z d.L d.θ T
+Erdos739.Direct.stage_chromatic.{u} {M : Structure} {Z : M.Models ZFC} {d : Direct.Setup M}
+  {Λ H α B R T S P D : M.Domain} {G : M.Domain → Prop} (base : Direct.Base Z d)
+  (gch : M.SatisfiesSentence (gch_sentence_l kpair_convention_l)) (hart : Structure.IsHartogsNumber (pairs Z) Λ d.L)
+  (tower : Direct.Tower Z d Λ H) (listed : Direct.Listed Z d Λ H) (slot : Direct.AtStage H α B R)
+  (tables : Direct.GraphTables M B d.z T S) (profiles : Profiles (pairs Z) P d.L d.θ d.E)
+  (diamond : FunctionalDiamond (pairs Z) D d.θ) (run : Forcing.Run M B R d.z G) {A E : run.N.Domain}
+  (read : run.Reads T A) (sym : Symmetrizes (pairs ⋯) A E) (graph : Graph (pairs ⋯) (run.j d.L) E) :
+  chromatic ⋯ graph = run.j d.L
+Erdos739.Direct.FinalOrder.gap {M : Structure} {r : Forcing.Ready M} {d : Direct.Setup M} {Λ H B R T S P D : M.Domain}
+  {G : M.Domain → Prop} (final : Direct.FinalOrder r d Λ H B R T S) (profiles : Profiles (pairs ⋯) P d.L d.θ d.E)
+  (diamond : FunctionalDiamond (pairs ⋯) D d.θ) (run : Forcing.Run M B R d.z G) :
+  have I := pairs ⋯;
+  have w := run.j d.ω;
+  have t := run.j d.θ;
+  have l := run.j d.L;
+  run.N.IsOmega w ∧
+    Structure.IsHartogsNumber I t w ∧
+      Structure.IsHartogsNumber I l t ∧
+        ∃ A E,
+          run.Reads T A ∧
+            Symmetrizes I A E ∧
+              ∃ graph,
+                TriangleFree I E ∧
+                  LadderShape I l E t ∧
+                    chromatic ⋯ graph = l ∧
+                      (∀ (W F : run.N.Domain), Subgraph I l E W F → Colourable I W F t → Colourable I W F w) ∧
+                        (∀ (W F : run.N.Domain) (sub : Subgraph I l E W F), chromatic ⋯ ⋯ ≠ t) ∧
+                          (∀ (W F : run.N.Domain) (sub : Subgraph I l E W F), Colourable I W F w ∨ chromatic ⋯ ⋯ = l) ∧
+                            ∀ (W F : run.N.Domain), Subgraph I l E W F → BoundedEarlier I l F → Colourable I W F w
+Erdos739.Direct.build : Forcing.Build
+Erdos739.Direct.theoremOneConsistency : TheoremOneConsistency
+Erdos739.Direct.relativeConsistency : RelativeConsistency
+Erdos739.Direct.not_derives_galvin (con : Consistent ZFC) : ¬Derives Base Galvin
+Erdos739.Direct.theoremOne {M : Structure} (r : Forcing.Ready M) :
+  ∃ B R z p,
+    YesMetaZFC.Model.Forcing.Internal.Cond_order_d M B R z ∧
+      M.mem p B ∧
+        p ≠ z ∧
+          ∀ (G : M.Domain → Prop),
+            YesMetaZFC.Model.Forcing.Internal.Generic_d M B R z G →
+              ∃ first,
+                first.N.SatisfiesSentence (gch_sentence_l kpair_convention_l) ∧
+                  Prepared first.N ∧
+                    ∃ C S w q,
+                      YesMetaZFC.Model.Forcing.Internal.Cond_order_d first.N C S w ∧
+                        first.N.mem q C ∧
+                          q ≠ w ∧
+                            ∀ (U : first.N.Domain → Prop),
+                              YesMetaZFC.Model.Forcing.Internal.Generic_d first.N C S w U →
+                                ∃ last,
+                                  last.N.SatisfiesSentence (gch_sentence_l kpair_convention_l) ∧
+                                    last.N.SatisfiesSentence TheoremOneGraph ∧
+                                      last.N.SatisfiesSentence NotGalvin ∧
+                                        (∀ (κ : M.Domain),
+                                            Structure.IsCardinal (pairs ⋯) κ →
+                                              Structure.IsCardinal (pairs ⋯) (last.j (first.j κ))) ∧
+                                          ∀ (κ δ : M.Domain),
+                                            Structure.IsCofinality (pairs ⋯) κ δ →
+                                              Structure.IsCofinality (pairs ⋯) (last.j (first.j κ)) (last.j (first.j δ))
+Erdos739.Direct.countermodel (con : Consistent ZFC) :
+  ∃ N, N.Models CounterTheory ∧ N.SatisfiesSentence TheoremOneGraph ∧ ∃ e, Function.Surjective e
+'Erdos739.Prep.function_bound' depends on axioms: [propext, Quot.sound]
+'Erdos739.Prep.name_count_of_hartogs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.cover_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.SmallCover.cardinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Prep.SmallCover.cofinalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.State.Valid.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.State.Cut.unique' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.State.Cut.compose' depends on axioms: [propext]
+'Erdos739.Direct.State.Valid.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.State.Valid.include_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.stage_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.recursive_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Tower.agree_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Tower.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.projected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.equation_four' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.State.respects_of_decisions' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Stage.generic_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.graph_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.graph_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.column_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.length_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.agreement' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Stage.eq_force_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.decision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.mem_force_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.nentry_iff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.entry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.common_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.zero_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.lemmaFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.bookkeeping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.column_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.early_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.final_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.closed_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.antichain_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Tower.chain_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.distributive_of_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.old_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.small_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.large_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.small_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.preserves_gch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.preservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.Chain.supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.Chain.boundary_club' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.Chain.boundary_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.Chain.mark_club' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.GraphUnion.extends_term' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Fusion.GraphUnion.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.Column.function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.Column.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.Column.omits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.Chain.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.Chain.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.History.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.History.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.History.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Fusion.distributive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.denseIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.lemmaFive_of_distributive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.lemmaFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Restriction.regular_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Restriction.maximal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.matrix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Matrix.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Matrix.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.bookkeeping_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.matrix_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.plan_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Plan.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Matrix.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.meets_maximal' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.of_generics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.MatrixName.function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Matrix.typed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.default_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.decision_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.decision_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.MatrixName.eq_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Plan.recurse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Plan.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Selection.listed' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Selection.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.nameSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.final_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.FinalOrder.cardinals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.FinalOrder.generic_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.timetable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.Timetable.tags' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Classification.accumulation_club' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.isolated_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.Labelling.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.LabelChain.extends_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.LabelChain.unused_club' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.LabelChain.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.Evidence.restrict' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Classification.decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.Trace.project' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Classification.Trace.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.Play.labels' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Classification.Play.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.Play.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.play_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.Trace.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.Partition.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.Partition.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.ReadsColumn.occurs' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Classification.index_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classification.Indexed.witness_iff' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Classification.Partition.negativeBound' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.lemmaSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.result_iff' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.PerProfile.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Classified.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.entry_iff_value' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.keep_entry' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.change_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Listed.name' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.AtVertex.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Branches.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.ladderConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.one_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Above.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.selected' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Updated.local_iff' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Splice.extends_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Splice.inherited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Splice.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.copy_step' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.idle_step' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Splice.full_copy' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Splice.limited' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.projected_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Splice.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Layer.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Transition.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Due.agree' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.layer_iff' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.round_iff' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.start_iff' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Start.next' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.read' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.branches_of_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Recorded.keep' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.index' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.mono' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.record' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.valid' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.top' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.row_at_limit' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Misses.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.earlier_top' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.omits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.cell_iff' does not depend on any axioms
+'Erdos739.Direct.Ladder.History.layer_at' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.extends_rows' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.cell_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.cell_total' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Column.unique' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.cell_of_visible' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.independent' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Column.keep' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Column.fn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Column.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Column.omits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.at_index' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.gap' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.top_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.enumerate' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.same_rows' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.below_cut' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.History.at_cut' does not depend on any axioms
+'Erdos739.Direct.Ladder.History.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Join.split' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Join.labels_fn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Join.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Join.last_edge' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Join.ladders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Join.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.together' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.append_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.appended_eq' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Boundary.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Appended.unique' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Appended.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Appended.independent' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Appended.omits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Boundary.short_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.ShortTable.unique' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.ShortTable.extends_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.ShortTable.independent' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.ShortTable.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Boundary.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.limitSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.History.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.name' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Run.order_at' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Run.name_at' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Run.same_stage' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Run.same_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.assigned_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.complete_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.follows_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.same_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.pos' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Run.keep_installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.known' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.prefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.decide_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.next_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.top_lt' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Run.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.row_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.ladder_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.install' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.rank_cut' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.rank_full' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.RankCut.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Trace.read' depends on axioms: [propext, Quot.sound]
+'Erdos739.Direct.Ladder.Run.trace_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.next_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.full_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.Run.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Ladder.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.ladderLimits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.commonLadder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.Stage.hitDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.stage_chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.FinalOrder.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.graph_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.theoremOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.not_derives_galvin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.theoremOneConsistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Direct.relativeConsistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying the exported declarations in the Lean kernel
+Lean default kernel accepts the solution
+Checking the same export with Nanoda
+theorem Erdos739.Direct.theoremOneConsistency : Erdos739.TheoremOneConsistency := _
+
+theorem Erdos739.Direct.relativeConsistency : Erdos739.RelativeConsistency := _
+
+theorem Erdos739.Direct.not_derives_galvin (a._@._internal._hyg.0 :
+    YesMetaZFC.SetTheory.Definitional.Project.Consistent YesMetaZFC.SetTheory.ZFC) :
+  Not (YesMetaZFC.SetTheory.Definitional.Project.Derives Erdos739.Base Erdos739.Galvin) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 12327 declarations with no errors

@@ -1,0 +1,99 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.SetTheory.DependentChoice
+public import YesMetaZFC.SetTheory.Card.Cantor
+public import YesMetaZFC.SetTheory.Card.CantorBernstein
+public import YesMetaZFC.Tactic.Witness.Maps
+
+@[expose] public section
+
+/-! # 连续统假设的原语言公式与基数判据
+
+CH 表达为 P(ω) 的基数不超过 ω 的 Hartogs 序数；Cantor 定理保证该上界恰为
+第一不可数基数。公式保留原有序对约定参数，可直接使用平坦对或 Kuratowski 对实例。
+-/
+
+namespace YesMetaZFC.SetTheory
+open Definitional.Project
+universe u
+
+section
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+set_predicate Hartogs_d / hartogs_m[𝒞] (κ ω) in M using I :=
+  ⟪Formula.satisfies_isOrdinal_iff(κ) ∧ ∀ ξ, Formula.satisfies_isOrdinal_iff(ξ) →
+    (ξ ∈ κ ↔ Formula.satisfies_cardinalLessOrEqual_iff(ξ, ω))⟫
+
+end
+
+section
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+set_predicate CH_d / ch_m[𝒞] () bound in M using I :=
+  ⟪∃ ω P κ, Formula.satisfies_isOmega_iff(ω) ∧ Formula.satisfies_isPowerSet_iff(P, ω) ∧
+    Hartogs_d(κ, ω) ∧ Formula.satisfies_cardinalLessOrEqual_iff(P, κ)⟫
+
+end
+
+noncomputable def ch_sentence_l (𝒞 : OrderedPairConvention) : Sentence := ⟨ch_m 𝒞, ch_m_freeClosed 𝒞⟩
+
+noncomputable def ZFC_CH (𝒞 : OrderedPairConvention) : Theory := fun s => ZFC s ∨ s = ch_sentence_l 𝒞
+
+noncomputable def not_ch_sentence_l (𝒞 : OrderedPairConvention) : Sentence :=
+  ⟨.neg (ch_m 𝒞), by simp only [Definitional.Formula.FreeClosed]; exact ch_m_freeClosed 𝒞⟩
+
+noncomputable def ZFC_not_CH (𝒞 : OrderedPairConvention) : Theory := fun s => ZFC s ∨ s = not_ch_sentence_l 𝒞
+
+namespace ZF
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+/-- 序数的所有真初段可嵌入 X，而本身不能时，它恰为 X 的 Hartogs 序数。 -/
+theoremₛ hartogs_bound_l (hZF : M.Models ZF) {κ X} (hκ : M.IsOrdinal κ)
+    (hs : ∀ α, M.mem α κ → M.CardinalLessOrEqual I α X)
+    (hn : ¬ M.CardinalLessOrEqual I κ X) : M.IsHartogsNumber I κ X := by
+  refine ⟨hκ, fun α hα => ⟨hs α, fun hαX => ?_⟩⟩
+  rcases hα.trichotomy hZF.1 hκ (KP.difference_exists_d (ZF.modelsKP hZF))
+      (KP.intersection_exists_d (ZF.modelsKP hZF) α κ) with he | hακ | hκα
+  · exact False.elim (hn (hZF.1.eq_of_same_members α κ he ▸ hαX))
+  · exact hακ
+  · obtainₛ F, hF := ⟪κ ↪ α⟫ using I via (hα.transitive κ hκα)
+    obtain ⟨G, hG⟩ := hαX
+    exact False.elim (hn (ZF.exists_compositionInjection hZF I hF hG))
+
+/-- 超过 ω₁ 的可区分实数族直接否定原 CH 句子的语义。 -/
+theoremₛ not_ch_l (hZF) {ω P κ μ} (hω : M.IsOmega ω) (hP : M.IsPowerSetOf P ω)
+    (hκ : M.IsHartogsNumber I κ ω) (hμP : M.CardinalLessOrEqual I μ P)
+    (hn : ¬ M.CardinalLessOrEqual I μ κ) : ¬ CH_d I := by
+  rintro ⟨ω', P', κ', hω', hP', hκ', hCH⟩
+  have hωeq : ω' = ω := hω'.eq_l hZF.1 hω
+  subst ω'
+  have hPeq := hP'.eq hZF.1 hP
+  subst P'
+  have hκeq : κ' = κ := hZF.1.eq_of_same_members κ' κ (fun α =>
+    ⟨fun h => (hκ.2 α (hκ'.1.mem h)).mpr ((hκ'.2 α (hκ'.1.mem h)).mp h),
+      fun h => (hκ'.2 α (hκ.1.mem h)).mpr ((hκ.2 α (hκ.1.mem h)).mp h)⟩)
+  subst κ'
+  obtain ⟨F, hF⟩ := hμP
+  balance [hn, ZF.exists_compositionInjection] via [hCH]
+
+end ZF
+
+namespace ZFC
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+/-- 一个序数界的所有真初段可数且足以覆盖实数时，该界自动就是 ω₁。 -/
+theoremₛ continuum_bound_l (hZFC : M.Models ZFC) {ω P κ} (hω : M.IsOmega ω)
+    (hP : M.IsPowerSetOf P ω) (hκ : M.IsOrdinal κ)
+    (hs : ∀ α, M.mem α κ → M.CardinalLessOrEqual I α ω) (hb : M.CardinalLessOrEqual I P κ) : CH_d I := by
+  let hZF := models_zf_l hZFC
+  have hn : ¬ M.CardinalLessOrEqual I κ ω := by
+    rintro ⟨G, hG⟩
+    obtain ⟨F, hF⟩ := hb
+    have hPω := ZF.exists_compositionInjection hZF I hF hG
+    have hc := ZF.cardinalLess_powerSet hZF I hP
+    balance [hc.2, ZF.equinumerous_of_cardinalLessOrEqual, hc.1]
+  exact_pack ⟨ω, P, κ, hω, hP, by balance [ZF.hartogs_bound_l] , hb⟩
+
+end ZFC
+end YesMetaZFC.SetTheory

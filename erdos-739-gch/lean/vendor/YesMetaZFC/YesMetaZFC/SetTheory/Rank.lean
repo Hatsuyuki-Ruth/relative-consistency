@@ -1,0 +1,71 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.SetTheory.CumulativeSelection
+public import YesMetaZFC.Tactic.DSL.SetTheory.Predicate
+
+@[expose] public section
+
+/-! # 原模型内部的集合秩
+
+秩是包含全部成员的最早累积层的指标。存在性从已构造的最早非空层取得，
+而非使用宿主良基递归；成员层级与秩比较的等价式适用于外部非良基地模型。
+-/
+
+namespace YesMetaZFC.SetTheory
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+set_predicate Rk_d / rk_m (x α) in M using I :=
+  ⟪∃ V, v_sat_l(α, V) ∧ x ⊆ V ∧ ∀ β W, v_sat_l(β, W) → x ⊆ W → α ⊆ β⟫
+
+theoremₛ Rk_d.ordinal {x α} (h : Rk_d I x α) : M.IsOrdinal α :=
+  h.elim fun _ h => v_ordinal_l I h.1
+
+theoremₛ rk_unique_l (hE : Extensional M) {x α β} (h) (k : Rk_d I x β) : α = β := by
+  obtain_dep ⟨V, hV, hxV, h⟩ := h
+  obtain_dep ⟨W, hW, hxW, k⟩ := k
+  exact hE.eq_of_same_members α β (fun y => ⟨h β W hW hxW y, k α V hV hxV y⟩)
+
+namespace ZF
+
+/-- 内部集合秩实际存在，不要求模型成员关系在外部良基。 -/
+theoremₛ rk_exists_l (hZF : M.Models ZF) (x : M.Domain) : ∃ α, Rk_d I x α := by
+  let ρ : Env M 1 := ⟨fun _ => x, fun _ => x⟩
+  let φ : UnarySchema 1 := { code := closedₛ Formula.extensionalEq .newest (.bound 1) }
+  have hφ y : φ.denote ρ y ↔ y = x := readₛ Formula.satisfies_extensionalEq_iff_eq hZF.1 _ _ _
+  obtain_dep ⟨γ, S, V, hV, ⟨y, hy⟩, hS, hMin⟩ := v_min_exists_l I hZF φ ρ ⟨x, (hφ x).mpr rfl⟩
+  have hyx := (hφ y).mp ((hS y).mp hy).2
+  subst y
+  obtain_dep ⟨α, W, hαγ, hW, hxW⟩ := (v_unfold_l I hZF hV x).mp ((hS x).mp hy).1
+  refine ⟨α, W, hW, hxW, fun β U hU hxU => ?_⟩
+  obtainₛ δ, hδ := ⟪succₛ(β)⟫
+  obtain ⟨Z, hZ⟩ := v_exists_l I hZF (KP.successor_isOrdinal (modelsKP hZF) (v_ordinal_l I hU) hδ)
+  have hγδ := hMin δ ⟨Z, hZ, x, (v_unfold_l I hZF hZ x).mpr ⟨β, U, hδ.predecessor_mem, hU, hxU⟩, (hφ x).mpr rfl⟩
+  rcases (hδ α).mp (hγδ α hαγ) with hαβ | hαβ
+  · exact (v_ordinal_l I hU).transitive.memberSubset hαβ
+  · exact fun a ha => (hαβ a).mp ha
+
+/-- 层级成员资格恰好是秩严格小于层级指标。 -/
+theoremₛ rk_mem_l (hZF) {x α β V} (hx : Rk_d I x α) (hV : V_d I β V) :
+    M.mem x V ↔ M.mem α β := by
+  obtain_dep ⟨W, hW, hxW, hMin⟩ := hx
+  constructor
+  · intro hx
+    obtain_dep ⟨γ, U, hγβ, hU, hxU⟩ := (v_unfold_l I hZF hV x).mp hx
+    have hαγ := hMin γ U hU hxU
+    by_cases he : M.SameMembers α γ
+    · exact (hZF.1.eq_of_same_members α γ he).symm ▸ hγβ
+    · have hαγ' := Structure.IsOrdinal.mem_of_properSubset hZF.1 (v_ordinal_l I hW)
+        (v_ordinal_l I hU) ⟨hαγ, he⟩ (KP.difference_exists_d (modelsKP hZF) α γ)
+      exact (v_ordinal_l I hV).transitive γ hγβ α hαγ'
+  · exact fun hαβ => (v_unfold_l I hZF hV x).mpr ⟨α, W, hαβ, hW, hxW⟩
+
+theoremₛ rk_member_l (hZF) {x y α β} (hx) (hy : Rk_d I y β)
+    (hxy : M.mem x y) : M.mem α β := by
+  obtain_dep ⟨V, hV, hyV, _⟩ := hy
+  balance [Iff.mp, rk_mem_l, hyV]
+
+end ZF
+end YesMetaZFC.SetTheory

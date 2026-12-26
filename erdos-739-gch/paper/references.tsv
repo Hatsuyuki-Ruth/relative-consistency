@@ -1,0 +1,77 @@
+L1	Galvin's assertion in the membership language
+Statement	Galvin
+Statement	CounterTheory
+Interpretation	satisfies_galvin_iff
+GraphConclusion	TheoremOneGraph
+L2	Theorem 1. Two successive forcing extensions
+PrepStage	Prep.lemmaTwo
+TheoremOne	Direct.graph_extension
+TheoremOne	Direct.theoremOne
+TheoremOne	Direct.countermodel
+L3	Equation (1). Columns and the chromatic gap
+Columns	columns_iff
+DoubleSuccessor	double_successor_iff
+DoubleSuccessor	Columns.small
+L4	Lemma 2. Profiles, matching and diamond
+PrepThinning	Prep.ground_thinning
+PrepMatching	Prep.Tables.matching
+PrepDiamond	Prep.Tables.diamond
+PrepStage	Prep.lemmaTwo
+L5	Graph conditions, spacing and triangle-freeness
+QData	Q.State.Valid.independent
+QTop	Q.State.Valid.add_top
+Ladders	LadderData.triangleFree
+QStage	Q.graph_forcing
+L6	Lemma 3. Colouring and omission
+LemmaThree	Q.lemmaThree_i
+LemmaThree	Q.lemmaThree_ii
+QOmission	Q.lemmaThree_iii
+LemmaThree	Q.extend_column
+L7	Equation (4) and Lemma 4. Projections
+DirectDecision	Direct.Stage.equation_four
+DirectEntry	Direct.Stage.entry_iff
+LemmaFour	Direct.lemmaFour
+L8	Lemma 5. Fusion and preservation
+FusionRecursion	Direct.Fusion.distributive
+DirectChainCondition	Direct.Stage.antichain_bounded
+LemmaFive	Direct.lemmaFive
+L9	Bookkeeping and the final forcing order
+DirectPlan	Direct.Plan.locate
+NameSelection	Direct.nameSelection
+DirectCoverage	Direct.Stage.bookkeeping
+FinalOrder	Direct.final_order
+L10	Lemma 6. Classifying requests
+LabelUnion	Direct.Classification.LabelChain.unused_club
+ClassificationPartition	Direct.Classification.classify
+LemmaSix	Direct.lemmaSix
+L11	Equations (8) and (9). Copying along a history
+LadderCopy	Direct.Ladder.copy_step
+LadderAnswer	Direct.Ladder.Splice.answer
+LadderSuccessor	Direct.Ladder.successor
+L12	Equation (10). Omission at limits and the common vertex
+LadderUnionOmission	Direct.Ladder.History.omits
+LadderShortLimit	Direct.Ladder.limitSteps
+RealizationData	Direct.Ladder.History.run
+DirectConstruction	Direct.commonLadder
+L13	Equation (11). Deciding and attaching a column
+RealizationDecision	Direct.Ladder.Run.decide_at
+RealizationColour	Direct.Ladder.Run.plan
+RealizationRule	Direct.Ladder.Run.rule
+RealizationRecursion	Direct.Ladder.Run.full_prefix
+RealizationFinal	Direct.Ladder.Run.completion
+L14	Matching the branches and forcing a monochromatic edge
+BranchDecision	Direct.Branches.realize
+JointChoices	Direct.Classified.alternatives
+Matching	Forcing.alternatives_hit
+DirectConstruction	Direct.Stage.hitDensity
+L15	The generic graph and Corollary 7
+GenericGap	Direct.stage_chromatic
+GenericGap	Direct.FinalOrder.gap
+Bounded	corollary7
+L16	Relative consistency and nonderivability
+Statement	RelativeConsistency
+DirectConstruction	Direct.build
+PrepStage	Prep.relativeConsistency
+DirectConstruction	Direct.theoremOneConsistency
+DirectConstruction	Direct.relativeConsistency
+DirectConstruction	Direct.not_derives_galvin

@@ -1,0 +1,74 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.SetTheory.FinitaryHullStep
+
+@[expose] public section
+
+/-! # 模型内部的最小有限元闭包
+
+在 P(X) 上迭代一步闭包，再取内部 ω 链之并。有限参数截取给出闭性，另一轮
+实际公式归纳给出最小性。本层只需 ZF，供实际司寇伦选择图的闭包装配调用。
+-/
+
+namespace YesMetaZFC.SetTheory
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+/-- 若包含种子的集合也容纳每一步后继，则它包含整条内部 ω 链的并。 -/
+theoremₛ Cc_union_d.subset_of_step_l (Z : M.Models ZF) {ω P Q A N B} (hw : M.IsOmega ω)
+    (hQ : M.IsSetFunctionFromTo I Q ω P) (hz : ∀ z, (∀ x, ¬ M.mem x z) → M.PairMember I z A Q)
+    (hu : Cc_union_d I Q N) (hAB : M.MemberSubset A B)
+    (step : ∀ i j E C, M.SuccessorOf j i → M.PairMember I i E Q → M.PairMember I j C Q →
+      M.MemberSubset E B → M.MemberSubset C B) : M.MemberSubset N B := by
+  have bound : ∀ i, M.mem i ω → ∀ C, M.PairMember I i C Q → M.MemberSubset C B := by
+    apply hw.induction (fun i => ∀ C, M.PairMember I i C Q → M.MemberSubset C B)
+    · obtainₛ U, hU := ⟪i ∈ ω | ∀ C, ⟨i, C⟩[_] ∈ Q → C ⊆ B⟫ using I
+      exact ⟨U, hU⟩
+    · intro z he C hC
+      exact hQ.1.2 z A C (hz z he) hC ▸ hAB
+    · intro i hi ih j hji C hj
+      balance [step, ih] via [hQ.2.2 i hi]
+  intro x hx
+  balance [bound, hQ.input_mem_of_pairMember] via [(hu x).mp hx]
+
+theoremₛ ZF.fc_hull_chain_l (hZF) {ω X T D K A} (hω)
+    (hK : M.IsSetFunctionFromTo I K D X) (hA : M.MemberSubset A X) : ∃ P Q N,
+    M.IsPowerSetOf P X ∧ M.IsSetFunctionFromTo I Q ω P ∧
+      (∀ e, (∀ x, ¬ M.mem x e) → M.PairMember I e A Q) ∧
+      (∀ i j B C, M.SuccessorOf j i → M.PairMember I i B Q → M.PairMember I j C Q → Fc_step_d I ω T K B C) ∧
+      Cc_union_d I Q N ∧ Fc_hull_d I ω X T K A N := by
+  obtainₛ P, hP := ⟪𝒫(X)⟫
+  obtainₛ G, hG, hg := ⟪B ∈ P ↦ C ∈ P | Fc_step_d(ω, T, K, B, C)⟫ using I
+  case total => exact fun B hB => (ZF.fc_step_exists_l I hZF hK ((hP B).mp hB)).elim fun C hC => ⟨C, hC.1⟩
+  case unique => exact fun B _ C E hC hE => hZF.1.eq_of_same_members C E (fun x => (hC x).trans (hE x).symm)
+  case bound =>
+    exact fun B C hB hC => (hP C).mpr (fun x hx => ((hC x).mp hx).elim
+      ((hP B).mp hB x) (fun ⟨_, _, _, _, _, _, _, _, hx⟩ => hK.output_mem_of_pairMember hx))
+  obtain_dep ⟨Q, hQ, hz, hs⟩ := ZFC.iterate_l I hZF hω hG ((hP A).mpr hA)
+  have step i j B C (hij : M.SuccessorOf j i) (hi : M.PairMember I i B Q) (hj : M.PairMember I j C Q) :
+      Fc_step_d I ω T K B C := ((hg B C).mp (hs i j B C hij hi hj)).2
+  have mono := ZF.cc_increasing_of_successor_l I hZF hω hQ
+    (fun i j B C hij hi hj x hx => (step i j B C hij hi hj x).mpr (Or.inl hx))
+  obtainₛ R, hR := ⟪ranₛ(Q)⟫
+  obtainₛ N, hN := ⟪⋃R⟫
+  have hu : Cc_union_d I Q N := fun x => (hN x).trans
+    ⟨fun ⟨B, hB, hx⟩ => (hR B).mp hB |>.elim fun i hi => ⟨i, B, hi, hx⟩,
+      fun ⟨i, B, hi, hx⟩ => ⟨B, (hR B).mpr ⟨i, hi⟩, hx⟩⟩
+  obtain_dep ⟨e, he, _⟩ := hω.1.1
+  refine_pack ⟨P, Q, N, hP, hQ, hz, step, hu,
+    (fun x hx => (hu x).mpr ⟨e, A, hz e he, hx⟩), ?_, ?_, ?_⟩
+  · intro x hx
+    obtain_dep ⟨i, B, hi, hx⟩ := (hu x).mp hx
+    exact (hP B).mp (hQ.output_mem_of_pairMember hi) x hx
+  · rintro x ⟨n, s, t, p, hn, hs, ht, hp, hx⟩
+    obtain_dep ⟨i, B, hi, hb⟩ := ZF.cc_fseq_bound_l I hZF hω hQ mono hu hn hs
+    obtain_dep ⟨j, hji, hjω⟩ := hω.1.2 i (hQ.input_mem_of_pairMember hi)
+    obtain_dep ⟨C, _, hj⟩ := hQ.2.2 j hjω
+    exact (hu x).mpr ⟨j, C, hj, (step i j B C hji hi hj x).mpr (Or.inr ⟨n, s, t, p, hn, hb, ht, hp, hx⟩)⟩
+  · intro B hAB hB
+    refine hu.subset_of_step_l I hZF hω hQ hz hAB fun i j E C hji hE hC hEB x hx => ?_
+    exact ((step i j E C hji hE hC x).mp hx).elim (hEB x) (fun hx => hB x (fc_value_mono_l I hEB hx))
+
+end YesMetaZFC.SetTheory

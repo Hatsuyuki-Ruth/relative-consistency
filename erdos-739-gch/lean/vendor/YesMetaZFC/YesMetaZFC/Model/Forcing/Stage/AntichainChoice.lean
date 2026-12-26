@@ -1,0 +1,114 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.Model.Forcing.Stage.Embedding
+public import YesMetaZFC.Model.Forcing.CCC.Syntax
+public import YesMetaZFC.SetTheory.Choice
+public import YesMetaZFC.Tactic.DSL.SetTheory.Predicate
+
+@[expose] public section
+
+/-! # 模型内部的极大反链选择
+
+按内部序数枚举逐项扫描，只保留与此前保留项不相容的正条件。
+递归图和所得反链均属于原模型；不以外部 Zorn 引理代替内部构造。
+-/
+namespace YesMetaZFC.Model.Forcing.Internal
+open SetTheory SetTheory.Definitional.Project
+universe u
+variable {M : Structure.{u}}
+
+set_predicate Ac_pick_d / ac_pick_m (B R z E F a) in M :=
+  ⟪∃ i, (∀ j, j ∈ i ↔ (∃ q, entry_sat_l(j, q, F))) ∧ entry_sat_l(i, a, E) ∧ a ∈ B ∧
+    (¬ Formula.satisfies_extensionalEq_iff_eq(a, z)) ∧ (∀ j, ∀ q, entry_sat_l(j, q, F) →
+    (¬ Formula.satisfies_extensionalEq_iff_eq(q, z)) → ¬ cmp_sat_l(B, R, z, a, q))⟫
+
+
+set_predicate Ac_step_d / ac_step_m (B R z E F a) in M :=
+  ⟪ac_pick_sat_l(B, R, z, E, F, a) ∨ ((¬ (∃ q, ac_pick_sat_l(B, R, z, E, F, q))) ∧
+    Formula.satisfies_extensionalEq_iff_eq(a, z))⟫
+
+
+variable (hZF : M.Models ZF)
+local_alias "I" => kpair_interpretation_l M (And.left hZF) (KP.exists_pair (ZF.modelsKP hZF))
+
+theoremₛ ac_pick_unique_l {B R z E F a b} (fn : M.IsSetFunction I E)
+    (ha : Ac_pick_d B R z E F a) (hb : Ac_pick_d B R z E F b) : a = b := by
+  obtain_dep ⟨i,hi,ia,_⟩ := ha
+  obtain_dep ⟨j,hj,jb,_⟩ := hb
+  have eq := hZF.1.eq_of_same_members i j (fun k => (hi k).trans (hj k).symm)
+  subst j
+  balance [fn.2]
+
+/-- 只给定实际内部枚举时，ZF 已足以完成贪心反链构造。 -/
+theoremₛ antichain_enum_l {B R z D α E} (O : Cond_order_d M B R z)
+    (hα : M.IsOrdinal α) (fn : M.IsSetFunctionFromTo I E α D) (onto : M.IsSetSurjectiveOnto I E α D) :
+    ∃ A, M.MemberSubset A D ∧ Antichain_d M B R z A ∧
+      ∀ q, M.mem q D → M.mem q B → q ≠ z → ∃ a, M.mem a A ∧ Cmp_d M B R z q a := by
+  classical
+  let ρ : Env M 4 := ⟨fun i => [B,R,z,E].get i,fun _ => z⟩
+  let φ : BinarySchema 4 := {
+    code := closedₛ ac_step_m (.bound 2) (.bound 3) (.bound 4) (.bound 5) (.bound 1) .newest }
+  have sat f a : φ.denote ρ f a ↔ Ac_step_d B R z E f a := readₛ ac_step_sat_l hZF.1 ..
+  have functional : M.IsClassFunctionOnTransfiniteSequences I (φ.denote ρ) := by
+    intro f _
+    by_cases has : ∃ a, Ac_pick_d B R z E f a
+    · obtain_dep ⟨a,ha⟩ := has
+      refine ⟨a,(sat f a).mpr (Or.inl ha),fun b hb => ?_⟩
+      exact ((sat f b).mp hb).elim (fun hb => ac_pick_unique_l hZF fn.1 hb ha)
+        (fun hb => (hb.1 ⟨a,ha⟩).elim)
+    · exact ⟨z,(sat f z).mpr (Or.inr ⟨has,rfl⟩),fun b hb => ((sat f b).mp hb).elim
+        (fun hb => (has ⟨b,hb⟩).elim) And.right⟩
+  obtain_dep ⟨F,rec⟩ := ZF.recursiveSequence_exists hZF I ρ φ functional hα
+  have step i a (ia : Entry_d M i a F) : ∃ f, M.IsRestrictionOf I f F i ∧ Ac_step_d B R z E f a := by
+    obtain_dep ⟨f,cut,h⟩ := rec.2 i ((rec.1.2.2 i).mpr ⟨a,ia⟩) a ia
+    exact ⟨f,cut,(sat f a).mp h⟩
+  have chosen i a (ia : Entry_d M i a F) (nz : a ≠ z) : ∃ f,
+      M.IsRestrictionOf I f F i ∧ Ac_pick_d B R z E f a := by
+    obtain_dep ⟨f,cut,h⟩ := step i a ia
+    exact ⟨f,cut,h.elim id (fun h => (nz h.2).elim)⟩
+  have bound i a (ia : Entry_d M i a F) (nz : a ≠ z) : M.mem a D ∧ M.mem a B := by
+    obtain_dep ⟨_,_,_,_,ja,ha,_⟩ := chosen i a ia nz
+    exact ⟨fn.output_mem_of_pairMember ja,ha⟩
+  obtainₛ A, member := ⟪a ∈ D | a ≠ z ∧ ∃ i, entry_sat_l(i, a, F)⟫
+  have positive a (ha : M.mem a A) : M.mem a B ∧ a ≠ z := by
+    obtain_dep ⟨_,nz,i,ia⟩ := (member a).mp ha
+    exact ⟨(bound i a ia nz).2,nz⟩
+  have incompatible {i j a b} (ia : Entry_d M i a F) (jb : Entry_d M j b F)
+      (az : a ≠ z) (bz : b ≠ z) (ij : M.mem i j) : ¬ Cmp_d M B R z b a := by
+    obtain_dep ⟨f,cut,_,_,_,_,_,avoid⟩ := chosen j b jb bz
+    exact avoid i a ((cut.2 i a).mpr ⟨ij,ia⟩) az
+  have antichain : Antichain_d M B R z A := by
+    refine ⟨positive,fun a b ha hb compat => ?_⟩
+    obtain_dep ⟨_,az,i,ia⟩ := (member a).mp ha
+    obtain_dep ⟨_,bz,j,jb⟩ := (member b).mp hb
+    rcases hα.wellOrder.linear.compare i ((rec.1.2.2 i).mpr ⟨a,ia⟩) j ((rec.1.2.2 j).mpr ⟨b,jb⟩) with eq | ij | ji
+    · have eq := hZF.1.eq_of_same_members i j eq
+      subst j
+      balance [rec.1.2.1.2]
+    · obtain_dep ⟨r,hr,rb⟩ := compat
+      exact (incompatible ia jb az bz ij ⟨r,⟨hr.1,hr.2.1,rb⟩,hr.2.2⟩).elim
+    · exact (incompatible jb ia bz az ji compat).elim
+  refine ⟨A,fun a ha => ((member a).mp ha).1,antichain,fun q hq hqB qz => ?_⟩
+  apply Classical.byContradiction
+  intro no
+  obtain_dep ⟨i,hi,iq⟩ := onto q hq
+  obtain_dep ⟨a,ia⟩ := (rec.1.2.2 i).mp hi
+  obtain_dep ⟨f,cut,h⟩ := step i a ia
+  have ready : Ac_pick_d B R z E f q := by
+    refine_pack ⟨i,(rec.1.restriction hi cut).2.2,iq,hqB,qz,fun j r jr rz compat => ?_⟩
+    have jrF := ((cut.2 j r).mp jr).2
+    exact no ⟨r,(member r).mpr ⟨(bound j r jrF rz).1,rz,j,jrF⟩,compat⟩
+  have aq : a = q := h.elim (fun h => ac_pick_unique_l hZF fn.1 h ready) (fun h => (h.1 ⟨q,ready⟩).elim)
+  subst a
+  exact no ⟨q,(member q).mpr ⟨hq,qz,i,ia⟩,q,below_refl_l O hqB qz,O.refl q hqB⟩
+
+/-- 原选择公理只负责取得内部枚举，极大性来自上面的实际递归。 -/
+theoremₛ antichain_subset_l (hZFC : M.Models ZFC) .. (O) (D : M.Domain) :
+    ∃ A, M.MemberSubset A D ∧ Antichain_d M B R z A ∧
+      ∀ q, M.mem q D → M.mem q B → q ≠ z → ∃ a, M.mem a A ∧ Cmp_d M B R z q a := by
+  obtain_dep ⟨α,E,hα,fn,onto⟩ := ZFC.ordinal_enum_l hZFC (kpair_interpretation_l M hZFC.1
+    (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l hZFC)))) D
+  balance [antichain_enum_l, ZFC.models_zf_l]
+
+end YesMetaZFC.Model.Forcing.Internal

@@ -1,0 +1,42 @@
+Local comparison of the Erdős 739 Challenge and Solution
+Lean 4.36.0 on Linux ARM64, with Bubblewrap enabled.
+The outer offline Docker container ran as a non-root user with no capabilities,
+read-only host mounts, a private /proc and empty /sys. Its per-run syscall
+policy allowed Bubblewrap to set up nested namespaces and mounts.
+This run used a copy of the project with its Lake build cache.
+
+$ lake comparator --paranoid
+bubblewrap 0.9.0
+Bubblewrap started successfully
+Resolving dependencies
+Building Challenge
+⚠ [2/4] Replayed Challenge
+warning: Challenge.lean:189:8: declaration uses `sorry`
+Build completed successfully (4 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Erdos739.Palomar.relativeConsistency, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (1751 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Erdos739.Palomar.relativeConsistency, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl YesMetaZFC.Model.Forcing.Internal.ng_elementary_l: lean4lean took 1636
+checked 11740 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 inductive blocks modelled in-process: YesMetaZFC.Logic.FirstOrder.Term, Lean.Syntax (46 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 11739 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 inductive blocks modelled in-process: YesMetaZFC.Logic.FirstOrder.Term, Lean.Syntax (46 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 11739 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Separate Lean axiom reports from importing Solution
+'Erdos739.Palomar.relativeConsistency_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos739.Palomar.relativeConsistency' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+76b4e93e3ad6278c2a2701cd83812f26a605db28faa233ad2e2f78cbdcde1c75  theorem-one.export
+Replaying the saved export with leanchecker-paranoid
+Lean default kernel accepts the solution
+Checking the saved export with Nanoda
+theorem Erdos739.Direct.theoremOneConsistency : Erdos739.TheoremOneConsistency := _
+
+theorem Erdos739.Direct.relativeConsistency : Erdos739.RelativeConsistency := _
+
+theorem Erdos739.Direct.not_derives_galvin (a._@._internal._hyg.0 :
+    YesMetaZFC.SetTheory.Definitional.Project.Consistent YesMetaZFC.SetTheory.ZFC) :
+  Not (YesMetaZFC.SetTheory.Definitional.Project.Derives Erdos739.Base Erdos739.Galvin) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 12327 declarations with no errors

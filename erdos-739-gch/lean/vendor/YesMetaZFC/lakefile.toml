@@ -1,0 +1,17 @@
+# Modified for relative-consistency. This source build omits the upstream
+# release settings, default target list and native ProofSearch target.
+name = "YesMetaZFC"
+version = "0.1.0"
+description = "Toward a general-purpose platform for set theory research in Lean 4"
+homepage = "https://github.com/lanxinge/YesMetaZFC"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE", "NOTICE"]
+keywords = ["set-theory", "mathematical-logic", "metamathematics", "theorem-proving"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[lean_lib]]
+name = "YesMetaZFC"

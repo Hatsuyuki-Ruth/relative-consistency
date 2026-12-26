@@ -1,0 +1,1077 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.SetTheory.InnerModel.Relative.Hierarchy
+public import YesMetaZFC.SetTheory.InnerModel.Jensen.Separation
+public import YesMetaZFC.Model.SetTheory.ProjectBounded
+public import YesMetaZFC.Model.SetTheory.Sigma1Image
+public import YesMetaZFC.Model.SetTheory.LevyReflection.Relativization
+public import YesMetaZFC.Model.SetTheory.LevyReflection.Closure
+public import YesMetaZFC.SetTheory.InnerModel.Jensen.ZF.Separation
+public import YesMetaZFC.SetTheory.Descriptive.Topology.Space
+public import YesMetaZFC.SetTheory.TransitiveClosure
+public import YesMetaZFC.Model.SetTheory.Internal.RealTrace
+public import YesMetaZFC.Model.SetTheory.Truth.SetTruthReals
+public import YesMetaZFC.Tactic.DSL.SetTheory.Predicate
+
+@[expose] public section
+
+/-! # 相对 J 并类、统一层界与有界分离 -/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} (S : M.Domain)
+
+noncomputable def La_d (x : M.Domain) : Prop := ∃ a Y, Ja_d S a Y ∧ M.mem x Y
+set_predicate La_fields_d / la_m (S x) in M satisfies la_read_l :=
+  ⟪∃ a Y, KP.ord0_sat_l(a) ∧ ja_value_sat_l(S, a, Y) ∧ x ∈ Y⟫
+
+theoremₛ la_sat_l (hKP : M.Models KP) {d} (ρ : Env M d) (S x : Term d) :
+    Formula.satisfies ρ (la_m S x) ↔ La_d (S.eval ρ) (x.eval ρ) := by
+  rw [la_read_l hKP, La_fields_d, La_d]
+  simp only [Ja_d]
+  exact exists_congr fun _ => exists_congr fun _ => and_assoc.symm
+
+theoremₛ la_transitive_l (hM : M.Models KPi) (hS : M.TransitiveSet S) {x y}
+    (hx : La_d S x) (hy : M.mem y x) : La_d S y := by
+  obtain_dep ⟨a, Y, ha, hx⟩ := hx
+  exact ⟨a, Y, ha, by balance [ja_transitive_l, ha.2]⟩
+
+theoremₛ la_layer_l (hM) {a Y} (ha : Ja_d S a Y) : La_d S Y := by
+  obtain_dep ⟨s, ho, hs⟩ := KP.ordinal_successor_l (KPi.models_iff_l.mp hM).1 ha.1
+  obtain_dep ⟨Z, hz⟩ := ja_value_exists_l S hM s
+  exact ⟨s, Z, ⟨ho, hz⟩, ja_mem_l S hM hs.predecessor_mem ha.2 hz⟩
+
+theoremₛ la_seed_l (hM) : La_d S S := by
+  obtain_dep ⟨e, he⟩ := KP.exists_empty (KPi.models_iff_l.mp hM).1
+  obtain_dep ⟨Y, hy⟩ := ja_value_exists_l S hM e
+  have h : La_d S Y := la_layer_l S hM (a := e) (Y := Y) ⟨Structure.IsOrdinal.of_no_members he, hy⟩
+  have hY : Y = S := by balance [ja_zero_l]
+  exact Eq.mp (congrArg (La_d S) hY) h
+
+noncomputable def ja_index_s : BinarySchema 1 := {
+  code := closedₛ .conj (KP.ord0_m .newest) (.existsE (.conj (ja_value_m (.bound 3) (.bound 1) .newest)
+    (.mem (.bound 2) .newest))) }
+
+theoremₛ ja_index_sat_l (hKP) (ρ : Env M 1) (x a : M.Domain) :
+    ja_index_s.denote ρ x a ↔ ∃ Y, Ja_d (ρ.bound 0) a Y ∧ M.mem x Y := by
+  simp only [ja_index_s, schema_eval, Ja_d, Formula.satisfies_conj_iff,
+    Formula.satisfies_exists_iff, KP.ord0_sat_l hKP, ja_value_sat_l, Formula.satisfies_mem_iff]
+  exact ⟨fun ⟨ha, Y, hy, hx⟩ => ⟨Y, ⟨ha, hy⟩, hx⟩, fun ⟨Y, ha, hx⟩ => ⟨ha.1, Y, ha.2, hx⟩⟩
+
+variable (hKP : M.Models KP) in
+set_predicate La0_fields_d / la0_m (S T x) in M using hKP, hKP.1 satisfies la0_read_l :=
+  ⟪∃ a ∈ T, ∃ Y ∈ T, KP.ord0_sat_l(a) ∧ x ∈ Y ∧ rc_matrix_anchor_sat_l[ja_op_s] (rowₛ[S], a, Y, T, S)⟫
+
+theoremₛ la0_delta_l {d} (S T x : Term d) : (la0_m S T x).IsDelta0 :=
+  .existsMem _ (.existsMem _ (.conj (KP.ord0_delta_l _)
+    (.conj (.mem _ _) ((rc_value_s ja_op_s).matrix.delta0.bind_l _))))
+
+noncomputable def La0_d (T x : M.Domain) : Prop := ∃ a Y, M.mem a T ∧ M.mem Y T ∧ M.IsOrdinal a ∧ M.mem x Y ∧
+  ∃ A F, Rc_cert_d ja_op_s (ja_env_l S) A F T ∧ M.mem a A ∧ Rd_entry_d a Y F
+
+theoremₛ la0_sat_l (hKP) {d} (ρ) (S T x : Term d) :
+    Formula.satisfies ρ (la0_m S T x) ↔ La0_d (S.eval ρ) (T.eval ρ) (x.eval ρ) := by
+  rw [la0_read_l hKP, La0_fields_d, La0_d]
+  have row (s : M.Domain) : Surface.sp_cons s Fin.elim0 = (fun _ : Fin 1 => s) :=
+    funext (Fin.cases rfl (fun i => i.elim0))
+  simp only [row, ja_env_l]
+  exact ⟨fun ⟨a, ha, Y, hY, ho, hx, h⟩ => ⟨a, Y, ha, hY, ho, hx, h⟩,
+    fun ⟨a, Y, ha, hY, ho, hx, h⟩ => ⟨a, ha, Y, hY, ho, hx, h⟩⟩
+
+noncomputable def la_s : S1_binary 1 where
+  matrix := { code := closedₛ la0_m (.bound 3) .newest (.bound 2), delta0 := deltaₛ la0_delta_l .. }
+
+theoremₛ la_witness_l (hE : Extensional M) (x) : La_d S x ↔ ∃ T, La0_d S T x := by
+  constructor
+  · rintro ⟨a, Y, ha, hx⟩
+    obtain_dep ⟨T, A, F, hf, hA, hF⟩ := (rc_value_sat_l hE ja_op_s (ja_env_l S) a Y).mp ha.2
+    exact_pack ⟨T, a, Y, hf.trans A hf.domain a hA, (hf.function.bound_l hF).2, ha.1, hx, A, F, hf, hA, hF⟩
+  · rintro ⟨T, a, Y, _, _, ho, hx, A, F, hf, hA, hF⟩
+    exact ⟨a, Y, ⟨ho, (rc_value_sat_l hE ..).mpr ⟨T, A, F, hf, hA, hF⟩⟩, hx⟩
+
+/-- 只收集 Σ₁ 递归证书，再取其中层号的序数界；不使用全收集或选择。 -/
+theoremₛ la_bound_l (hM) {X} (hx : ∀ x, M.mem x X → La_d S x) :
+    ∃ a Y, Ja_d S a Y ∧ M.MemberSubset X Y := by
+  let hKP := (KPi.models_iff_l.mp hM).1
+  have read x w T : la_s.matrix.toUnarySchema.denote (((ja_env_l S).push x).push w) T ↔ La0_d S T x := by
+    simp only [la_s, schema_read]
+    balance [la0_sat_l]
+  obtain ⟨B, hB⟩ := KP.s1_collection_l hKP la_s (ja_env_l S) X (by
+    intro x hxX
+    obtain_dep ⟨T, ht⟩ := (la_witness_l S hKP.1 x).mp (hx x hxX)
+    exact ⟨x, (S1_binary.sat_l la_s _ x x).mpr ⟨T, (read x x T).mpr ht⟩⟩)
+  obtain_dep ⟨a, ha, hb⟩ := KPi.ordinal_bound_l hM B
+  obtain_dep ⟨Y, hy⟩ := ja_value_exists_l S hM a
+  refine ⟨a, Y, ⟨ha, hy⟩, fun x hx => ?_⟩
+  obtain_dep ⟨w, _, T, hT, ht⟩ := hB x hx
+  obtain_dep ⟨b, U, hbT, _, ho, hxU, A, F, hf, hA, hF⟩ := (read x w T).mp ht
+  have hU : Ja_value_d S b U := (rc_value_sat_l hKP.1 ..).mpr ⟨T, A, F, hf, hA, hF⟩
+  exact ja_mono_l S hM (ha.transitive b (hb T hT b hbT ho)) hU hy x hxU
+
+theoremₛ la_finite_bound_l (hM) {n} (e : Fin n → M.Domain) (he : ∀ i, La_d S (e i)) :
+    ∃ a U, Ja_d S a U ∧ ∀ i, M.mem (e i) U := by
+  let hKP := (KPi.models_iff_l.mp hM).1
+  induction n with
+  | zero =>
+    obtainₛ a, ha := ⟪∅[M]⟫
+    obtain_dep ⟨U, hu⟩ := ja_value_exists_l S hM a
+    exact ⟨a, U, ⟨Structure.IsOrdinal.of_no_members ha, hu⟩, fun i => Fin.elim0 i⟩
+  | succ n ih =>
+    obtain_dep ⟨a, U, ha, hU⟩ := ih (fun i => e i.succ) (fun i => he i.succ)
+    obtainₛ T, ht := ⟪U ∪ {e 0}⟫
+    obtain_dep ⟨b, V, hb, hv⟩ := la_bound_l S hM (X := T) (fun x hx => ((ht x).mp hx).elim
+      (fun hx => ⟨a, U, ha, hx⟩) (fun hx => hx.symm ▸ he 0))
+    exact ⟨b, V, hb, Fin.cases (hv _ ((ht _).mpr (Or.inr rfl)))
+      (fun i => hv _ ((ht _).mpr (Or.inl (hU i))))⟩
+
+theoremₛ la_separation_l (hM hS) {n} (φ : Delta0UnarySchema n)
+    (ρ : Env M n) (hρ : ∀ i, La_d S (ρ.bound i)) {X} (hX : La_d S X) :
+    ∃ Y, La_d S Y ∧ ∀ x, M.mem x Y ↔ M.mem x X ∧ φ.toUnarySchema.denote ρ x := by
+  obtain_dep ⟨a, U, ha, hU⟩ := la_finite_bound_l S hM (ρ.push X).bound (Fin.cases hX hρ)
+  obtain_dep ⟨s, ho, hs⟩ := KP.ordinal_successor_l ((KPi.models_iff_l.mp hM).1) ha.1
+  obtain_dep ⟨C, hc⟩ := ja_value_exists_l S hM s
+  have hstep := jh_step_spec_l hM (ja_successor_l S hM ha.1 hs ha.2 hc)
+  obtain_dep ⟨Y, hy, hY⟩ := rd_separation_l ((KPi.models_iff_l.mp hM).1) hstep.1 (ja_transitive_l S hM hS hc)
+    hstep.2.2 (ja_transitive_l S hM hS ha.2) φ ρ (fun i => hU i.succ) (hU 0)
+  exact ⟨Y, ⟨s, C, ⟨ho, hc⟩, hy⟩, hY⟩
+
+theoremₛ la_ordinal_l (hM hS) {a} (ha : M.IsOrdinal a) : La_d S a := by
+  let hKP := (KPi.models_iff_l.mp hM).1
+  let φ : UnarySchema 1 := { code := closedₛ .imp (KP.ord0_m .newest) (la_m (.bound 1) .newest) }
+  have hφ b : φ.denote (ja_env_l S) b ↔ (M.IsOrdinal b → La_d S b) := by
+    simp only [schema_eval, φ, Formula.satisfies_imp_iff, KP.ord0_sat_l hKP, la_sat_l hKP]; rfl
+  apply (hφ a).mp ((KPi.models_iff_l.mp hM).2 φ (ja_env_l S) ?_ a) ha
+  intro b ih
+  apply (hφ b).mpr
+  intro hb
+  obtain_dep ⟨c, U, hc, hU⟩ := la_bound_l S hM (fun x hx => (hφ x).mp (ih x hx) (hb.mem hx))
+  let ψ : Delta0UnarySchema 0 := { code := closedₛ KP.ord0_m .newest, delta0 := deltaₛ KP.ord0_delta_l _ }
+  obtain_dep ⟨D, hd, hD'⟩ := la_separation_l S hM hS ψ (jh_env_l a) (fun i => Fin.elim0 i) (la_layer_l S hM hc)
+  have hD x : M.mem x D ↔ M.mem x U ∧ M.IsOrdinal x :=
+    (hD' x).trans (and_congr_right fun _ => readₛ KP.ord0_sat_l hKP _ _)
+  have ht : M.TransitiveSet D := fun x hx y hy => (hD y).mpr
+    ⟨ja_transitive_l S hM hS hc.2 x ((hD x).mp hx).1 y hy, ((hD x).mp hx).2.mem hy⟩
+  have ho := KP.ordinal_of_transitive_l hKP ht (fun x hx => ((hD x).mp hx).2)
+  have hsub : M.MemberSubset b D := fun x hx => (hD x).mpr ⟨hU x hx, hb.mem hx⟩
+  rcases KP.ordinal_trichotomy_l hKP hb ho with he | he | he
+  · exact he.symm ▸ hd
+  · balance [la_transitive_l]
+  · exact (KP.mem_irrefl_d hKP D (hsub D he)).elim
+
+end YesMetaZFC.SetTheory.InnerModel.Relative
+
+/-! ## 相对 J 并类的实际结构与基础封闭性 -/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} (S : M.Domain)
+
+noncomputable def la_model_l (hM : M.Models KPi) : Structure.{u} where
+  Domain := {x : M.Domain // La_d S x}
+  nonempty := ⟨⟨S, la_seed_l S hM⟩⟩
+  mem x y := M.mem x.val y.val
+
+theoremₛ la_model_ext_l (hM : M.Models KPi) (hS : M.TransitiveSet S) : Extensional (la_model_l S hM) := by
+  refine ⟨fun a b h => Subtype.ext ((KPi.models_iff_l.mp hM).1.1.eq_of_same_members a.val b.val (fun x => ?_))⟩
+  exact ⟨fun hx => (h ⟨x, la_transitive_l S hM hS a.property hx⟩).mp hx,
+    fun hx => (h ⟨x, la_transitive_l S hM hS b.property hx⟩).mpr hx⟩
+
+theoremₛ la_full_l (hM hS) (a : (la_model_l S hM).Domain) (y : M.Domain) :
+    M.mem y a.val ↔ ∃ b : (la_model_l S hM).Domain, (la_model_l S hM).mem b a ∧ b.val = y :=
+  ⟨fun h => ⟨⟨y, la_transitive_l S hM hS a.property h⟩, h, rfl⟩, fun ⟨_, hx, he⟩ => he ▸ hx⟩
+
+theoremₛ la_model_delta_l (hM hS) {n} {φ} (hφ : φ.IsDelta0)
+    (ρ : Env (la_model_l S hM) n) :
+    Formula.satisfies ρ φ ↔ Formula.satisfies (image_env_l (M := la_model_l S hM) (N := M) Subtype.val ρ) φ :=
+  by transferₛ via (delta0_image_l _ (fun _ _ e => Subtype.ext e) (la_full_l S hM hS))
+
+theoremₛ la_closed_l (hM) (k : Rd_sym) {a b c t}
+    (ha : La_d S a) (hb : La_d S b) (hc : La_d S c) (ht : Rd_fun_d k a b c t) : La_d S t := by
+  let e : Fin 3 → M.Domain := Fin.cases a (Fin.cases b (Fin.cases c Fin.elim0))
+  obtain_dep ⟨i, U, hi, hU⟩ := la_finite_bound_l S hM e
+    (Fin.cases ha (Fin.cases hb (Fin.cases hc (fun i => Fin.elim0 i))))
+  obtain_dep ⟨s, ho, hs⟩ := KP.ordinal_successor_l ((KPi.models_iff_l.mp hM).1) hi.1
+  obtain_dep ⟨V, hv⟩ := ja_value_exists_l S hM s
+  have h := jh_step_spec_l hM (ja_successor_l S hM hi.1 hs hi.2 hv)
+  exact ⟨s, V, ⟨ho, hv⟩, h.1 k a b c (h.2.1 a (hU 0)) (h.2.1 b (hU 1)) (h.2.1 c (hU 2)) t ht⟩
+
+theoremₛ la_model_separation_l (hM hS) .. (φ : Delta0UnarySchema n)
+    (ρ) (X : (la_model_l S hM).Domain) :
+    ∃ Y : (la_model_l S hM).Domain, ∀ x,
+      M.mem x.val Y.val ↔ M.mem x.val X.val ∧ φ.toUnarySchema.denote ρ x := by
+  obtain_dep ⟨Y, hy, hY⟩ := la_separation_l S hM hS φ (image_env_l (M := la_model_l S hM) (N := M) Subtype.val ρ)
+    (fun i => by exact (ρ.bound i).property) X.property
+  refine ⟨⟨Y, hy⟩, fun x => (hY x.val).trans (and_congr_right fun _ => ?_)⟩
+  have h := la_model_delta_l S hM hS φ.delta0 (ρ.push x)
+  rw [image_env_push_l (M := la_model_l S hM) (N := M) Subtype.val ρ x] at h
+  exact (UnarySchema.denote_iff φ.toUnarySchema _ x.val).trans
+    (h.symm.trans (UnarySchema.denote_iff φ.toUnarySchema ρ x).symm)
+
+end YesMetaZFC.SetTheory.InnerModel.Relative
+
+/-! ## 原公式在相对 J 并类中的统一相对化 -/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project
+universe u
+variable {M : Structure.{u}}
+
+noncomputable def la_rel_m : {n d : Nat} → Formula 1 n → Term d → (Fin n → Term d) → Formula 1 d
+  | _, _, .falsum, _, _ => .falsum
+  | _, _, .truth, _, _ => .truth
+  | _, _, .mem s t, _, e => .mem (s.bind e) (t.bind e)
+  | _, _, .atom r hr ts, _, e => .atom r hr (ts.bind e)
+  | _, _, .neg φ, A, e => .neg (la_rel_m φ A e)
+  | _, _, .conj φ ψ, A, e => .conj (la_rel_m φ A e) (la_rel_m ψ A e)
+  | _, _, .disj φ ψ, A, e => .disj (la_rel_m φ A e) (la_rel_m ψ A e)
+  | _, _, .imp φ ψ, A, e => .imp (la_rel_m φ A e) (la_rel_m ψ A e)
+  | _, _, .iff φ ψ, A, e => .iff (la_rel_m φ A e) (la_rel_m ψ A e)
+  | _, _, .existsE φ, A, e => .existsE (.conj (la_m A.weaken .newest)
+      (la_rel_m φ A.weaken (Fin.cases .newest (fun i => (e i).weaken))))
+  | _, _, .forallE φ, A, e => .forallE (.imp (la_m A.weaken .newest)
+      (la_rel_m φ A.weaken (Fin.cases .newest (fun i => (e i).weaken))))
+
+@[simp] theoremₛ la_rel_closed_l {n d} (φ : Formula 1 n) (hφ : φ.FreeClosed)
+    (A : Term d) (e : Fin n → Term d) (hA : A.freeSupport = []) (he : ∀ i, (e i).freeSupport = []) :
+    (la_rel_m φ A e).FreeClosed := by
+  induction φ generalizing d <;> simp only [Definitional.Formula.FreeClosed] at hφ
+  case falsum | truth => simp only [la_rel_m, Definitional.Formula.FreeClosed]
+  case mem s t =>
+    simp only [la_rel_m, Definitional.Formula.FreeClosed]
+    exact ⟨(Definitional.Term.freeSupport_bind_of_closed e he s).trans hφ.1,
+      (Definitional.Term.freeSupport_bind_of_closed e he t).trans hφ.2⟩
+  case atom _ _ ts =>
+    simp only [la_rel_m, Definitional.Formula.FreeClosed]
+    balance [Iff.mpr, Definitional.TermVector.freeClosed_bind_iff_of_closed]
+  case neg φ ih =>
+    simp only [la_rel_m, Definitional.Formula.FreeClosed]
+    balance [ih]
+  case conj φ ψ ih jh | disj φ ψ ih jh | imp φ ψ ih jh | iff φ ψ ih jh =>
+    simp only [la_rel_m, Definitional.Formula.FreeClosed]
+    exact ⟨ih hφ.1 A e hA he, jh hφ.2 A e hA he⟩
+  case existsE φ ih | forallE φ ih =>
+    simp only [la_rel_m, Definitional.Formula.FreeClosed]
+    exact ⟨la_m_freeClosed A.weaken .newest (by simpa using hA) rfl,
+      ih hφ A.weaken _ (by simpa using hA) (Fin.cases rfl (fun i => by simpa using he i))⟩
+
+theoremₛ la_bind_sat_l (hM : M.Models KPi) (A : M.Domain) (hA : M.TransitiveSet A) ..
+    (φ hφ) (hδ : φ.IsDelta0) (η : Env (la_model_l A hM) n)
+    (ρ : Env M d) (e) (he : ∀ i, (e i).eval ρ = (η.bound i).val) :
+    Formula.satisfies ρ (φ.bind e) ↔ Formula.satisfies η φ := by
+  rw [Formula.satisfies_bind]
+  exact (lr_env_congr_l φ hφ _ (image_env_l Subtype.val η) he).trans (la_model_delta_l A hM hA hδ η).symm
+
+theoremₛ la_rel_sat_l (hM A hA) ..
+    (φ hφ η ρ) (T : Term d) (e) (hT : T.eval ρ = A)
+    (he : ∀ i, (e i).eval ρ = (η.bound i).val) :
+    Formula.satisfies ρ (la_rel_m φ T e) ↔ Formula.satisfies η φ := by
+  induction φ generalizing d <;> simp only [Definitional.Formula.FreeClosed] at hφ
+  case falsum | truth => simp only [la_rel_m, Formula.satisfies_falsum_iff, Formula.satisfies_truth_iff]
+  case mem s t =>
+    exact la_bind_sat_l hM A hA (.mem s t)
+      (by simpa only [Definitional.Formula.FreeClosed] using hφ) (.mem _ _) η ρ e he
+  case atom r hr ts =>
+    exact la_bind_sat_l hM A hA (.atom r hr ts)
+      (by simpa only [Definitional.Formula.FreeClosed] using hφ) (.atom _ _ _) η ρ e he
+  case neg φ ih => simpa only [la_rel_m, Formula.satisfies_neg_iff] using not_congr (ih hφ η ρ T e hT he)
+  case conj φ ψ ih jh | disj φ ψ ih jh | imp φ ψ ih jh | iff φ ψ ih jh =>
+    simp only [la_rel_m, Formula.satisfies_conj_iff, Formula.satisfies_disj_iff, Formula.satisfies_imp_iff,
+      Formula.satisfies_iff_iff, ih hφ.1 η ρ T e hT he, jh hφ.2 η ρ T e hT he]
+  case existsE φ ih | forallE φ ih =>
+    have tr (x : (la_model_l A hM).Domain) := ih hφ (η.push x) (ρ.push x.val) T.weaken
+      (Fin.cases .newest (fun i => (e i).weaken)) (by simpa using hT)
+      (Fin.cases rfl (fun i => (Definitional.Term.eval_weaken ρ x.val (e i)).trans (he i)))
+    first
+    | simp only [la_rel_m, Formula.satisfies_exists_iff, Formula.satisfies_conj_iff, la_sat_l (KPi.models_iff_l.mp hM).1,
+        Definitional.Term.eval_weaken, Definitional.Term.eval_newest, hT]
+      exact ⟨fun ⟨x, hx, h⟩ => ⟨⟨x, hx⟩, (tr ⟨x, hx⟩).mp h⟩,
+        fun ⟨x, h⟩ => ⟨x.val, x.property, (tr x).mpr h⟩⟩
+    | simp only [la_rel_m, Formula.satisfies_forall_iff, Formula.satisfies_imp_iff, la_sat_l (KPi.models_iff_l.mp hM).1,
+        Definitional.Term.eval_weaken, Definitional.Term.eval_newest, hT]
+      exact ⟨fun h x => (tr x).mp (h x.val x.property), fun h x hx => (tr ⟨x, hx⟩).mpr (h ⟨x, hx⟩)⟩
+
+end YesMetaZFC.SetTheory.InnerModel.Relative
+
+/-! ## 相对 J 层上的有限公式反射
+
+背景反射同时封闭后继、带基集的层值和成员的层号见证。反射域的相对 J 部分
+由同一递归唯一性识别为实际极限层；基集始终作为内部参数保留。
+-/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} (S : M.Domain)
+
+noncomputable def ja_succ_s : UnarySchema 1 := { code := closedₛ KP.succ0_m .newest (.bound 1) }
+noncomputable def ja_stage_s : UnarySchema 2 := { code := closedₛ ja_value_m (.bound 2) (.bound 1) .newest }
+noncomputable def ja_index_query_s : UnarySchema 2 := { code := ja_index_s.code }
+noncomputable def ja_cut_queries_l : Lr_family := [⟨1, ja_succ_s⟩, ⟨2, ja_stage_s⟩, ⟨2, ja_index_query_s⟩]
+
+theoremₛ ja_cut_l (hM : M.Models KPi) {V} (ht : M.TransitiveSet V) (hSV : M.mem S V)
+    (he : ∃ e, (∀ x, ¬ M.mem x e) ∧ M.mem e V) (hc : Lr_step_d ja_cut_queries_l V V) :
+    ∃ a U, Ja_d S a U ∧ ∀ x, M.mem x U ↔ M.mem x V ∧ La_d S x := by
+  let hKP := (KPi.models_iff_l.mp hM).1
+  obtainₛ a, ha := ⟪b ∈ V | Ord(b)⟫ via₀ hKP
+  have hta : M.TransitiveSet a := fun b hb c hcb =>
+    (ha c).mpr ⟨ht b ((ha b).mp hb).1 c hcb, ((ha b).mp hb).2.mem hcb⟩
+  have hoa := KP.ordinal_of_transitive_l hKP hta (fun b hb => ((ha b).mp hb).2)
+  have hs b (hb : M.mem b a) : ∃ s, M.mem s a ∧ M.mem b s := by
+    obtain_dep ⟨s, ho, hs⟩ := KP.ordinal_successor_l hKP ((ha b).mp hb).2
+    let ρ := rd_seed_env_l b
+    obtain_dep ⟨t, htV, hp⟩ := hc ⟨1, ja_succ_s⟩ (by simp [ja_cut_queries_l]) ρ
+      (fun _ => ((ha b).mp hb).1) ⟨s, (KP.succ0_sat_l hKP.1 (ρ.push s) .newest (.bound 1)).mpr hs⟩
+    have hts := (KP.succ0_sat_l hKP.1 (ρ.push t) .newest (.bound 1)).mp hp
+    change M.SuccessorOf t b at hts
+    have eq := Structure.SuccessorOf.eq hKP.1 hts hs
+    exact ⟨t, (ha t).mpr ⟨htV, eq.symm ▸ ho⟩, hts.predecessor_mem⟩
+  obtain_dep ⟨e, hem, heV⟩ := he
+  have hl : M.IsLimitOrdinal a := ⟨hoa, ⟨e, (ha e).mpr ⟨heV, Structure.IsOrdinal.of_no_members hem⟩⟩, hs⟩
+  have stage b (hb : M.mem b V) : ∃ Y, M.mem Y V ∧ Ja_value_d S b Y := by
+    obtain_dep ⟨Y, hy⟩ := ja_value_exists_l S hM b
+    let ρ := (ja_env_l S).push b
+    have read U : ja_stage_s.denote ρ U ↔ Ja_value_d S b U := by
+      simp only [ja_stage_s, schema_read]
+      exact ja_value_sat_l (ρ.push U) (.bound 2) (.bound 1) .newest
+    obtain_dep ⟨Z, hz, hp⟩ := hc ⟨2, ja_stage_s⟩ (by simp [ja_cut_queries_l]) ρ
+      (Fin.cases hb (fun _ => hSV)) ⟨Y, (read Y).mpr hy⟩
+    exact ⟨Z, hz, (read Z).mp hp⟩
+  obtain_dep ⟨U, hu⟩ := ja_value_exists_l S hM a
+  refine ⟨a, U, ⟨hoa, hu⟩, fun x => ?_⟩
+  constructor
+  · intro hx
+    obtain_dep ⟨b, hb, Y, hy, hx⟩ := (ja_limit_l S hM hl hu x).mp hx
+    obtain_dep ⟨Z, hz, hp⟩ := stage b ((ha b).mp hb).1
+    have hyV : M.mem Y V := (ja_value_unique_l S hM hy hp).symm ▸ hz
+    exact ⟨ht Y hyV x hx, b, Y, ⟨((ha b).mp hb).2, hy⟩, hx⟩
+  · rintro ⟨hxV, b, Y, hb, hxY⟩
+    let ρ := (ja_env_l S).push x
+    obtain_dep ⟨c, hcV, hp⟩ := hc ⟨2, ja_index_query_s⟩ (by simp [ja_cut_queries_l]) ρ
+      (Fin.cases hxV (fun _ => hSV)) ⟨b, (ja_index_sat_l hKP (ja_env_l S) x b).mpr ⟨Y, hb, hxY⟩⟩
+    obtain_dep ⟨Z, hz, hx⟩ := (ja_index_sat_l hKP (ja_env_l S) x c).mp hp
+    exact (ja_limit_l S hM hl hu x).mpr ⟨c, (ha c).mpr ⟨hcV, hz.1⟩, Z, hz.2, hx⟩
+
+noncomputable def ja_query_s {n} (φ : UnarySchema n) : UnarySchema (n+1) := {
+  code := closedₛ[by
+    simp only [Definitional.Formula.FreeClosed]
+    exact ⟨la_m_freeClosed _ _ rfl rfl,
+      la_rel_closed_l _ φ.code.closed _ _ rfl (Fin.cases rfl (fun _ => rfl))⟩] .conj (la_m (.bound 1) .newest)
+    (la_rel_m φ.code.erase (.bound 1) (Fin.cases .newest (fun i => .bound ⟨i.val+2, by omega⟩))) }
+noncomputable def ja_queries_l (Φ : Lr_family) : Lr_family := Φ.map (fun q => ⟨q.1+1, ja_query_s q.2⟩)
+
+theoremₛ ja_query_sat_l (hM) (hS : M.TransitiveSet S) {n} (φ : UnarySchema n)
+    (ρ : Env (la_model_l S hM) n) (x : (la_model_l S hM).Domain) :
+    (ja_query_s φ).denote ((image_env_l (N := M) Subtype.val ρ).push S) x.val ↔ φ.denote ρ x := by
+  let η := (image_env_l (N := M) Subtype.val ρ).push S
+  let e : Fin (n+1) → Term (n+2) := Fin.cases .newest (fun i => .bound ⟨i.val+2, by omega⟩)
+  have tr := la_rel_sat_l hM S hS φ.code.erase φ.code.closed (ρ.push x) (η.push x.val) (.bound 1) e
+    rfl (Fin.cases rfl (fun _ => rfl))
+  rw [ja_query_s, UnarySchema.denote_iff, YesMetaZFC.SetTheory.Definitional.ClosedFormula.erase_of_open, Formula.satisfies_conj_iff, la_sat_l (KPi.models_iff_l.mp hM).1]
+  exact (and_iff_right x.property).trans (tr.trans (UnarySchema.denote_iff φ ρ x).symm)
+
+theoremₛ ja_closed_layer_l (hZF : M.Models ZF) (hS) (Φ : Lr_family)
+    (A : (la_model_l S (ZF.models_kpi_l hZF)).Domain) :
+    ∃ a, ∃ U : (la_model_l S (ZF.models_kpi_l hZF)).Domain, Ja_d S a U.val ∧
+      M.mem A.val U.val ∧ Lr_step_d Φ U U := by
+  let hM := ZF.models_kpi_l hZF
+  let hKP := ZF.modelsKP hZF
+  let N := la_model_l S hM
+  obtainₛ ω, hω := ⟪ωₛ[M]⟫
+  obtainₛ e, he := ⟪∅[M]⟫
+  obtain_dep ⟨P, hp⟩ := kp_finite_cover_l hKP [A.val, S, e]
+  obtain_dep ⟨_, V, hv, _, hpV, hc⟩ := ZF.lr_closed_layer_l (kp_pair_l hKP) hZF hω
+    (ja_cut_queries_l ++ ja_queries_l Φ) P
+  have ht := v_transitive_l (kp_pair_l hKP) hv
+  have hSV := ht P hpV S (hp S (by simp)).2
+  obtain_dep ⟨a, U, ha, hcut⟩ := ja_cut_l S hM ht hSV
+    ⟨e, he, ht P hpV e (hp e (by simp)).2⟩ (fun q hq => hc q (List.mem_append_left _ hq))
+  let W : N.Domain := ⟨U, la_layer_l S hM ha⟩
+  refine ⟨a, W, ha, (hcut A.val).mpr ⟨ht P hpV A.val (hp A.val (by simp)).2, A.property⟩, ?_⟩
+  intro q hq ρ hρ hx
+  let η := (image_env_l (M := N) (N := M) Subtype.val ρ).push S
+  obtain_dep ⟨x, hx⟩ := hx
+  obtain_dep ⟨y, hyV, hy⟩ := hc ⟨q.1+1, ja_query_s q.2⟩
+    (List.mem_append_right _ (List.mem_map.mpr ⟨q, hq, rfl⟩)) η
+    (Fin.cases hSV (fun i => ((hcut _).mp (hρ i)).1))
+    ⟨x.val, (ja_query_sat_l S hM hS q.2 ρ x).mpr hx⟩
+  have hyL : La_d S y := by
+    have h := hy
+    simp only [ja_query_s, schema_read, Formula.satisfies_conj_iff] at h
+    balance [Iff.mp _ h.1, la_sat_l]
+  exact ⟨⟨y, hyL⟩, (hcut y).mpr ⟨hyV, hyL⟩, (ja_query_sat_l S hM hS q.2 ρ ⟨y, hyL⟩).mp hy⟩
+
+end YesMetaZFC.SetTheory.InnerModel.Relative
+
+/-! ## 相对 J 并类的全分离、全收集和内部幂集 -/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} (S : M.Domain) (hZF : M.Models ZF) (hS : M.TransitiveSet S)
+local_alias "Nₛ" => la_model_l S (ZF.models_kpi_l hZF)
+include hZF hS
+
+theoremₛ la_full_separation_l {n} (φ : UnarySchema n) (ρ : Env Nₛ n) (X : (Nₛ).Domain) :
+    ∃ Y : (Nₛ).Domain, ∀ x, (Nₛ).mem x Y ↔ (Nₛ).mem x X ∧ φ.denote ρ x := by
+  -- 有限反射把全公式化为真实层上的有界公式，再调用 rud 闭包中的分离。
+  let hM := ZF.models_kpi_l hZF
+  obtain_dep ⟨b, T, hb, hT⟩ := la_finite_bound_l S (ZF.models_kpi_l hZF) (fun i => ((ρ.push X).bound i).val)
+    (fun i => ((ρ.push X).bound i).property)
+  let A : (Nₛ).Domain := ⟨T, la_layer_l S hM hb⟩
+  obtain_dep ⟨a, U, ha, hAU, hc⟩ := ja_closed_layer_l S hZF hS (lr_queries_l φ.code.erase φ.code.closed) A
+  have ht : (Nₛ).TransitiveSet U := fun x hx y hy => ja_transitive_l S hM hS ha.2 x.val hx y.val hy
+  have hX : (Nₛ).mem X U := ja_transitive_l S hM hS ha.2 T hAU X.val (hT 0)
+  have hρ i : (Nₛ).mem (ρ.bound i) U := ja_transitive_l S hM hS ha.2 T hAU _ (hT i.succ)
+  let e : Fin (n+1) → Term (n+2) := Fin.cases .newest (fun i => .bound ⟨i.val+2, by omega⟩)
+  let ψ : Delta0UnarySchema (n+1) := {
+    code := closedₛ[lr_rel_closed_l _ φ.code.closed _ _ rfl (Fin.cases rfl (fun _ => rfl))] lr_rel_m φ.code.erase (.bound 1) e
+    delta0 := deltaₛ lr_rel_delta_l .. }
+  have tr x (hx : (Nₛ).mem x X) : φ.denote ρ x ↔ ψ.toUnarySchema.denote (ρ.push U) x := by
+    simp only [schema_read, ψ]
+    apply (UnarySchema.denote_iff φ ρ x).trans
+    exact lr_reflect_core_l φ.code.erase φ.code.closed hc (ρ.push x) ((ρ.push U).push x) (.bound 1) e
+      rfl (Fin.cases rfl (fun _ => rfl)) (Fin.cases (ht X hX x hx) hρ)
+  obtain_dep ⟨Y, hy⟩ := la_model_separation_l S (ZF.models_kpi_l hZF) hS ψ (ρ.push U) X
+  exact ⟨Y, fun x => (hy x).trans (and_congr_right fun hx => (tr x hx).symm)⟩
+
+omit hS in
+theoremₛ la_trace_l (B : M.Domain) : ∃ D, ∀ x, M.mem x D ↔ M.mem x B ∧ La_d S x := by
+  let φ : UnarySchema 1 := { code := closedₛ la_m (.bound 1) .newest }
+  obtain_dep ⟨D, hd⟩ := ZF.separation_exists_d hZF φ (ja_env_l S) B
+  exact ⟨D, fun x => (hd x).trans (and_congr_right fun _ => readₛ la_sat_l (ZF.modelsKP hZF) _ _ _)⟩
+
+theoremₛ la_full_collection_l .. (φ : BinarySchema n) (ρ X)
+    (ht : ∀ x, (Nₛ).mem x X → ∃ y, φ.denote ρ x y) :
+    ∃ Y : (Nₛ).Domain, ∀ x, (Nₛ).mem x X → ∃ y, (Nₛ).mem y Y ∧ φ.denote ρ x y := by
+  -- 背景收集只产生一个见证池；取并类迹及统一层界，才得到内模型自己的收集集。
+  let η := (image_env_l (M := Nₛ) (N := M) Subtype.val ρ).push S
+  let e : Fin (n+2) → Term (n+3) := Fin.cases .newest (Fin.cases (.bound 1) (fun i => .bound ⟨i.val+3, by omega⟩))
+  let ψ : BinarySchema (n+1) := {
+    code := closedₛ[by
+      simp only [Definitional.Formula.FreeClosed]
+      exact ⟨la_m_freeClosed _ _ rfl rfl,
+        la_rel_closed_l _ φ.code.closed _ _ rfl (Fin.cases rfl (Fin.cases rfl (fun _ => rfl)))⟩] .conj (la_m (.bound 2) .newest) (la_rel_m φ.code.erase (.bound 2) e) }
+  have sat x y : ψ.denote η x y ↔ La_d S y ∧
+      Formula.satisfies ((η.push x).push y) (la_rel_m φ.code.erase (.bound 2) e) := by
+    simp only [schema_eval, ψ, Formula.satisfies_conj_iff, la_sat_l (ZF.modelsKP hZF)]; rfl
+  have tr (x y : (Nₛ).Domain) : Formula.satisfies ((η.push x.val).push y.val)
+      (la_rel_m φ.code.erase (.bound 2) e) ↔ φ.denote ρ x y :=
+    (la_rel_sat_l (ZF.models_kpi_l hZF) S hS φ.code.erase φ.code.closed ((ρ.push x).push y) ((η.push x.val).push y.val)
+      (.bound 2) e rfl (Fin.cases rfl (Fin.cases rfl (fun _ => rfl)))).trans (BinarySchema.denote_iff φ ρ x y).symm
+  obtain ⟨B, hB⟩ := ZF.collection_exists_d hZF ψ η X.val (fun x hx => by
+    let z : (Nₛ).Domain := ⟨x, la_transitive_l S (ZF.models_kpi_l hZF) hS X.property hx⟩
+    obtain_dep ⟨y, hy⟩ := ht z hx
+    exact ⟨y.val, (sat x y.val).mpr ⟨y.property, (tr z y).mpr hy⟩⟩)
+  obtain_dep ⟨D, hd⟩ := la_trace_l S hZF B
+  obtain_dep ⟨a, Y, ha, hy⟩ := la_bound_l S (ZF.models_kpi_l hZF) (fun x hx => ((hd x).mp hx).2)
+  refine ⟨⟨Y, la_layer_l S (ZF.models_kpi_l hZF) ha⟩, fun x hx => ?_⟩
+  obtain_dep ⟨y, hyB, hp⟩ := hB x.val hx
+  obtain ⟨hyL, hyφ⟩ := (sat x.val y).mp hp
+  exact ⟨⟨y, hyL⟩, hy y ((hd y).mpr ⟨hyB, hyL⟩), (tr x ⟨y, hyL⟩).mp hyφ⟩
+
+theoremₛ la_model_power_l (X) : ∃ P : (Nₛ).Domain, (Nₛ).IsPowerSetOf P X := by
+  -- 仅将属于并类的旧幂集成员纳入层界，不假定内模型拥有背景的全部子集。
+  have sub (x : (Nₛ).Domain) : (Nₛ).MemberSubset x X ↔ M.MemberSubset x.val X.val :=
+    ⟨fun h y hy => h ⟨y, la_transitive_l S (ZF.models_kpi_l hZF) hS x.property hy⟩ hy,
+      fun h y hy => h y.val hy⟩
+  obtainₛ P, hp := ⟪𝒫(X.val)⟫
+  obtain_dep ⟨D, hd⟩ := la_trace_l S hZF P
+  obtain_dep ⟨a, U, ha, hu⟩ := la_bound_l S (ZF.models_kpi_l hZF) (fun x hx => ((hd x).mp hx).2)
+  let W : (Nₛ).Domain := ⟨U, la_layer_l S (ZF.models_kpi_l hZF) ha⟩
+  let φ : Delta0UnarySchema 1 := { code := closedₛ Formula.subset .newest (.bound 1), delta0 := deltaₛ .atom _ _ _ }
+  obtain_dep ⟨Q, hq⟩ := la_model_separation_l S (ZF.models_kpi_l hZF) hS φ (rd_seed_env_l (M := Nₛ) X) W
+  have hq' (x : (Nₛ).Domain) : (Nₛ).mem x Q ↔ (Nₛ).mem x W ∧ (Nₛ).MemberSubset x X :=
+    (hq x).trans (and_congr_right fun _ => readₛ Formula.satisfies_subset_iff _ _ _)
+  exact ⟨Q, fun x => (hq' x).trans ⟨And.right,
+    fun hx => ⟨hu x.val ((hd x.val).mpr ⟨(hp x.val).mpr ((sub x).mp hx), x.property⟩), hx⟩⟩⟩
+
+end YesMetaZFC.SetTheory.InnerModel.Relative
+
+/-! ## 任意传递基集上的 Jensen 并类满足原 ZF -/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} (S : M.Domain) (hZF : M.Models ZF) (hS : M.TransitiveSet S)
+
+include hS
+
+theoremₛ la_model_zf_l : (la_model_l S (ZF.models_kpi_l hZF)).Models ZF := by
+  let hM := ZF.models_kpi_l hZF
+  let N := la_model_l S hM
+  have hE := la_model_ext_l S (ZF.models_kpi_l hZF) hS
+  have same (x y : N.Domain) : N.SameMembers x y ↔ x.val = y.val :=
+    ⟨fun h => congrArg Subtype.val (hE.eq_of_same_members x y h),
+      fun h => (show x = y from Subtype.ext h) ▸ (fun _ => Iff.rfl)⟩
+  refine ⟨hE, fun s hs => ?_⟩
+  rw [Structure.satisfiesSentence_iff]
+  intro f
+  cases hs with
+  | extensionality =>
+    simp only [Axioms.extensionality, Sentence.ofFormula, Formula.satisfies_forall_iff,
+      Formula.satisfies_imp_iff, Formula.satisfies_iff_iff, Formula.satisfies_mem_iff,
+      Formula.satisfies_extensionalEq_iff_eq hE]
+    exact hE.eq_of_same_members
+  | emptySet =>
+    obtainₛ e, he := ⟪∅[M]⟫
+    exact (Axioms.satisfies_emptySet_iff f).mpr
+      ⟨⟨e, by balance [la_ordinal_l, ZF.models_kpi_l, Structure.IsOrdinal.of_no_members]⟩, fun z => he z.val⟩
+  | pairing =>
+    apply (Axioms.satisfies_pairing_iff f).mpr
+    intro x y
+    obtainₛ p, hp := ⟪{x.val, y.val}⟫
+    exact ⟨⟨p, la_closed_l S (ZF.models_kpi_l hZF) .pair x.property y.property y.property hp⟩,
+      fun z => (hp z.val).trans (or_congr (same z x).symm (same z y).symm)⟩
+  | union =>
+    apply (Axioms.satisfies_union_iff f).mpr
+    intro x
+    obtainₛ y, hy := ⟪⋃x.val⟫
+    refine ⟨⟨y, la_closed_l S (ZF.models_kpi_l hZF) .union x.property x.property x.property hy⟩, fun z => (hy z.val).trans ?_⟩
+    exact ⟨fun ⟨a, ha, hz⟩ => ⟨⟨a, la_transitive_l S hM hS x.property ha⟩, ha, hz⟩,
+      fun ⟨a, ha, hz⟩ => ⟨a.val, ha, hz⟩⟩
+  | powerSet => balance [Iff.mpr, Axioms.satisfies_powerSet_iff, la_model_power_l]
+  | infinity =>
+    apply (Axioms.satisfies_infinity_iff f).mpr
+    obtainₛ ω, hω := ⟪ωₛ[M]⟫
+    have hL := la_ordinal_l S (ZF.models_kpi_l hZF) hS (hω.isOrdinal (ZF.modelsKP hZF))
+    refine ⟨⟨ω, hL⟩, ?_, fun x hx => ?_⟩
+    · obtain_dep ⟨e, he, heω⟩ := hω.1.1
+      exact ⟨⟨e, by balance [la_transitive_l]⟩, fun z => he z.val, heω⟩
+    · obtain_dep ⟨s, hs, hsω⟩ := hω.1.2 x.val hx
+      refine ⟨⟨s, by balance [la_transitive_l]⟩, fun z => (hs z.val).trans (or_congr_right ?_), hsω⟩
+      exact ⟨fun h v => h v.val, fun h => (same z x).mp h ▸ (fun _ => Iff.rfl)⟩
+  | foundation =>
+    apply (Axioms.foundation_sat_iff_d f).mpr
+    intro x hx
+    obtain_dep ⟨z, hz⟩ := hx
+    obtain_dep ⟨a, ha, hm⟩ := KP.mem_minimal_exists_d (ZF.modelsKP hZF) ⟨z.val, hz⟩
+    exact ⟨⟨a, la_transitive_l S hM hS x.property ha⟩, ha, fun z hz => hm z.val hz⟩
+  | separation φ =>
+    apply (Formula.satisfies_forallClosure_iff f (Axioms.Schema.separationCore φ)).mpr
+    intro b
+    balance [Iff.mpr, Axioms.Schema.separation_sat_iff_d, la_full_separation_l]
+  | collection φ =>
+    apply (Formula.satisfies_forallClosure_iff f (Axioms.Schema.collectionCore φ)).mpr
+    intro b
+    balance [Iff.mpr, Axioms.Schema.collection_sat_iff_d, la_full_collection_l]
+
+end YesMetaZFC.SetTheory.InnerModel.Relative
+
+/-! ## L(ℝ) 的实际构造与实数保持
+
+实数固定为 Kuratowski 编码的内部 ω→ω 函数。起层为 TC({ℝ})，
+继承相对 Jensen 递归；全部序数和原实数都属于并类。背景仅需 ZF。
+-/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project Descriptive
+universe u
+variable {M : Structure.{u}} (S : M.Domain) (hZF : M.Models ZF) (hS : M.TransitiveSet S)
+
+local_alias "Nₛ" => la_model_l S (ZF.models_kpi_l hZF)
+
+/-- 函数图的绝对性通过已有的 Δ₀ 有界图公式取得。 -/
+theoremₛ la_function_l (A B F : (Nₛ).Domain) :
+    (Nₛ).IsSetFunctionFromTo (kp_pair_l (ZF.modelsKP (la_model_zf_l S hZF hS))) F A B ↔
+      M.IsSetFunctionFromTo (kp_pair_l (ZF.modelsKP hZF)) F.val A.val B.val := by
+  let ρ : Env Nₛ 3 := ⟨Fin.cases F (Fin.cases B (fun _ => A)), fun _ => A⟩
+  have h := la_model_delta_l S (ZF.models_kpi_l hZF) hS (fn0_delta_l (.bound 2) (.bound 1) (.bound 0)) ρ
+  rw [fn0_sat_l (la_model_ext_l S (ZF.models_kpi_l hZF) hS), fn0_sat_l hZF.1] at h
+  exact ⟨fun hf => fn0_function_l (ZF.modelsKP hZF)
+    (h.mp (fn0_of_function_l (ZF.modelsKP (la_model_zf_l S hZF hS)) hf)),
+    fun hf => fn0_function_l (ZF.modelsKP (la_model_zf_l S hZF hS))
+      (h.mpr (fn0_of_function_l (ZF.modelsKP hZF) hf))⟩
+
+/-- 最小归纳集在相对内模型与背景中相同，包括非标准自然数。 -/
+theoremₛ la_omega_l {ω} (hω : M.IsOmega ω) :
+    (Nₛ).IsOmega ⟨ω, la_ordinal_l S (ZF.models_kpi_l hZF) hS (hω.isOrdinal (ZF.modelsKP hZF))⟩ := by
+  let hM := ZF.models_kpi_l hZF
+  have same (a b : (Nₛ).Domain) : (Nₛ).SameMembers a b ↔ a.val = b.val :=
+    ⟨fun h => congrArg Subtype.val ((la_model_ext_l S (ZF.models_kpi_l hZF) hS).eq_of_same_members a b h),
+      fun h => (show a = b from Subtype.ext h) ▸ (fun _ => Iff.rfl)⟩
+  have hL := la_ordinal_l S (ZF.models_kpi_l hZF) hS (hω.isOrdinal (ZF.modelsKP hZF))
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · obtain_dep ⟨e, he, heω⟩ := hω.1.1
+    exact ⟨⟨e, by balance [la_transitive_l]⟩, fun z => he z.val, heω⟩
+  · intro x hx
+    obtain_dep ⟨s, hs, hsω⟩ := hω.1.2 x.val hx
+    exact ⟨⟨s, by balance [la_transitive_l]⟩,
+      fun z => (hs z.val).trans (or_congr_right
+        ⟨fun h v => h v.val, fun h => (same z x).mp h ▸ (fun _ => Iff.rfl)⟩), hsω⟩
+  · intro T hT x hx
+    apply hω.2 T.val (show M.IsInductive T.val from ?_) x.val hx
+    refine ⟨?_, fun a ha => ?_⟩
+    · obtain_dep ⟨e, he, heT⟩ := hT.1
+      exact ⟨e.val, fun z hz => he ⟨z, la_transitive_l S hM hS e.property hz⟩ hz, heT⟩
+    · let a' : (Nₛ).Domain := ⟨a, la_transitive_l S hM hS T.property ha⟩
+      obtain_dep ⟨s, hs, hsT⟩ := hT.2 a' ha
+      refine ⟨s.val, fun z => ⟨fun hz => ?_, fun hz => ?_⟩, hsT⟩
+      · let z' : (Nₛ).Domain := ⟨z, la_transitive_l S hM hS s.property hz⟩
+        exact ((hs z').mp hz).imp_right (fun h => by
+          have he : z = a := (same z' a').mp h
+          subst z
+          exact fun _ => Iff.rfl)
+      · rcases hz with hz | hz
+        · exact (hs ⟨z, la_transitive_l S hM hS a'.property hz⟩).mpr (Or.inl hz)
+        · have he := hZF.1.eq_of_same_members z a hz
+          exact he.symm ▸ hs.predecessor_mem
+
+omit S hS in
+noncomputable def Lr_seed_d (ω B T : M.Domain) : Prop :=
+  Baire_d (kp_pair_l (ZF.modelsKP hZF)) ω B ∧ Tc_d B T
+
+omit S hS in
+theoremₛ lr_seed_exists_l : ∃ ω B T, Lr_seed_d hZF ω B T := by
+  obtainₛ ω, hω := ⟪ωₛ[M]⟫
+  obtain_dep ⟨B, hB⟩ := baire_exists_l (kp_pair_l (ZF.modelsKP hZF)) hZF hω
+  balance via [ZF.tc_exists_l (kp_pair_l (ZF.modelsKP hZF)) hZF B]
+
+omit hS in
+/-- 无新实数等价只需在实际并类上成立，即可识别其中的完整 Baire 空间。 -/
+theoremₛ la_reals_l {ω B} (hw) (tc : Tc_d B S)
+    (reals : ∀ x, La_d S x → (Fn0_d ω ω x ↔ M.mem x B)) :
+    ∃ w r : (Nₛ).Domain, w.val = ω ∧ r.val = B ∧
+      Baire_d (kp_pair_l (ZF.modelsKP (la_model_zf_l S hZF tc.1))) w r := by
+  let w : (Nₛ).Domain := ⟨ω,la_ordinal_l S (ZF.models_kpi_l hZF) tc.1 (hw.isOrdinal (ZF.modelsKP hZF))⟩
+  let r : (Nₛ).Domain := ⟨B,la_transitive_l S (ZF.models_kpi_l hZF) tc.1
+    (la_seed_l S (ZF.models_kpi_l hZF)) tc.2.1⟩
+  exact_pack ⟨w,r,rfl,rfl,la_omega_l S hZF tc.1 hw,fun f => (reals f.val f.property).symm.trans
+    ((Iff.intro (fn0_function_l (ZF.modelsKP hZF)) (fn0_of_function_l (ZF.modelsKP hZF))).trans
+      (la_function_l S hZF tc.1 w w f).symm)⟩
+
+end YesMetaZFC.SetTheory.InnerModel.Relative
+
+/-! ## 无选择的规范 L(ℝ) 模型
+
+以唯一实数基集的存在量词定义成员类，再直接取子类型隶属结构。
+不通过 Classical.choose 选择 ω、实数空间、传递闭包或模型。
+-/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project Descriptive
+universe u
+variable {M : Structure.{u}} (hZF : M.Models ZF)
+
+theoremₛ lr_seed_unique_l {ω B S v C T} (h : Lr_seed_d hZF ω B S) (k : Lr_seed_d hZF v C T) :
+    ω = v ∧ B = C ∧ S = T := by
+  have ev : ω = v := h.1.1.eq_l hZF.1 k.1.1
+  subst v
+  have eB := baire_unique_l (kp_pair_l (ZF.modelsKP hZF)) hZF.1 h.1 k.1
+  subst C
+  exact ⟨rfl, rfl, tc_unique_l hZF.1 h.2 k.2⟩
+
+noncomputable def Lr_d (x : M.Domain) : Prop := ∃ ω B S, Lr_seed_d hZF ω B S ∧ La_d S x
+
+theoremₛ lr_iff_l .. (h) (x : M.Domain) :
+    Lr_d hZF x ↔ La_d S x := by
+  refine ⟨?_, fun hx => ⟨ω, B, S, h, hx⟩⟩
+  rintro ⟨v, C, T, k, hx⟩
+  exact (lr_seed_unique_l hZF k h).2.2 ▸ hx
+
+/-! 固定一个 `Lr` 种子后，任意 `Lr` 对象都能在同一个 `L[A]` 载体中读取。
+这为后续把 `L(ℝ)` 内的收益集合送入单个相对模型的决定性证明提供统一入口。 -/
+theoremₛ lr_object_in_seed_l {ω B S x}
+    (h) (hx : Lr_d hZF x) :
+    La_d S x :=
+  (lr_iff_l hZF h x).mp hx
+
+theoremₛ lr_reals_in_seed_l ..
+    (h) : La_d S B := by
+  balance [la_transitive_l, ZF.models_kpi_l, la_seed_l, h.2.1, h.2.2.1]
+
+theoremₛ lr_subset_in_seed_l {ω B S A D}
+    (seed : Lr_seed_d hZF ω B S) (hA : Lr_d hZF A) (hD : Lr_d hZF D)
+    (sub : M.MemberSubset A D) :
+    (la_model_l S (ZF.models_kpi_l hZF)).MemberSubset
+      ⟨A, lr_object_in_seed_l hZF seed hA⟩ ⟨D, lr_object_in_seed_l hZF seed hD⟩ := by
+  intro x hx
+  exact sub x.val hx
+
+set_predicate Lr_fields_d / lr_m (x) in M using (kp_pair_l (ZF.modelsKP hZF)), hZF.1, (ZF.modelsKP hZF) satisfies lr_read_l :=
+  ⟪∃ ω B S, Baire_d(ω, B) ∧ tc_sat_l(B, S) ∧ la_sat_l(S, x)⟫
+
+theoremₛ lr_sat_l {d} (ρ : Env M d) (x : Term d) :
+    Formula.satisfies ρ (lr_m x) ↔ Lr_d hZF (x.eval ρ) := by
+  simp only [lr_read_l hZF, Lr_fields_d, Lr_d, Lr_seed_d]
+  exact exists_congr fun ω => exists_congr fun B => exists_congr fun S => and_assoc.symm
+
+noncomputable def lr_model_l : Structure.{u} where
+  Domain := {x : M.Domain // Lr_d hZF x}
+  nonempty := (lr_seed_exists_l hZF).elim fun ω h => h.elim fun B h => h.elim fun S h =>
+    ⟨⟨S, ω, B, S, h, la_seed_l S (ZF.models_kpi_l hZF)⟩⟩
+  mem x y := M.mem x.val y.val
+
+/-- 唯一起层识别两种构造；等式只使用谓词外延性，不选择任何集合。 -/
+theoremₛ lr_model_eq_l .. (h) :
+    lr_model_l hZF = la_model_l S (ZF.models_kpi_l hZF) := by
+  have he : Lr_d hZF = La_d S := funext (fun x => propext (lr_iff_l hZF h x))
+  have lift (P Q : M.Domain → Prop) (hp : Nonempty {x // P x}) (hq : Nonempty {x // Q x}) (e : P = Q) :
+      ({ Domain := {x // P x}, nonempty := hp, mem := fun x y => M.mem x.val y.val } : Structure) =
+      { Domain := {x // Q x}, nonempty := hq, mem := fun x y => M.mem x.val y.val } := by cases e; rfl
+  balance [lift]
+
+theoremₛ lr_model_zf_l : (lr_model_l hZF).Models ZF := by
+  obtain_dep ⟨ω, B, S, h⟩ := lr_seed_exists_l hZF
+  rw [lr_model_eq_l hZF h]
+  balance [la_model_zf_l, h.2.1]
+
+theoremₛ lr_transitive_l {x y} (hx) (hy : M.mem y x) : Lr_d hZF y := by
+  obtain_dep ⟨ω, B, S, h, hx⟩ := hx
+  exact ⟨ω, B, S, h, la_transitive_l S (ZF.models_kpi_l hZF) h.2.1 hx hy⟩
+
+theoremₛ lr_ordinal_l {a} (ha : M.IsOrdinal a) : Lr_d hZF a := by
+  obtain_dep ⟨ω, B, S, h⟩ := lr_seed_exists_l hZF
+  exact ⟨ω, B, S, h, la_ordinal_l S (ZF.models_kpi_l hZF) h.2.1 ha⟩
+
+/-- 模型的包含映射保持全部原实数，不仅保持已选的外部标准序列。 -/
+theoremₛ lr_real_l {ω B x} (hB : Baire_d (kp_pair_l (ZF.modelsKP hZF)) ω B)
+    (hx : M.mem x B) : Lr_d hZF x := by
+  obtain_dep ⟨S, hS⟩ := ZF.tc_exists_l (kp_pair_l (ZF.modelsKP hZF)) hZF B
+  have hM := ZF.models_kpi_l hZF
+  exact ⟨ω, B, S, ⟨hB, hS⟩, la_transitive_l S hM hS.1
+    (la_transitive_l S hM hS.1 (la_seed_l S hM) hS.2.1) hx⟩
+
+end YesMetaZFC.SetTheory.InnerModel.Relative
+
+/-! ## 同基集相对 Jensen 层的绝对性及存在见证上传
+
+相对递归的实际 Σ₁ 证书沿成员满嵌入向外保持，唯一性识别同一层。
+层中见证属于原 L(ℝ)，故其 Δ₀ 矩阵可直接反射；结论使用原对象语言满足关系。
+-/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project Internal
+universe u v
+variable {M : Structure.{u}} {N : Structure.{v}}
+
+theoremₛ ja_value_image_l (e : M.Domain → N.Domain) (inj : Function.Injective e)
+    (full : ∀ a y, N.mem y (e a) ↔ ∃ b, M.mem b a ∧ e b = y)
+    {S α Y} (h : Ja_value_d S α Y) : Ja_value_d (e S) (e α) (e Y) :=
+  (rc_value_s ja_op_s).denote_image_l e inj full (ja_env_l S) h
+
+/-- 两个模型在共同背景中识别种子及序数后，其实际递归层也识别。 -/
+theoremₛ ja_common_layer_l {D : Structure} (hM : M.Models KPi) (hN : N.Models KPi) (hD : D.Models KPi)
+    (e : M.Domain → D.Domain) (ei : Function.Injective e)
+    (ef : ∀ a y, D.mem y (e a) ↔ ∃ b, M.mem b a ∧ e b = y)
+    (f : N.Domain → D.Domain) (fi : Function.Injective f)
+    (ff : ∀ a y, D.mem y (f a) ↔ ∃ b, N.mem b a ∧ f b = y)
+    {S α : M.Domain} {T β : N.Domain} (seed : e S = f T) (index : e α = f β)
+    (oa : M.IsOrdinal α) (ob : N.IsOrdinal β) :
+    ∃ U V, Ja_d S α U ∧ Ja_d T β V ∧ e U = f V := by
+  obtain_dep ⟨U,hu⟩ := ja_value_exists_l S hM α
+  obtain_dep ⟨V,hv⟩ := ja_value_exists_l T hN β
+  have image := ja_value_image_l e ei ef hu
+  rw [seed,index] at image
+  exact ⟨U,V,⟨oa,hu⟩,⟨ob,hv⟩,by balance [ja_value_unique_l, f, ja_value_image_l]⟩
+
+variable (hM : M.Models ZF) {c P R : M.Domain}
+  (model : Smem_d (kp_pair_l (ZF.modelsKP hM)) c P R) (trans : M.TransitiveSet P)
+  (native : (smdl_structure_l (kp_pair_l (ZF.modelsKP hM)) (R := R) model.1.2.1).Models ZF)
+local_alias "I" => kp_pair_l (ZF.modelsKP hM)
+include trans native
+
+theoremₛ lr_layer_upload_l {ω B S α}
+    (seed : Lr_seed_d native ω B S)
+    (ordinal : (smdl_structure_l I (R := R) model.1.2.1).IsOrdinal α) :
+    ∃ Z : (smdl_structure_l I (R := R) model.1.2.1).Domain, Ja_d S α Z ∧
+      (∀ Y, Ja_value_d S.val α.val Y ↔ Y = Z.val) ∧
+      ∀ {n} (φ : Delta0UnarySchema n) (ρ : Env (lr_model_l native) n),
+        (∃ y, M.mem y Z.val ∧ φ.toUnarySchema.denote
+          (image_env_l (M := lr_model_l native) (N := M) (fun a => a.val.val) ρ) y) →
+        Formula.satisfies ρ (.existsE φ.code.erase) := by
+  let N := smdl_structure_l I (R := R) model.1.2.1
+  let L := lr_model_l native
+  have inj : Function.Injective (Subtype.val : N.Domain → M.Domain) := fun _ _ eq => Subtype.ext eq
+  have full := smem_full_l I model trans
+  obtain_dep ⟨Z,hZ⟩ := ja_value_exists_l S (ZF.models_kpi_l native) α
+  have outward := ja_value_image_l (M := N) (N := M) Subtype.val inj full hZ
+  refine ⟨Z,⟨ordinal,hZ⟩,fun Y => ⟨fun h => ja_value_unique_l S.val (ZF.models_kpi_l hM) h outward,
+    fun eq => eq.symm ▸ outward⟩,?_⟩
+  let e : L.Domain → M.Domain := fun a => a.val.val
+  have ei : Function.Injective e := fun _ _ eq => Subtype.ext (Subtype.ext eq)
+  have ef : ∀ a y, M.mem y (e a) ↔ ∃ b, L.mem b a ∧ e b = y := by
+    intro a y
+    constructor
+    · intro hy
+      obtain ⟨b,hb,rfl⟩ := (full a.val y).mp hy
+      exact ⟨⟨b,lr_transitive_l native a.property hb⟩,hb,rfl⟩
+    · rintro ⟨b,hb,rfl⟩
+      exact (full a.val (e b)).mpr ⟨b.val,hb,rfl⟩
+  intro n φ ρ truth
+  obtain_dep ⟨y,hy,matrix⟩ := truth
+  obtain ⟨y₀,hy₀,rfl⟩ := (full Z y).mp hy
+  have belongs : Lr_d native y₀ := (lr_iff_l native seed y₀).mpr ⟨α,Z,⟨ordinal,hZ⟩,hy₀⟩
+  let y₁ : L.Domain := ⟨y₀,belongs⟩
+  apply (Formula.satisfies_exists_iff ρ φ.code.erase).mpr
+  refine ⟨y₁,(delta0_image_l (M := L) (N := M) e ei ef φ.delta0 (ρ.push y₁)).mpr ?_⟩
+  rw [image_env_push_l]
+  exact (UnarySchema.denote_iff φ.toUnarySchema _ y₀.val).mp matrix
+
+/-- 原测试模型的实数基集及其全部相对层，连同对象语言的存在见证上传。 -/
+noncomputable def Lr_upload_d (ω B : (smdl_structure_l I (R := R) model.1.2.1).Domain) : Prop :=
+  ∃ S : (smdl_structure_l I (R := R) model.1.2.1).Domain, Lr_seed_d native ω B S ∧
+    ∀ α : (smdl_structure_l I (R := R) model.1.2.1).Domain,
+      (smdl_structure_l I (R := R) model.1.2.1).IsOrdinal α →
+      ∃ Z : (smdl_structure_l I (R := R) model.1.2.1).Domain, Ja_d S α Z ∧
+        (∀ Y, Ja_value_d S.val α.val Y ↔ Y = Z.val) ∧
+        ∀ {n} (φ : Delta0UnarySchema n) (ρ : Env (lr_model_l native) n),
+          (∃ y, M.mem y Z.val ∧ φ.toUnarySchema.denote
+            (image_env_l (M := lr_model_l native) (N := M) (fun a => a.val.val) ρ) y) →
+          Formula.satisfies ρ (.existsE φ.code.erase)
+
+theoremₛ lr_upload_l {ω B}
+    (space : Descriptive.Baire_d (kp_pair_l (ZF.modelsKP native)) ω B) :
+    Lr_upload_d hM model native ω B := by
+  obtain_dep ⟨S,tc⟩ := ZF.tc_exists_l (kp_pair_l (ZF.modelsKP native)) native B
+  exact ⟨S,⟨space,tc⟩,fun α ordinal => lr_layer_upload_l hM model trans native ⟨space,tc⟩ ordinal⟩
+
+end YesMetaZFC.SetTheory.InnerModel.Relative
+
+/-! ## 函数实数族传递种子的有限层刻画
+
+非空的 D→D 函数族在 D 传递时，TC({B}) 由 B、两次并及 D 明确给出。
+成员方程可写为 Δ₀ 检查，供弱见证准确识别真实相对 Jensen 起层。
+-/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project
+universe u
+variable {M : Structure.{u}}
+
+/-- 两次并与原函数源给出真实最小传递种子；不消费集合论模式。 -/
+theoremₛ rf_seed_l {D B U V S} (trans : M.TransitiveSet D)
+    (reals : ∀ x, M.mem x B → Fn0_d D D x) (ne : ∃ x, M.mem x B)
+    (un : ∀ x, M.mem x U ↔ ∃ y, M.mem y B ∧ M.mem x y)
+    (un' : ∀ x, M.mem x V ↔ ∃ y, M.mem y U ∧ M.mem x y)
+    (seed : ∀ x, M.mem x S ↔ x = B ∨ M.mem x B ∨ M.mem x U ∨ M.mem x V ∨ M.mem x D) : Tc_d B S := by
+  have below {x y} (hx : M.mem x V) (hy : M.mem y x) : M.mem y D := by
+    obtain_dep ⟨p,hp,xp⟩ := (un' x).mp hx
+    obtain_dep ⟨r,hr,pr⟩ := (un p).mp hp
+    obtain_dep ⟨a,ha,b,hb,pair⟩ := (reals r hr).1 p pr
+    exact ((kpair_union_l M pair y).mp ⟨x,xp,hy⟩).elim (fun eq => eq ▸ ha) (fun eq => eq ▸ hb)
+  refine ⟨?_,(seed B).mpr (Or.inl rfl),?_⟩
+  · intro x hx y hy
+    apply (seed y).mpr
+    rcases (seed x).mp hx with rfl | hx | hx | hx | hx
+    · exact Or.inr (Or.inl hy)
+    · exact Or.inr (Or.inr (Or.inl ((un y).mpr ⟨x,hx,hy⟩)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl ((un' y).mpr ⟨x,hx,hy⟩))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (below hx hy))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (trans x hx y hy))))
+  · intro A hA hB x hx
+    have bsub y (hy : M.mem y B) := hA B hB y hy
+    have usub y (hy : M.mem y U) : M.mem y A := by
+      balance [hA, bsub] via [(un y).mp hy]
+    have vsub y (hy : M.mem y V) : M.mem y A := by
+      balance [hA, usub] via [(un' y).mp hy]
+    rcases (seed x).mp hx with rfl | hx | hx | hx | hx
+    · exact hB
+    · balance [bsub]
+    · balance [usub]
+    · balance [vsub]
+    · obtain_dep ⟨r,hr⟩ := ne
+      obtain_dep ⟨y,_,p,pair,pr⟩ := (reals r hr).2.1 x hx
+      obtain_dep ⟨v,vp,xv⟩ := (kpair_union_l M pair x).mpr (Or.inl rfl)
+      exact hA v (vsub v ((un' v).mpr ⟨p,(un p).mpr ⟨r,hr,pr⟩,vp⟩)) x xv
+
+theoremₛ rf_seed_exists_l (hM : M.Models KP) (D B : M.Domain) :
+    ∃ U V S, (∀ x, M.mem x U ↔ ∃ y, M.mem y B ∧ M.mem x y) ∧
+      (∀ x, M.mem x V ↔ ∃ y, M.mem y U ∧ M.mem x y) ∧
+      ∀ x, M.mem x S ↔ x = B ∨ M.mem x B ∨ M.mem x U ∨ M.mem x V ∨ M.mem x D := by
+  obtainₛ U, un := ⟪⋃B⟫
+  obtainₛ V, un' := ⟪⋃U⟫
+  obtainₛ W, w := ⟪V ∪ D⟫
+  obtainₛ T, t := ⟪U ∪ W⟫
+  obtainₛ K, k := ⟪B ∪ T⟫
+  obtainₛ S, s := ⟪K ∪ {B}⟫
+  exact_pack ⟨U,V,S,un,un',fun x => by rw [s x,k x,t x,w x]; exact or_comm⟩
+
+noncomputable def Rf_seed0_d (D B S : M.Domain) : Prop := ∀ x, M.mem x S ↔ x = B ∨ M.mem x B ∨
+  (∃ r, M.mem r B ∧ M.mem x r) ∨ (∃ r, M.mem r B ∧ ∃ p, M.mem p r ∧ M.mem x p) ∨ M.mem x D
+
+set_predicate Rf_seed0_bounds_d / rf_seed0_m (D B S) in M satisfies rf_seed0_read_l :=
+  ⟪B ∈ S ∧ B ⊆ S ∧ (∀ r ∈ B, r ⊆ S ∧ (∀ p ∈ r, p ⊆ S)) ∧ D ⊆ S ∧
+    (∀ x ∈ S, Formula.satisfies_extensionalEq_iff_eq(x, B) ∨ x ∈ B ∨ (∃ r ∈ B, x ∈ r) ∨
+      (∃ r ∈ B, ∃ p ∈ r, x ∈ p) ∨ x ∈ D)⟫
+
+theoremₛ rf_seed0_delta_l {d} (D B S : Term d) : (rf_seed0_m D B S).IsDelta0 :=
+  .conj (.mem _ _) (.conj (.atom _ _ _) (.conj
+    (.forallMem _ (.conj (.atom _ _ _) (.forallMem _ (.atom _ _ _))))
+    (.conj (.atom _ _ _) (.forallMem _ (.disj (.atom _ _ _) (.disj (.mem _ _)
+      (.disj (.existsMem _ (.mem _ _)) (.disj (.existsMem _ (.existsMem _ (.mem _ _))) (.mem _ _)))))))))
+
+theoremₛ rf_seed0_sat_l (hE : Extensional M) {d} (ρ : Env M d) (D B S) :
+    Formula.satisfies ρ (rf_seed0_m D B S) ↔ Rf_seed0_d (D.eval ρ) (B.eval ρ) (S.eval ρ) := by
+  rw [rf_seed0_read_l hE, Rf_seed0_bounds_d]
+  constructor
+  · rintro ⟨base,bs,rs,ds,small⟩ x
+    refine ⟨small x,fun hx => ?_⟩
+    rcases hx with rfl | hx | ⟨r,hr,xr⟩ | ⟨r,hr,p,pr,xp⟩ | hx
+    · exact base
+    · balance [bs]
+    · exact (rs r hr).1 x xr
+    · exact (rs r hr).2 p pr x xp
+    · balance [ds]
+  · intro h
+    exact ⟨(h _).mpr (Or.inl rfl),fun x hx => (h x).mpr (Or.inr (Or.inl hx)),
+      fun r hr => ⟨fun x xr => (h x).mpr (Or.inr (Or.inr (Or.inl ⟨r,hr,xr⟩))),
+        fun p pr x xp => (h x).mpr (Or.inr (Or.inr (Or.inr (Or.inl ⟨r,hr,p,pr,xp⟩))))⟩,
+      fun x hx => (h x).mpr (Or.inr (Or.inr (Or.inr (Or.inr hx)))),fun x hx => (h x).mp hx⟩
+
+/-- 有限层检查准确等价于原最小传递闭包，背景仅需 KP。 -/
+theoremₛ rf_seed0_iff_l (hKP) {D B S} (trans reals ne) : Rf_seed0_d D B S ↔ Tc_d B S := by
+  obtain_dep ⟨U,V,T,un,un',seed⟩ := rf_seed_exists_l hKP D B
+  have tc := rf_seed_l trans reals ne un un' seed
+  have two x : M.mem x V ↔ ∃ r, M.mem r B ∧ ∃ p, M.mem p r ∧ M.mem x p := by
+    rw [un' x]
+    exact ⟨fun ⟨p,hp,xp⟩ => ((un p).mp hp).elim fun r hr => ⟨r,hr.1,p,hr.2,xp⟩,
+      fun ⟨r,hr,p,pr,xp⟩ => ⟨p,(un p).mpr ⟨r,hr,pr⟩,xp⟩⟩
+  have shape : Rf_seed0_d D B T := fun x => by rw [seed x,un x,two x]
+  constructor
+  · intro h
+    have eq := hKP.1.eq_of_same_members S T (fun x => (h x).trans (shape x).symm)
+    exact eq.symm ▸ tc
+  · intro h
+    exact (tc_unique_l hKP.1 h tc).symm ▸ shape
+
+end YesMetaZFC.SetTheory.InnerModel.Relative
+
+/-! ## 共同相对层中的原 Σ₁(ℝ) 真值运输
+
+实际共同层将派生模型的每个对象放入测试模型的 L(ℝ)。由背景像直接定义
+包含映射，不选择模型或对象；传递性使此映射覆盖每个像集合的全部成员。
+因此原 8.3 的见证结构及其任意公式真值一并运输。
+-/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project Internal
+universe u v
+variable {M : Structure.{u}} {D : Structure.{v}} {𝒞 : OrderedPairConvention}
+  (I : 𝒞.Interpretation M) {c P R : M.Domain} (model : Smem_d I c P R)
+  (native : (smdl_structure_l I (R := R) model.1.2.1).Models ZF)
+
+noncomputable def La_transport_d (hD : D.Models KPi) (S Z : D.Domain)
+    (B : (smdl_structure_l I (R := R) model.1.2.1).Domain) (e : D.Domain → M.Domain) : Prop :=
+  ∃ b : (la_model_l S hD).Domain, b.val = Z ∧
+  ∃ j : (la_model_l S hD).Domain → (lr_model_l native).Domain,
+    (j b).val = B ∧ (∀ a, (j a).val.val = e a.val) ∧ Function.Injective j ∧
+    (∀ a y, (lr_model_l native).mem y (j a) ↔
+      ∃ b, (la_model_l S hD).mem b a ∧ j b = y) ∧
+    ∀ {n} (φ : Formula 1 n), φ.FreeClosed →
+      ∀ x : Fin n → (la_model_l S hD).Domain,
+        Sr_truth_d b φ x → Sr_truth_d (j b) φ (fun i => j (x i))
+
+theoremₛ la_common_transport_l (trans : M.TransitiveSet P) (hD : D.Models KPi)
+    {S Z} (s : D.TransitiveSet S) (z : La_d S Z)
+    {ω B T}
+    (seed : Lr_seed_d native ω B T)
+    (e : D.Domain → M.Domain) (ei : Function.Injective e)
+    (ef : ∀ a y, M.mem y (e a) ↔ ∃ b, D.mem b a ∧ e b = y)
+    (real : e Z = B.val)
+    (layers : ∀ ξ, D.IsOrdinal ξ →
+      ∃ α : (smdl_structure_l I (R := R) model.1.2.1).Domain,
+      ∃ W : D.Domain, ∃ W₀ : (smdl_structure_l I (R := R) model.1.2.1).Domain,
+        Ja_d S ξ W ∧ Ja_d T α W₀ ∧ e W = W₀.val) :
+    La_transport_d I model native hD S Z B e := by
+  let N := smdl_structure_l I (R := R) model.1.2.1
+  let K := la_model_l S hD
+  let L := lr_model_l native
+  have nf := smem_full_l I model trans
+  -- 对象所在的实际层决定其背景像属于 L(ℝ)，不要求层间初等。
+  have image (a : K.Domain) : ∃ b : N.Domain, Lr_d native b ∧ b.val = e a.val := by
+    obtain_dep ⟨ξ,U,hu,ha⟩ := a.property
+    obtain_dep ⟨α,W,W₀,hw,hw₀,eq⟩ := layers ξ hu.1
+    have same : U = W := ja_value_unique_l S hD hu.2 hw.2
+    have out : M.mem (e a.val) W₀.val := eq ▸ (ef W (e a.val)).mpr ⟨a.val,same ▸ ha,rfl⟩
+    obtain_dep ⟨b,hb,eb⟩ := (nf W₀ (e a.val)).mp out
+    exact ⟨b,(lr_iff_l native seed b).mpr ⟨α,W₀,hw₀,hb⟩,eb⟩
+  have inside (a : K.Domain) : M.mem (e a.val) P :=
+    (image a).elim fun b hb => hb.2 ▸ b.property
+  have belongs (a : K.Domain) : Lr_d native (⟨e a.val,inside a⟩ : N.Domain) := by
+    obtain_dep ⟨b,hb,eq⟩ := image a
+    exact (show b = ⟨e a.val,inside a⟩ from Subtype.ext eq) ▸ hb
+  let j : K.Domain → L.Domain := fun a => ⟨⟨e a.val,inside a⟩,belongs a⟩
+  have ji : Function.Injective j := fun a b eq =>
+    Subtype.ext (ei (congrArg (fun z : L.Domain => z.val.val) eq))
+  have jf (a : K.Domain) (y : L.Domain) : L.mem y (j a) ↔ ∃ b, K.mem b a ∧ j b = y := by
+    constructor
+    · intro hy
+      have hy' : M.mem y.val.val (e a.val) := (smem_member_l I model.1 model.2 y.val (j a).val).mp hy
+      obtain_dep ⟨b,hb,eq⟩ := (ef a.val y.val.val).mp hy'
+      exact ⟨⟨b,la_transitive_l S hD s a.property hb⟩,hb,Subtype.ext (Subtype.ext eq)⟩
+    · rintro ⟨b,hb,rfl⟩
+      exact (smem_member_l I model.1 model.2 (j b).val (j a).val).mpr
+        ((ef a.val (e b.val)).mpr ⟨b.val,hb,rfl⟩)
+  exact_pack ⟨⟨Z,z⟩,rfl,j,Subtype.ext real,fun _ => rfl,ji,jf,
+    fun _ hc _ truth => truth.image_l j ji jf hc⟩
+
+end YesMetaZFC.SetTheory.InnerModel.Relative
+
+/-! ## 派生模型的原 Σ₁(ℝ) 断言及共同层出口
+
+原一阶公式量化真实传递种子及层中见证集合。满足关系逐项对应
+L(ℝ*) 成员结构中的原 8.3 断言，因此同一公式可以进入力迫和初等运输。
+-/
+namespace YesMetaZFC.SetTheory.InnerModel.Relative
+open Definitional.Project Internal
+universe u v
+variable {M : Structure.{u}}
+
+noncomputable def Dr_truth_d {n} (B : M.Domain) (φ : Formula 1 n) (x : Fin n → M.Domain) : Prop :=
+  (∀ i, M.mem (x i) B) ∧ ∃ S, Tc_d B S ∧ ∃ Q, La_d S Q ∧ M.MemberSubset B Q ∧ St_d Q φ x
+
+variable (hKP : M.Models KP) {n : Nat} (φ : Formula 1 n) (hc : φ.FreeClosed) in
+set_predicate Dr_truth_fields_d / dr_m (B x:n) in M using hKP, φ, hc satisfies dr_read_l :=
+  ⟪st_params_sat_l(B, x) ∧ ∃ S, tc_sat_l(B, S) ∧ ∃ Q, la_sat_l(S, Q) ∧ B ⊆ Q ∧ st_sat_l(Q, x)⟫
+
+@[simp] theoremₛ dr_closed_l {n d} (φ : Formula 1 n) (hc : φ.FreeClosed)
+    (B : Term d) (x : Fin n → Term d) (hb : B.freeSupport = []) (hx : ∀ i, (x i).freeSupport = []) :
+    (dr_m φ B x).FreeClosed := by balance [dr_m_freeClosed]
+
+theoremₛ dr_sat_l (hM : M.Models KP) .. (φ hc)
+    (ρ : Env M d) (B x) :
+    Formula.satisfies ρ (dr_m φ B x) ↔ Dr_truth_d (B.eval ρ) φ (fun i => (x i).eval ρ) := by
+  balance [dr_read_l]
+
+/-- 固定实际种子后，原公式与真实派生模型中的见证断言精确对应。 -/
+theoremₛ dr_model_l (hM : M.Models KPi) {B S} (tc : Tc_d B S)
+    {n} (φ hc) (x : Fin n → M.Domain) :
+    Dr_truth_d B φ x ↔
+      ∃ b : (la_model_l S hM).Domain, b.val = B ∧
+      ∃ y : Fin n → (la_model_l S hM).Domain, (∀ i, (y i).val = x i) ∧ Sr_truth_d b φ y := by
+  let D := la_model_l S hM
+  have ei : Function.Injective (Subtype.val : D.Domain → M.Domain) := fun _ _ eq => Subtype.ext eq
+  have ef (a : D.Domain) (z : M.Domain) : M.mem z a.val ↔ ∃ b : D.Domain, D.mem b a ∧ b.val = z :=
+    ⟨fun h => ⟨⟨z,la_transitive_l S hM tc.1 a.property h⟩,h,rfl⟩,fun ⟨_,h,eq⟩ => eq ▸ h⟩
+  have inB : La_d S B := la_transitive_l S hM tc.1 (la_seed_l S hM) tc.2.1
+  constructor
+  · rintro ⟨real,T,tc',Q,hq,sub,sat⟩
+    have eq : T = S := tc_unique_l (KPi.models_iff_l.mp hM).1.1 tc' tc
+    subst T
+    let b : D.Domain := ⟨B,inB⟩
+    let q : D.Domain := ⟨Q,hq⟩
+    let y : Fin n → D.Domain := fun i => ⟨x i,la_transitive_l S hM tc.1 inB (real i)⟩
+    exact_pack ⟨b,rfl,y,fun _ => rfl,real,q,(fun a ha => sub a.val ha),
+      by balance [Iff.mpr _ sat, st_image_l, Subtype.val]⟩
+  · rintro ⟨b,eq,y,images,truth⟩
+    obtain_dep ⟨reals,q,sub,sat⟩ := truth
+    refine_pack ⟨fun i => ?_,S,tc,q.val,q.property,?_,?_⟩
+    · have hi : M.mem (y i).val b.val := reals i
+      simpa only [eq,images] using hi
+    · intro a ha
+      obtain ⟨a₀,ha₀,rfl⟩ := (ef b a).mp (eq.symm ▸ ha)
+      exact sub a₀ ha₀
+    · have moved := (st_image_l (M := D) (N := M) Subtype.val ei ef q φ hc y).mp sat
+      simpa only [images] using moved
+
+variable {D : Structure.{v}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+  {c P R : M.Domain} (model : Smem_d I c P R)
+  (native : (smdl_structure_l I (R := R) model.1.2.1).Models ZF)
+
+theoremₛ La_transport_d.truth_l {hD : D.Models KPi} {S Z : D.Domain}
+    {B : (smdl_structure_l I (R := R) model.1.2.1).Domain} {e : D.Domain → M.Domain}
+    (transport : La_transport_d I model native hD S Z B e) (tc : Tc_d Z S)
+    {n} {φ : Formula 1 n} (hc) {x : Fin n → D.Domain}
+    (truth : Dr_truth_d Z φ x) :
+    ∃ b : (lr_model_l native).Domain, b.val = B ∧
+    ∃ y : Fin n → (lr_model_l native).Domain,
+      (∀ i, (y i).val.val = e (x i)) ∧ Sr_truth_d b φ y := by
+  obtain_dep ⟨b,bZ,j,jB,values,_,_,move⟩ := transport
+  obtain_dep ⟨b',bZ',y,images,old⟩ := (dr_model_l hD tc φ hc x).mp truth
+  have eq : b' = b := Subtype.ext (bZ'.trans bZ.symm)
+  subst b'
+  exact ⟨j b,jB,(fun i => j (y i)),fun i => (values (y i)).trans (congrArg e (images i)),move φ hc y old⟩
+
+end YesMetaZFC.SetTheory.InnerModel.Relative

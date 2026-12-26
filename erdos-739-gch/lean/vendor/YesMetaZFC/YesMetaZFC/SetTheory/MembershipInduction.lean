@@ -1,0 +1,107 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.SetTheory.Ord.Natural
+public import YesMetaZFC.Tactic.Witness.Standard
+
+@[expose] public section
+
+/-! # 模型内部的成员归纳
+
+沿模型自己的 ω 递归取并，得到包含给定对象的传递集。对实际公式分离反例，
+再使用基础公理；全过程不要求模型的成员关系在宿主中良基。
+-/
+
+namespace YesMetaZFC.SetTheory
+open Definitional.Project
+universe u
+variable (M : Structure.{u})
+
+/-- 只对对象语言的实际公式授予归纳，不包含任意外部谓词。 -/
+noncomputable def Mem_ind_d : Prop := ∀ {n} (φ : UnarySchema n) (ρ : Env M n),
+  (∀ x, (∀ y, M.mem y x → φ.denote ρ y) → φ.denote ρ x) → ∀ x, φ.denote ρ x
+
+section
+variable {C : OrderedPairConvention} (I : C.Interpretation M)
+
+set_predicate Hull_step_d / hull_step_m[C] (x F v) in M using I :=
+  ⟪∀ z, z ∈ v ↔
+    Formula.satisfies_extensionalEq_iff_eq(z, x) ∨ ∃ i t y, Formula.satisfies_orderedPairMem_iff(i, t, F) ∧
+    y ∈ t ∧ z ∈ y⟫
+
+end
+
+/-- 传递包络由内部递归序列实际构造，允许模型内部有非标准自然数。 -/
+theoremₛ ZF.mem_hull_l (hZF : M.Models ZF) {C : OrderedPairConvention}
+    (I : C.Interpretation M) (x : M.Domain) :
+    ∃ S, M.mem x S ∧ M.TransitiveSet S := by
+  let ρ : Env M 1 := ⟨fun _ => x, fun _ => x⟩
+  let φ : BinarySchema 1 := { code := closedₛ hull_step_m C (.bound 2) (.bound 1) (.bound 0) }
+  have hφ F v : φ.denote ρ F v ↔ Hull_step_d M I x F v :=
+    readₛ hull_step_sat_l M I hZF.1 ((ρ.push F).push v) (.bound 2) (.bound 1) (.bound 0)
+  have ho : M.IsClassFunctionOnTransfiniteSequences I (φ.denote ρ) := by
+    rintro F ⟨a, ha⟩
+    obtainₛ R, hR := ⟪ranₛ(F)⟫ via ha.2
+    obtainₛ S, hS := ⟪⋃R⟫
+    obtainₛ T, hT := ⟪⋃S⟫
+    obtainₛ v, hv := ⟪T ∪ {x}⟫
+    have h : Hull_step_d M I x F v := by
+      intro z
+      rw [hv z]
+      constructor
+      · rintro (hz | hz)
+        · obtain_dep ⟨y, hy, hz⟩ := (hT z).mp hz
+          obtain_dep ⟨t, ht, hy⟩ := (hS y).mp hy
+          obtain ⟨i, hi⟩ := (hR t).mp ht
+          exact Or.inr ⟨i, t, y, hi, hy, hz⟩
+        · exact Or.inl hz
+      · rintro (hz | ⟨i, t, y, hi, hy, hz⟩)
+        · exact Or.inr hz
+        · exact Or.inl ((hT z).mpr ⟨y, (hS y).mpr ⟨t, (hR t).mpr ⟨i, hi⟩, hy⟩, hz⟩)
+    exact ⟨v, (hφ F v).mpr h, fun w hw =>
+      hZF.1.eq_of_same_members w v (fun z => ((hφ F w).mp hw z).trans (h z).symm)⟩
+  obtainₛ ω, hω := ⟪ωₛ[M]⟫
+  obtain ⟨F, hF⟩ := ZF.recursiveSequence_exists hZF I ρ φ ho (hω.isOrdinal (ZF.modelsKP hZF))
+  obtainₛ R, hR := ⟪ranₛ(F)⟫ via hF.1.2
+  obtainₛ S, hS := ⟪⋃R⟫
+  have hs z : M.mem z S ↔ ∃ i t, M.PairMember I i t F ∧ M.mem z t := by
+    constructor
+    · intro hz
+      obtain_dep ⟨t, ht, hz⟩ := (hS z).mp hz
+      balance via [(hR t).mp ht]
+    · rintro ⟨i, t, hi, hz⟩
+      exact (hS z).mpr ⟨t, (hR t).mpr ⟨i, hi⟩, hz⟩
+  refine ⟨S, ?_, ?_⟩
+  · obtain_dep ⟨i, _, hi⟩ := hω.1.1
+    obtain ⟨t, ht⟩ := (hF.1.2.2 i).mp hi
+    obtain_dep ⟨P, _, hp⟩ := hF.2 i hi t ht
+    exact (hs x).mpr ⟨i, t, ht, ((hφ P t).mp hp x).mpr (Or.inl rfl)⟩
+  · intro z hz y hy
+    obtain_dep ⟨i, t, hi, hz⟩ := (hs z).mp hz
+    have hiω := (hF.1.2.2 i).mpr ⟨t, hi⟩
+    obtain_dep ⟨j, hj, hjω⟩ := hω.1.2 i hiω
+    obtain ⟨v, hv⟩ := (hF.1.2.2 j).mp hjω
+    obtain_dep ⟨P, hp, hstep⟩ := hF.2 j hjω v hv
+    exact (hs y).mpr ⟨j, v, hv, ((hφ P v).mp hstep y).mpr
+      (Or.inr ⟨i, t, z, (hp.2 i t).mpr ⟨hj.predecessor_mem, hi⟩, hz, hy⟩)⟩
+
+/-- 原 ZF 模型自动满足实际公式的成员归纳模式。 -/
+theoremₛ ZF.mem_ind_l (hZF) ..
+    (I) : Mem_ind_d M := by
+  intro n φ ρ h x
+  classical
+  obtain_dep ⟨S, hx, hS⟩ := ZF.mem_hull_l M hZF I x
+  obtain ⟨T, hT⟩ := ZF.separation_exists_d hZF φ.neg ρ S
+  have ht y : M.mem y T ↔ M.mem y S ∧ ¬ φ.denote ρ y := by
+    simpa only [UnarySchema.neg, Formula.satisfies_neg_iff, schema_eval] using hT y
+  apply Classical.byContradiction
+  intro hn
+  obtain_dep ⟨y, hy, hm⟩ := KP.mem_minimal_exists_d (ZF.modelsKP hZF) ⟨x, (ht x).mpr ⟨hx, hn⟩⟩
+  apply ((ht y).mp hy).2
+  apply h y
+  intro z hz
+  apply Classical.byContradiction
+  intro hnz
+  exact hm z ((ht z).mpr ⟨hS y ((ht y).mp hy).1 z hz, hnz⟩) hz
+
+end YesMetaZFC.SetTheory

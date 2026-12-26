@@ -1,0 +1,218 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.SetTheory.InnerModel.Rudimentary.Construction
+public import YesMetaZFC.Tactic.DSL.SetTheory.Predicate
+
+@[expose] public section
+
+/-! # Jensen 运算图的有界表示
+
+集合像按两个方向刻画：每个成员有输入见证，每组合法输入有输出成员。
+反向要求实际输出存在，不能只把无界成员等式的量词限制到任意容器。
+-/
+
+namespace YesMetaZFC.SetTheory.InnerModel
+open Definitional.Project
+universe u
+variable {M : Structure.{u}}
+
+inductive Ri_sym where
+  | prod | mid | last | range | mem | fibers
+
+noncomputable def ri_left_l {α : Type u} : Ri_sym → α → α → α
+  | .prod, x, _ | .range, x, _ | .mem, x, _ => x
+  | .mid, _, y | .last, _, y | .fibers, _, y => y
+
+noncomputable def ri_right_l {α : Type u} : Ri_sym → α → α → α
+  | .prod, _, y | .fibers, _, y => y
+  | .mid, x, _ | .last, x, _ | .range, x, _ | .mem, x, _ => x
+
+noncomputable def Ri_valid_d (p : M.Domain) : Prop := ∃ a b, KPair_d M p a b
+
+set_predicate Ri_valid_bounds_d / ri_valid_m (p) in M satisfies ri_valid_read_l :=
+  ⟪∃ s ∈ p, ∃ a ∈ s, ∃ t ∈ p, ∃ b ∈ t, kpair0_sat_l(p, a, b)⟫
+
+theoremₛ ri_valid_delta_l {n} (p : Term n) : (ri_valid_m p).IsDelta0 :=
+  .existsMem _ (.existsMem _ (.existsMem _ (.existsMem _ (kpair0_delta_l ..))))
+
+theoremₛ ri_valid_sat_l (hE : Extensional M) .. (ρ : Env M n) (p) :
+    Formula.satisfies ρ (ri_valid_m p) ↔ Ri_valid_d (p.eval ρ) := by
+  rw [ri_valid_read_l hE, Ri_valid_bounds_d, Ri_valid_d]
+  constructor
+  · rintro ⟨_, _, a, _, _, _, b, _, h⟩; exact ⟨a, b, h⟩
+  · rintro ⟨a, b, h⟩
+    obtain_dep ⟨s, hs, ha⟩ := (kpair_union_l M h a).mpr (Or.inl rfl)
+    balance via [(kpair_union_l M h b).mpr (Or.inr rfl)]
+
+variable (hE : Extensional M) (k : Ri_sym) in
+set_predicate Ri_guard_d / ri_guard_m (a b) in M using hE :=
+  ⟪if (Ri_sym.rec (motive := fun _ => Bool) false true true true false false k) then ri_valid_sat_l(a)
+    else (if (Ri_sym.rec (motive := fun _ => Bool) false false false false true false k) then a ∈ b else ⊤)⟫
+
+@[simp] theoremₛ ri_guard_closed_l {n} (k : Ri_sym) (a b : Term n)
+    (ha : a.freeSupport = []) (hb : b.freeSupport = []) : (ri_guard_m k a b).FreeClosed := by
+  cases k <;> simp -implicitDefEqProofs [ri_guard_m, Definitional.Formula.FreeClosed, ha, hb]
+
+theoremₛ ri_guard_delta_l .. (k a b) : (ri_guard_m k a b).IsDelta0 := by
+  cases k <;> first | exact ri_valid_delta_l _ | exact .mem _ _ | exact .truth
+
+noncomputable def Ri_value_d : Ri_sym → M.Domain → M.Domain → M.Domain → M.Domain → Prop
+  | .prod, _, a, b, w => KPair_d M w a b
+  | .mid, _, a, b, w => ∃ p q, KPair_d M a p q ∧ Rd_triple_d w p b q
+  | .last, _, a, b, w => ∃ p q, KPair_d M a p q ∧ Rd_triple_d w p q b
+  | .range, _, a, _, w => ∃ p, KPair_d M a p w
+  | .mem, _, a, b, w => M.mem a b ∧ KPair_d M w a b
+  | .fibers, x, a, _, w => Rd_fiber_d x a w
+
+set_predicate Ri_mid_bounds_d / ri_mid_value_m (a b w) in M :=
+  ⟪∃ s ∈ a, ∃ p ∈ s, ∃ t ∈ a, ∃ q ∈ t, kpair0_sat_l(a, p, q) ∧ rd_triple0_sat_l(w, p, b, q)⟫
+
+set_predicate Ri_last_bounds_d / ri_last_value_m (a b w) in M :=
+  ⟪∃ s ∈ a, ∃ p ∈ s, ∃ t ∈ a, ∃ q ∈ t, kpair0_sat_l(a, p, q) ∧ rd_triple0_sat_l(w, p, q, b)⟫
+
+set_predicate Ri_range_bounds_d / ri_range_value_m (a w) in M :=
+  ⟪∃ s ∈ a, ∃ p ∈ s, kpair0_sat_l(a, p, w)⟫
+
+set_predicate Ri_mem_value_d / ri_mem_value_m (a b w) in M :=
+  ⟪a ∈ b ∧ kpair0_sat_l(w, a, b)⟫
+
+noncomputable def ri_value_m {n} : Ri_sym → Term n → Term n → Term n → Term n → Formula 1 n
+  | .prod, _, a, b, w => kpair0_m w a b
+  | .mid, _, a, b, w => ri_mid_value_m a b w
+  | .last, _, a, b, w => ri_last_value_m a b w
+  | .range, _, a, _, w => ri_range_value_m a w
+  | .mem, _, a, b, w => ri_mem_value_m a b w
+  | .fibers, x, a, _, w => rd_fiber0_m x a w
+
+@[simp] theoremₛ ri_value_closed_l .. (k) (x a b w : Term n)
+    (hx : x.freeSupport = []) (ha hb) (hw : w.freeSupport = []) :
+    (ri_value_m k x a b w).FreeClosed := by
+  cases k <;> simp -implicitDefEqProofs [ri_value_m, hx, ha, hb, hw]
+
+theoremₛ ri_value_delta_l .. (k x a b w) : (ri_value_m k x a b w).IsDelta0 := by
+  cases k
+  · exact kpair0_delta_l ..
+  · exact .existsMem _ (.existsMem _ (.existsMem _ (.existsMem _ (.conj (kpair0_delta_l ..) (rd_triple0_delta_l ..)))))
+  · exact .existsMem _ (.existsMem _ (.existsMem _ (.existsMem _ (.conj (kpair0_delta_l ..) (rd_triple0_delta_l ..)))))
+  · exact .existsMem _ (.existsMem _ (kpair0_delta_l ..))
+  · exact .conj (.mem _ _) (kpair0_delta_l ..)
+  · exact rd_fiber0_delta_l ..
+
+theoremₛ ri_value_sat_l (hE) .. (ρ k x a b w) :
+    Formula.satisfies ρ (ri_value_m k x a b w) ↔ Ri_value_d k (x.eval ρ) (a.eval ρ) (b.eval ρ) (w.eval ρ) := by
+  cases k <;> simp only [ri_value_m, Ri_value_d, kpair0_sat_l hE, rd_fiber0_sat_l hE,
+    ri_mid_value_sat_l hE, ri_last_value_sat_l hE, ri_range_value_sat_l hE, ri_mem_value_sat_l hE,
+    Ri_mid_bounds_d, Ri_last_bounds_d, Ri_range_bounds_d, Ri_mem_value_d]
+  · constructor
+    · rintro ⟨_, _, p, _, _, _, q, _, h, g⟩; exact ⟨p, q, h, g⟩
+    · rintro ⟨p, q, h, g⟩
+      obtain_dep ⟨s, hs, hp⟩ := (kpair_union_l M h p).mpr (Or.inl rfl)
+      balance via [(kpair_union_l M h q).mpr (Or.inr rfl)]
+  · constructor
+    · rintro ⟨_, _, p, _, _, _, q, _, h, g⟩; exact ⟨p, q, h, g⟩
+    · rintro ⟨p, q, h, g⟩
+      obtain_dep ⟨s, hs, hp⟩ := (kpair_union_l M h p).mpr (Or.inl rfl)
+      balance via [(kpair_union_l M h q).mpr (Or.inr rfl)]
+  · constructor
+    · rintro ⟨_, _, p, _, h⟩; exact ⟨p, h⟩
+    · rintro ⟨p, h⟩
+      balance via [(kpair_union_l M h p).mpr (Or.inl rfl)]
+
+theoremₛ ri_total_l (hKP : M.Models KP) (k) (x a b : M.Domain)
+    (h : Ri_guard_d k a b) : ∃ w, Ri_value_d k x a b w := by
+  let I := kpair_interpretation_l M hKP.1 (KP.exists_pair hKP)
+  have triple (p q r : M.Domain) : ∃ w, Rd_triple_d w p q r := by
+    obtain_dep ⟨s, hs⟩ := I.total q r
+    balance via [I.total p s]
+  cases k with
+  | prod => exact I.total a b
+  | mid => obtain_dep ⟨p, q, hp⟩ := h; exact (triple p b q).imp (fun w hw => ⟨p, q, hp, hw⟩)
+  | last => obtain_dep ⟨p, q, hp⟩ := h; exact (triple p q b).imp (fun w hw => ⟨p, q, hp, hw⟩)
+  | range => obtain_dep ⟨p, q, hp⟩ := h; exact ⟨q, p, hp⟩
+  | mem => exact (I.total a b).imp (fun _ hw => ⟨h, hw⟩)
+  | fibers => balance [rd_fiber_exists_l]
+
+theoremₛ ri_unique_l (hE) {k : Ri_sym} {x a b v w : M.Domain}
+    (h : Ri_value_d k x a b v) (g : Ri_value_d k x a b w) : v = w := by
+  have triple {v w a b c : M.Domain} (h : Rd_triple_d v a b c) (g : Rd_triple_d w a b c) : v = w := by
+    obtain_dep ⟨p, hp, hv⟩ := h
+    obtain_dep ⟨q, hq, hw⟩ := g
+    have he := kpair_unique_l M hE hp hq
+    subst q
+    balance [kpair_unique_l]
+  cases k with
+  | prod => exact kpair_unique_l M hE h g
+  | mid | last =>
+    obtain_dep ⟨p, q, hp, hv⟩ := h
+    obtain_dep ⟨r, s, hr, hw⟩ := g
+    obtain ⟨rfl, rfl⟩ := kpair_injective_l M hp hr
+    balance [triple]
+  | range => obtain_dep ⟨p, hp⟩ := h; obtain_dep ⟨q, hq⟩ := g; exact (kpair_injective_l M hp hq).2
+  | mem => exact kpair_unique_l M hE h.2 g.2
+  | fibers => exact hE.eq_of_same_members v w (fun t => (h t).trans (g t).symm)
+
+theoremₛ ri_guard_of_value_l {k : Ri_sym} {x a b w : M.Domain} (h : Ri_value_d k x a b w) :
+    Ri_guard_d k a b := by
+  cases k with
+  | prod | fibers => trivial
+  | mid | last => exact h.elim fun p hp => hp.elim fun q hq => ⟨p, q, hq.1⟩
+  | range => exact h.elim fun p hp => ⟨p, w, hp⟩
+  | mem => exact h.1
+
+noncomputable def Ri_image_d (k : Ri_sym) (x y W : M.Domain) : Prop := ∀ t, M.mem t W ↔
+  ∃ a, M.mem a (ri_left_l k x y) ∧ ∃ b, M.mem b (ri_right_l k x y) ∧ Ri_value_d k x a b t
+
+variable (hE : Extensional M) (k : Ri_sym) in
+set_predicate Ri_image_bounds_d / ri_image_m (x y W) in M using hE satisfies ri_image_read_l :=
+  ⟪(∀ t ∈ W, ∃ a ∈ (if (ri_left_l k true false) then x else y),
+    ∃ b ∈ (if (ri_right_l k true false) then x else y), ri_value_sat_l[k] (x, a, b, t)) ∧
+    (∀ a ∈ (if (ri_left_l k true false) then x else y), ∀ b ∈ (if (ri_right_l k true false) then x else y),
+      ri_guard_sat_l[k] (a, b) → ∃ t ∈ W, ri_value_sat_l[k] (x, a, b, t))⟫
+
+@[simp] theoremₛ ri_image_closed_l .. (k) (x y W : Term n)
+    (hx) (hy : y.freeSupport = []) (hW : W.freeSupport = []) :
+    (ri_image_m k x y W).FreeClosed := by balance [ri_image_m_freeClosed]
+
+theoremₛ ri_image_delta_l {n} (k x y W) : (ri_image_m k x y W).IsDelta0 :=
+  .conj (.forallMem _ (.existsMem _ (.existsMem _ (ri_value_delta_l ..))))
+    (.forallMem _ (.forallMem _ (.imp (ri_guard_delta_l ..) (.existsMem _ (ri_value_delta_l ..)))))
+
+theoremₛ ri_image_sat_l (hKP) {n} (ρ k x y W) :
+    Formula.satisfies ρ (ri_image_m k x y W) ↔ Ri_image_d k (x.eval ρ) (y.eval ρ) (W.eval ρ) := by
+  have hl : (if ri_left_l k true false then x.eval ρ else y.eval ρ) =
+      ri_left_l k (x.eval ρ) (y.eval ρ) := by cases k <;> rfl
+  have hr : (if ri_right_l k true false then x.eval ρ else y.eval ρ) =
+      ri_right_l k (x.eval ρ) (y.eval ρ) := by cases k <;> rfl
+  simp only [ri_image_read_l hKP.1 k, Ri_image_bounds_d, hl, hr]
+  constructor
+  · rintro ⟨h, g⟩ t
+    refine ⟨h t, fun ⟨a, ha, b, hb, ht⟩ => ?_⟩
+    obtain_dep ⟨s, hs, hv⟩ := g a ha b hb (ri_guard_of_value_l ht)
+    exact (ri_unique_l hKP.1 hv ht) ▸ hs
+  · intro h
+    exact ⟨fun t => (h t).mp, fun a ha b hb hg =>
+      (ri_total_l hKP k (x.eval ρ) a b hg).elim fun t ht => ⟨t, (h t).mpr ⟨a, ha, b, hb, ht⟩, ht⟩⟩
+
+noncomputable def ri_symbol_l : Ri_sym → Rd_sym
+  | .prod => .prod | .mid => .mid | .last => .last | .range => .range | .mem => .mem | .fibers => .fibers
+
+theoremₛ ri_image_value_l (k) (x y z W : M.Domain) :
+    Ri_image_d k x y W ↔ Rd_fun_d (ri_symbol_l k) x y z W := by
+  apply forall_congr'
+  intro t
+  apply iff_congr Iff.rfl
+  cases k
+  · exact ⟨fun ⟨a, ha, b, hb, ht⟩ => ⟨a, b, ha, hb, ht⟩,
+      fun ⟨a, b, ha, hb, ht⟩ => ⟨a, ha, b, hb, ht⟩⟩
+  · exact ⟨fun ⟨p, hp, b, hb, a, c, hq, ht⟩ => ⟨a, b, c, hb, ⟨p, hq, hp⟩, ht⟩,
+      fun ⟨a, b, c, hb, ⟨p, hq, hp⟩, ht⟩ => ⟨p, hp, b, hb, a, c, hq, ht⟩⟩
+  · exact ⟨fun ⟨p, hp, c, hc, a, b, hq, ht⟩ => ⟨a, b, c, hc, ⟨p, hq, hp⟩, ht⟩,
+      fun ⟨a, b, c, hc, ⟨p, hq, hp⟩, ht⟩ => ⟨p, hp, c, hc, a, b, hq, ht⟩⟩
+  · exact ⟨fun ⟨p, hp, _, _, a, hq⟩ => ⟨a, p, hq, hp⟩,
+      fun ⟨a, p, hq, hp⟩ => ⟨p, hp, p, hp, a, hq⟩⟩
+  · exact ⟨fun ⟨a, ha, b, hb, h, ht⟩ => ⟨a, b, ha, hb, h, ht⟩,
+      fun ⟨a, b, ha, hb, h, ht⟩ => ⟨a, ha, b, hb, h, ht⟩⟩
+  · exact ⟨fun ⟨a, ha, _, _, ht⟩ => ⟨a, ha, ht⟩, fun ⟨a, ha, ht⟩ => ⟨a, ha, a, ha, ht⟩⟩
+
+end YesMetaZFC.SetTheory.InnerModel

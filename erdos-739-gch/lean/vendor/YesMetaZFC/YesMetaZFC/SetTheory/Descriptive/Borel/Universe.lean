@@ -1,0 +1,356 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.SetTheory.Descriptive.Borel.Relabel
+public import YesMetaZFC.SetTheory.Collapse.RelationEvaluationExistence
+public import YesMetaZFC.Tactic.DSL.SetTheory.Predicate
+
+@[expose] public section
+
+/-! # 基本柱集的规范单节点码
+
+直接用单元素集合打包，码构造只需 KP；唯一性只需外延性。
+先固定规范码再按内部指标收集，避免为每个基本开集任选一个码。
+-/
+namespace YesMetaZFC.SetTheory.Descriptive
+open Definitional.Project InnerModel
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+set_predicate Bbasic_d / bbasic_m (s c) in M using I :=
+  ⟪∃ x1 x2 x3 x4, Formula.satisfies_isEmpty_iff(x1) ∧ Formula.satisfies_isSingleton_iff(x2, x1) ∧
+    OrderedPairConvention.Interpretation.satisfies_code_iff(x3, x1, s) ∧
+    Formula.satisfies_isSingleton_iff(x4, x3) ∧ Bpack_d(c, x2, x1, x1, x4)⟫
+
+theoremₛ bbasic_exists_l (hKP : M.Models KP) (s : M.Domain) : ∃ c, Bbasic_d I s c := by
+  obtainₛ z, hz := ⟪∅[M]⟫
+  obtainₛ T, hT := ⟪{z}⟫
+  obtain_dep ⟨p, hp⟩ := I.total z s
+  obtainₛ F, hF := ⟪{p}⟫
+  obtain_dep ⟨c, hc⟩ := bpack_exists_l I T z z F
+  balance via []
+
+theoremₛ bbasic_unique_l (hE : Extensional M) {s c d} (h : Bbasic_d I s c) (k : Bbasic_d I s d) : c = d := by
+  obtain_dep ⟨z, T, p, F, hz, hT, hp, hF, hc⟩ := h
+  obtain_dep ⟨z', T', p', F', hz', hT', hp', hF', hd⟩ := k
+  have e := hE.eq_of_same_members z z' (fun x => iff_of_false (hz x) (hz' x))
+  subst z'
+  have e := hT.eq hE hT'
+  subst T'
+  have e := I.unique hp hp'
+  subst p'
+  have e := hF.eq hE hF'
+  subst F'
+  balance [bpack_ext_l]
+
+theoremₛ bbasic_correct_l (hZF : M.Models ZF) {ω A S s c} (hω : M.IsOmega ω)
+    (hA : Fseq_space_d I ω ω A) (hs : M.mem s S) (h) :
+    Bcode_d I ω A S c ∧ ∀ x, Bsat_d I ω A S c x ↔ M.MemberSubset s x := by
+  obtain_dep ⟨z, T, p, F, hz, hT, hp, hF, hc⟩ := h
+  obtain_dep ⟨e, he, heω⟩ := hω.1.1
+  have e := hZF.1.eq_of_same_members e z (fun x => iff_of_false (he x) (hz x))
+  have hzA := (hA z).mpr ⟨z, e ▸ heω, ds_empty_fun_l I hz⟩
+  have noedge a b : ¬ Rd_entry_d a b z := fun ⟨q, _, hq⟩ => hz q hq
+  have edge : Edge_d I ω T z := by
+    refine ⟨fun q hq => (hz q hq).elim, fun a b => iff_of_false (noedge b a) ?_⟩
+    exact fun ⟨_, hb, h⟩ => tree_step_not_empty_l I hz ((hT b).mp hb ▸ h)
+  have label a b : M.PairMember I a b F ↔ a = z ∧ b = s := by
+    constructor
+    · rintro ⟨q, hq, hqF⟩
+      exact I.injective ((hF q).mp hqF ▸ hq) hp
+    · rintro ⟨rfl, rfl⟩
+      exact ⟨p, hp, (hF p).mpr rfl⟩
+  have funF : M.IsSetFunction I F := ⟨fun q hq => ⟨z, s, ((hF q).mp hq).symm ▸ hp⟩,
+    fun a b d hb hd => ((label a b).mp hb).2.trans ((label a d).mp hd).2.symm⟩
+  have hw : Wf_rel_d T z := fun Y _ ⟨a, ha⟩ => ⟨a, ha, fun b _ => noedge b a⟩
+  have ht : Btree_d I ω A S T z z F := by
+    refine_pack ⟨⟨fun a ha => (hT a).mp ha ▸ hzA, fun a ha t _ hta => ?_⟩,
+      edge, hw, ⟨z, hz, (hT z).mpr rfl⟩, fun a ha => (hz a ha).elim, funF, ?_, fun a ha => (hz a ha).elim⟩
+    · apply (hT t).mpr
+      exact hZF.1.eq_of_same_members t z (fun q => iff_of_false (fun hq => hz q ((hT a).mp ha ▸ hta q hq)) (hz q))
+    · intro a b hab
+      obtain_dep ⟨ea, eb⟩ := (label a b).mp hab
+      subst a b
+      exact ⟨(hT z).mpr rfl, hs, hz z, fun b _ => noedge b z⟩
+  refine ⟨⟨T, z, z, F, hc, ht⟩, fun x => ?_⟩
+  obtain_dep ⟨V, hv, _⟩ := bsem_exists_unique_l I hZF hw z F x
+  exact (bsat_root_l I hZF hc ht hv hz).trans
+    (bsem_leaf_l I hv funF ((hT z).mpr rfl) (hz z) ((label z s).mpr ⟨rfl, rfl⟩))
+
+theoremₛ bcode_basic_l (hZF) .. (hω hA hs) :
+    ∃ c, Bcode_d I ω A S c ∧ ∀ x, Bsat_d I ω A S c x ↔ M.MemberSubset s x := by
+  obtain_dep ⟨c, hc⟩ := bbasic_exists_l I (ZF.modelsKP hZF) s
+  exact ⟨c, by balance [bbasic_correct_l]⟩
+
+end YesMetaZFC.SetTheory.Descriptive
+
+/-! ## 可数并交的规范码算子
+
+规范性是语法码的唯一性，因而递归中逐行构造码族不需要选择公理。
+-/
+namespace YesMetaZFC.SetTheory.Descriptive
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+set_predicate Bsup_d / bsup_m (ω H c) in M using I :=
+  ⟪∃ x1, Formula.satisfies_isEmpty_iff(x1) ∧ Bjoin_d(ω, x1, H, x1, c)⟫
+
+theoremₛ bsup_unique_l (hE : Extensional M) {ω H c d} (h : Bsup_d I ω H c) (k : Bsup_d I ω H d) : c = d := by
+  obtain_dep ⟨z, hz, h⟩ := h
+  obtain_dep ⟨w, hw, k⟩ := k
+  have e := hE.eq_of_same_members w z (fun x => iff_of_false (hw x) (hz x))
+  subst w
+  balance [bjoin_unique_l]
+theoremₛ bsup_exists_l (hZF : M.Models ZF) {ω A S H} (hω : M.IsOmega ω)
+    (hA : Fseq_space_d I ω ω A) (hH : Bfam_d I ω A S H) :
+    ∃ c, Bsup_d I ω H c ∧ Bcode_d I ω A S c ∧ ∀ x,
+      Bsat_d I ω A S c x ↔ ∃ i d, M.PairMember I i d H ∧ Bsat_d I ω A S d x := by
+  obtain_dep ⟨z, hz, hzω⟩ := hω.1.1
+  obtain_dep ⟨c, hc, ht, hv⟩ := bjoin_exists_l I hZF hω hA hz hzω hH (E := z) (fun h => (hz z h).elim)
+  exact ⟨c, ⟨z, hz, hc⟩, ht, fun x => by
+    simpa only [hz z, false_and, not_false_eq_true, true_and, false_or] using hv x⟩
+
+set_predicate Bdual_d / bdual_m (ω H G) in M using I :=
+  ⟪Formula.satisfies_isRelation_iff(G) ∧ (∀ i d, Formula.satisfies_orderedPairMem_iff(i, d, G) ↔ (∃ c,
+    Formula.satisfies_orderedPairMem_iff(i, c, H) ∧ Bneg_d(ω, c, d)))⟫
+
+theoremₛ bdual_unique_l (hE) {ω H G F} (h : Bdual_d I ω H G) (k : Bdual_d I ω H F) : G = F :=
+  h.1.eq_of_pairMember_iff hE k.1 (fun i d => (h.2 i d).trans (k.2 i d).symm)
+
+theoremₛ bdual_exists_l (hZF) .. (hω hA hH) :
+    ∃ G, Bdual_d I ω H G ∧ Bfam_d I ω A S G ∧ ∀ x,
+      (∃ i d, M.PairMember I i d G ∧ Bsat_d I ω A S d x) ↔
+        ¬ ∀ i c, M.PairMember I i c H → Bsat_d I ω A S c x := by
+  classical
+  obtain_dep ⟨D, _, hD⟩ := family_domain_l I hZF (fun i c hc => (hH.2 i c hc).1)
+  obtainₛ C, hC, G, hg, eg := ⟪i ∈ D ↦ d | ∃ c, ⟨i, c⟩[_] ∈ H ∧ Bneg_d(ω, c, d)⟫ using I
+  case total =>
+    exact fun i hi => ((hD i).mp hi).elim fun c hc => (bneg_exists_l I hZF hω hA (hH.2 i c hc).2).imp
+      fun d hd => ⟨c, hc, hd.1⟩
+  case unique =>
+    intro i _ c d hc hd
+    obtain_dep ⟨a, ha, hc⟩ := hc
+    obtain_dep ⟨b, hb, hd⟩ := hd
+    exact bneg_unique_l I hZF.1 hc (hH.1.2 i b a hb ha ▸ hd)
+  have dual : Bdual_d I ω H G := ⟨hg.1.1, fun i d => (eg i d).trans ⟨And.right, fun h => ⟨(hD i).mpr (h.imp fun _ h => h.1), h⟩⟩⟩
+  have value i d (hd : M.PairMember I i d G) : ∃ c, M.PairMember I i c H ∧ Bcode_d I ω A S d ∧
+      ∀ x, Bsat_d I ω A S d x ↔ ¬ Bsat_d I ω A S c x := by
+    obtain_dep ⟨c, hc, hn⟩ := (dual.2 i d).mp hd
+    obtain_dep ⟨e, he, he', hev⟩ := bneg_exists_l I hZF hω hA (hH.2 i c hc).2
+    exact ⟨c, hc, bneg_unique_l I hZF.1 he hn ▸ he', bneg_unique_l I hZF.1 he hn ▸ hev⟩
+  refine ⟨G, dual, ⟨hg.1, fun i d hd => (value i d hd).elim fun c hc => ⟨(hH.2 i c hc.1).1, hc.2.1⟩⟩, fun x => ?_⟩
+  constructor
+  · rintro ⟨i, d, hd, hx⟩ hall
+    obtain_dep ⟨c, hc, _, hv⟩ := value i d hd
+    exact (hv x).mp hx (hall i c hc)
+  · intro hn
+    obtain_dep ⟨i, c, hc, hx⟩ : ∃ i c, M.PairMember I i c H ∧ ¬ Bsat_d I ω A S c x := by
+      exact Classical.byContradiction (fun h => hn (fun i c hc =>
+        Classical.byContradiction (fun hx => h ⟨i, c, hc, hx⟩)))
+    obtain_dep ⟨d, hd, _, hv⟩ := bneg_exists_l I hZF hω hA (hH.2 i c hc).2
+    exact ⟨i, d, (dual.2 i d).mpr ⟨c, hc, hd⟩, (hv x).mpr hx⟩
+
+set_predicate Binf_d / binf_m (ω H c) in M using I :=
+  ⟪∃ G u, Bdual_d(ω, H, G) ∧ Bsup_d(ω, G, u) ∧ Bneg_d(ω, u, c)⟫
+
+theoremₛ binf_unique_l (hE) {ω H c d} (h : Binf_d I ω H c) (k : Binf_d I ω H d) : c = d := by
+  obtain_dep ⟨G, u, hg, hu, hc⟩ := h
+  obtain_dep ⟨F, v, hf, hv, hd⟩ := k
+  have e := bdual_unique_l I hE hf hg
+  subst F
+  exact bneg_unique_l I hE hc (bsup_unique_l I hE hv hu ▸ hd)
+theoremₛ binf_exists_l (hZF) .. (hω hA hH) :
+    ∃ c, Binf_d I ω H c ∧ Bcode_d I ω A S c ∧ ∀ x,
+      Bsat_d I ω A S c x ↔ ∀ i d, M.PairMember I i d H → Bsat_d I ω A S d x := by
+  obtain_dep ⟨G, hg, hf, hv⟩ := bdual_exists_l I hZF hω hA hH
+  obtain_dep ⟨u, hu, hf, uv⟩ := bsup_exists_l I hZF hω hA hf
+  obtain_dep ⟨c, hc, hf, cv⟩ := bneg_exists_l I hZF hω hA hf
+  exact ⟨c, ⟨G, u, hg, hu, hc⟩, hf, fun x => (cv x).trans
+    ((not_congr ((uv x).trans (hv x))).trans Classical.not_not)⟩
+
+/-- 可数交的解释直接由规范交码给出。 -/
+theoremₛ bcode_countable_inter_l (hZF) .. (hω hA hH) :
+    ∃ c, Bcode_d I ω A S c ∧ ∀ x, Bsat_d I ω A S c x ↔
+      ∀ i d, M.PairMember I i d H → Bsat_d I ω A S d x := by
+  balance via [binf_exists_l I hZF hω hA hH]
+
+end YesMetaZFC.SetTheory.Descriptive
+
+/-! ## 开集与闭树体的 Borel 码
+
+固定一个已有的内部前缀编号，把柱集包含于开集的前缀送到其唯一规范基本码，
+形成实际部分可数码族，再调用可数并。整个过程在 ZF 内完成，不需要可数选择。
+-/
+namespace YesMetaZFC.SetTheory.Descriptive
+open Definitional.Project InnerModel
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+set_predicate Bcover_d / bcover_m (B U s) in M :=
+  ⟪∀ x ∈ B, s ⊆ x → x ∈ U⟫
+
+/-- 有内部可数基的前缀空间，其每个内部开集都有 Borel 码。 -/
+theoremₛ bcode_open_l (hZF : M.Models ZF) {ω A S B U} (hω : M.IsOmega ω)
+    (hA : Fseq_space_d I ω ω A) (hs : M.CardinalLessOrEqual I S ω) (ho : Open_d S B U) :
+    ∃ c, Bcode_d I ω A S c ∧ Bden_d I ω A S B c U := by
+  obtain_dep ⟨J, hJ⟩ := hs
+  obtainₛ (via [bbasic_exists_l I (ZF.modelsKP hZF), bbasic_unique_l I hZF.1]) C, hC :=
+    ⟪s ∈ S ↦ c | Bbasic_d(s, c)⟫
+  obtainₛ W, hW := ⟪ω ∪ C⟫
+  obtainₛ H, hH, he := ⟪i, c ∈ W | ∃ s ∈ S, ⟨s, i⟩[_] ∈ J ∧ Bcover_d(B, U, s) ∧ Bbasic_d(s, c)⟫ using I
+  have pair i c : M.PairMember I i c H ↔ ∃ s, M.mem s S ∧ M.PairMember I s i J ∧ Bcover_d B U s ∧ Bbasic_d I s c := by
+    refine (he i c).trans
+      ⟨fun h => h.2.2, fun h => ?_⟩
+    obtain_dep ⟨s, hs, hi, hu, hc⟩ := h
+    exact_pack ⟨(hW i).mpr (Or.inl (hJ.1.output_mem_of_pairMember hi)),
+      (hW c).mpr (Or.inr ((hC c).mpr ⟨s, hs, hc⟩)), s, hs, hi, hu, hc⟩
+  have family : Bfam_d I ω A S H := by
+    refine ⟨⟨hH.1, ?_⟩, ?_⟩
+    · intro i c d hc hd
+      obtain_dep ⟨s, _, hi, _, hc⟩ := (pair i c).mp hc
+      obtain_dep ⟨t, _, hj, _, hd⟩ := (pair i d).mp hd
+      have e := hJ.2 s t i hi hj
+      exact bbasic_unique_l I hZF.1 hc (e.symm ▸ hd)
+    · intro i c hc
+      obtain_dep ⟨s, hs, hi, _, hc⟩ := (pair i c).mp hc
+      exact ⟨hJ.1.output_mem_of_pairMember hi, (bbasic_correct_l I hZF hω hA hs hc).1⟩
+  obtain_dep ⟨c, hc, hv⟩ := bcode_union_l I hZF hω hA family
+  refine ⟨c, hc, fun x => ⟨fun hx => ⟨ho.1 x hx, ?_⟩, ?_⟩⟩
+  · obtain_dep ⟨s, hs, hsx, hu⟩ := ho.2 x hx
+    obtain_dep ⟨d, hd⟩ := bbasic_exists_l I (ZF.modelsKP hZF) s
+    obtain_dep ⟨i, _, hi⟩ := hJ.1.2.2 s hs
+    exact (hv x).mpr ⟨i, d, (pair i d).mpr ⟨s, hs, hi, hu, hd⟩,
+      ((bbasic_correct_l I hZF hω hA hs hd).2 x).mpr hsx⟩
+  · rintro ⟨hxB, hx⟩
+    obtain_dep ⟨i, d, hi, hx⟩ := (hv x).mp hx
+    obtain_dep ⟨s, hs, _, hu, hd⟩ := (pair i d).mp hi
+    balance [hu, (((bbasic_correct_l I hZF hω hA hs hd).2 x).mp hx)]
+
+set_predicate Borel_d / borel_m (ω A S B K) in M using I :=
+  ⟪∃ c, Bcode_d(ω, A, S, c) ∧ Bden_d(ω, A, S, B, c, K)⟫
+
+/-- 取补直接作用于码，返回实际相对补集。 -/
+theoremₛ borel_compl_l (hZF) {ω A S B K} (hω hA) (hK : Borel_d I ω A S B K) :
+    ∃ L, (∀ x, M.mem x L ↔ M.mem x B ∧ ¬ M.mem x K) ∧ Borel_d I ω A S B L := by
+  obtain_dep ⟨c, hc, hK⟩ := hK
+  obtain_dep ⟨d, hd, hv⟩ := bcode_compl_l I hZF hω hA hc
+  obtainₛ L, hL := ⟪z ∈ B | z ∉ K⟫
+  refine ⟨L, hL, d, hd, fun x => (hL x).trans (and_congr_right fun hx => ?_)⟩
+  exact (not_congr ((hK x).trans ⟨And.right, fun h => ⟨hx, h⟩⟩)).trans (hv x).symm
+
+theoremₛ tree_body_borel_l (hZF) {ω A S B T K} (hω hA hs) (hK : Body_d S B T K) :
+    Borel_d I ω A S B K := by
+  classical
+  obtain_dep ⟨U, hU, ho⟩ := tree_body_closed_l (M := M) (ZF.modelsKP hZF) hK
+  obtain_dep ⟨c, hc, hv⟩ := bcode_open_l I hZF hω hA hs ho
+  obtain_dep ⟨d, hd, he⟩ := bcode_compl_l I hZF hω hA hc
+  refine ⟨d, hd, fun x => ⟨?_, ?_⟩⟩
+  · intro hx
+    refine ⟨((hK x).mp hx).1, (he x).mpr (fun hn => ?_)⟩
+    exact ((hU x).mp ((hv x).mpr ⟨((hK x).mp hx).1, hn⟩)).2 hx
+  · rintro ⟨hxB, hx⟩
+    apply Classical.byContradiction
+    intro hn
+    exact (he x).mp hx (((hv x).mp ((hU x).mpr ⟨hxB, hn⟩)).2)
+
+end YesMetaZFC.SetTheory.Descriptive
+
+/-! ## 内部 Borel 集及空间实例
+
+合法码是内部良基的带标签前缀树，求值及码的补、内部可数并均已实际构造。
+`Borel_d` 表示有内部码的集合；可数并接口的输入是内部码族，在 ZF 中不擅自
+从逐项有码推断可以同时选择一族码。地址长度、良基性和求值全部留在原模型中。
+-/
+namespace YesMetaZFC.SetTheory.Descriptive
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+/-- 所有有码子集组成实际内部集合，不把 Borel 性只留作外部类谓词。 -/
+theoremₛ borel_collection_l (hZF : M.Models ZF) (ω A S B : M.Domain) :
+    ∃ C, ∀ K, M.mem K C ↔ Borel_d I ω A S B K := by
+  obtainₛ P, hP := ⟪𝒫(B)⟫
+  obtainₛ C, hC := ⟪K ∈ P | Borel_d(ω, A, S, B, K)⟫ using I
+  refine ⟨C, fun K => (hC K).trans
+    ⟨And.right, fun h => ⟨?_, h⟩⟩⟩
+  obtain_dep ⟨c, _, hk⟩ := h
+  exact (hP K).mpr (fun x hx => ((hk x).mp hx).1)
+
+/-- 同一码限制到内部子空间，解释恰为原解释与子空间的交。 -/
+theoremₛ borel_restrict_l (hZF) {ω A S B D K} (hD : M.MemberSubset D B)
+    (hK : Borel_d I ω A S B K) :
+    ∃ L, Borel_d I ω A S D L ∧ ∀ x, M.mem x L ↔ M.mem x D ∧ M.mem x K := by
+  obtain_dep ⟨c, hc, hK⟩ := hK
+  obtain_dep ⟨L, hL, _⟩ := bden_exists_unique_l I hZF ω A S D c
+  exact ⟨L, ⟨c, hc, hL⟩, fun x => (hL x).trans (and_congr_right fun hx =>
+    ((hK x).trans ⟨And.right, fun h => ⟨hD x hx, h⟩⟩).symm)⟩
+
+/-- 一次给出 Baire、Cantor 的实际空间、前缀空间和开集／闭树体的有码性。 -/
+theoremₛ baire_cantor_borel_l (hZF) : ∃ ω D B C A S,
+    Baire_d I ω B ∧ Cantor_d I ω C ∧ Fseq_space_d I ω ω A ∧ Fseq_space_d I ω D S ∧
+    (∀ U, Open_d A B U → Borel_d I ω A A B U) ∧
+    (∀ U, Open_d S C U → Borel_d I ω A S C U) ∧
+    (∀ T, ∃ K, Body_d A B T K ∧ Borel_d I ω A A B K) ∧
+    (∀ T, ∃ K, Body_d S C T K ∧ Borel_d I ω A S C K) := by
+  obtain_dep ⟨ω, D, B, C, A, S, hB, hD, hC, hA, ha, hS, hs⟩ := ds_spaces_l I hZF
+  have body {P Y} (hp : M.CardinalLessOrEqual I P ω) (T : M.Domain) :
+      ∃ K, Body_d P Y T K ∧ Borel_d I ω A P Y K := by
+    obtain_dep ⟨K, hK⟩ := tree_body_exists_l (ZF.modelsKP hZF) P Y T
+    exact ⟨K, hK, by balance [tree_body_borel_l, hB.1]⟩
+  exact_pack ⟨ω, D, B, C, A, S, hB, ⟨hB.1, D, hD, hC⟩, hA, hS,
+    fun _ h => bcode_open_l I hZF hB.1 hA ha h, fun _ h => bcode_open_l I hZF hB.1 hA hs h,
+    body ha, body hs⟩
+
+end YesMetaZFC.SetTheory.Descriptive
+
+/-! ## 全部内部 Borel 码组成集合
+
+地址、边、补标记、叶标记各有固定幂集界。这给代码上的良基递归提供实际值域。
+-/
+namespace YesMetaZFC.SetTheory.Descriptive
+open Definitional.Project InnerModel
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+theoremₛ bcode_universe_l (hZF : M.Models ZF) (ω A S : M.Domain) :
+    ∃ C, ∀ c, M.mem c C ↔ Bcode_d I ω A S c := by
+  obtainₛ P, hP := ⟪𝒫(A)⟫
+  obtainₛ D, hD := ⟪A × A⟫ using (kp_pair_l (ZF.modelsKP hZF))
+  obtainₛ Q, hQ := ⟪𝒫(D)⟫
+  obtainₛ V, hV := ⟪A × S⟫ using I
+  obtainₛ W, hW := ⟪𝒫(V)⟫
+  obtainₛ U, hU := ⟪P × W⟫ using I
+  obtainₛ L, hL := ⟪Q × U⟫ using I
+  obtainₛ K, hK := ⟪P × L⟫ using I
+  obtainₛ C, hC := ⟪c ∈ K | Bcode_d(ω, A, S, c)⟫ using I
+  refine ⟨C, fun c => (hC c).trans
+    ⟨And.right, fun h => ⟨?_, h⟩⟩⟩
+  obtain_dep ⟨T, R, N, F, ⟨p, q, hc, hp, hq⟩, ht⟩ := h
+  have hR : M.mem R Q := (hQ R).mpr (fun r hr => by
+    obtain_dep ⟨b, a, hb⟩ := ht.edges.1 r hr
+    have ha := (ht.edges.2 a b).mp ⟨r, hb, hr⟩
+    exact (hD r).mpr ⟨b, ht.tree.1 b ha.2.1, a, ht.tree.1 a ha.1, hb⟩)
+  have hN : M.mem N P := (hP N).mpr (fun a ha => ht.tree.1 a (ht.neg_sub a ha))
+  have hF : M.mem F W := (hW F).mpr (fun r hr => by
+    obtain_dep ⟨a, s, ha⟩ := ht.leaf_fn.1 r hr
+    have hh := ht.leaf a s ⟨r, ha, hr⟩
+    exact (hV r).mpr ⟨a, ht.tree.1 a hh.1, s, hh.2.1, ha⟩)
+  exact (hK c).mpr ⟨T, (hP T).mpr ht.tree.1, p,
+    (hL p).mpr ⟨R, hR, q, (hU q).mpr ⟨N, hN, F, hF, hq⟩, hp⟩, hc⟩
+
+/-- 原公式给出的单值部分码族自动集合化；允许空指标域。 -/
+theoremₛ bf_defined_l (hZF) {ω A S} {n} (φ : BinarySchema n) (ρ : Env M n)
+    (unique : ∀ i c d, φ.denote ρ i c → φ.denote ρ i d → c = d)
+    (bound : ∀ i c, φ.denote ρ i c → M.mem i ω ∧ Bcode_d I ω A S c) :
+    ∃ H, Bfam_d I ω A S H ∧ ∀ i c, M.PairMember I i c H ↔ φ.denote ρ i c := by
+  obtain_dep ⟨C, hC⟩ := bcode_universe_l I hZF ω A S
+  obtainₛ V, hV := ⟪ω ∪ C⟫
+  obtain_dep ⟨H, hh, he⟩ := ZF.exists_setRelationOn_of_denote hZF I φ ρ V
+  have pair i c : M.PairMember I i c H ↔ φ.denote ρ i c := (he i c).trans
+    ⟨fun h => h.2.2, fun h => ⟨(hV i).mpr (Or.inl (bound i c h).1),
+      (hV c).mpr (Or.inr ((hC c).mpr (bound i c h).2)), h⟩⟩
+  exact ⟨H, ⟨⟨hh.1, fun i c d hc hd => unique i c d ((pair i c).mp hc) ((pair i d).mp hd)⟩,
+    fun i c hc => bound i c ((pair i c).mp hc)⟩, pair⟩
+
+end YesMetaZFC.SetTheory.Descriptive

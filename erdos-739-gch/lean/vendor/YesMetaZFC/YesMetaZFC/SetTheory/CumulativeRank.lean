@@ -1,0 +1,49 @@
+-- Modified for relative-consistency: ported to the Lean module system.
+module
+
+public import YesMetaZFC.SetTheory.Cumulative
+public import YesMetaZFC.SetTheory.MembershipInduction
+public import YesMetaZFC.Tactic.DSL.SetTheory.Predicate
+
+@[expose] public section
+
+/-! # 累积层级覆盖原模型中的全部集合
+
+对“属于某层”的实际公式作内部成员归纳。收集每个成员的层级界，取序数上确界，
+再取一次幂集；全过程只用原 ZF，不假定模型的外部成员关系良基。
+-/
+
+namespace YesMetaZFC.SetTheory
+open Definitional.Project
+universe u
+variable {M : Structure.{u}} {𝒞 : OrderedPairConvention} (I : 𝒞.Interpretation M)
+
+set_predicate V_bound_d / v_bound_m[𝒞] (x α) in M using I :=
+  ⟪∃ V, v_sat_l(α, V) ∧ x ∈ V⟫
+
+/-- 原模型中的每个集合属于一个实际累积层；输入可以是外部非良基模型对象。 -/
+theoremₛ ZF.v_cover_l (hZF : M.Models ZF) (x : M.Domain) : ∃ α V, V_d I α V ∧ M.mem x V := by
+  let ρ : Env M 0 := ⟨Fin.elim0, fun _ => x⟩
+  let φ : UnarySchema 0 := { code := closedₛ .existsE (v_bound_m 𝒞 (.bound 1) .newest) }
+  have hφ y : φ.denote ρ y ↔ ∃ α, V_bound_d I y α := by
+    simp only [schema_eval, φ, Formula.satisfies_exists_iff, v_bound_sat_l I hZF.1]
+    rfl
+  change ∃ α, V_bound_d I x α
+  refine (hφ x).mp ((mem_ind_l M hZF I) φ ρ ?_ x)
+  intro y ih
+  obtainₛ (via [hφ, ih]) A, hA := ⟪∀ y ∈ y, ∃ α ∈ A, V_bound_d(y, α)⟫
+  obtainₛ B, hB := ⟪α ∈ A | Ord(α)⟫
+  obtainₛ β, hβ := ⟪⋃B⟫
+  have hβo := Structure.IsOrdinal.of_union (modelsKP hZF) hβ (fun α hα => ((hB α).mp hα).2)
+  obtain ⟨V, hV⟩ := v_exists_l I hZF hβo
+  have hyV : M.MemberSubset y V := by
+    intro z hz
+    obtain_dep ⟨α, hαA, hα⟩ := hA z hz
+    obtain_dep ⟨W, hW, hzW⟩ := hα
+    have hαB := (hB α).mpr ⟨hαA, v_ordinal_l I hW⟩
+    exact v_mono_l I hZF hW hV (fun i hi => (hβ i).mpr ⟨α, hαB, hi⟩) z hzW
+  obtainₛ γ, hγ := ⟪succₛ(β)⟫
+  obtain ⟨W, hW⟩ := v_exists_l I hZF (KP.successor_isOrdinal (modelsKP hZF) hβo hγ)
+  exact (hφ y).mpr ⟨γ, W, hW, (v_successor_l I hZF hV hW hγ y).mpr hyV⟩
+
+end YesMetaZFC.SetTheory
